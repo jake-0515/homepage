@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>형성평가 · 정보 통신 기술의 구성 | 중3 기술</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { font-size: 16px; }
+
+  /* ── 상단 진행 현황 ── */
+  .fa-top {
+    background: white;
+    border-radius: 20px;
+    padding: 20px 28px;
+    border: 2px solid var(--border);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .fa-progress-wrap { flex: 1; min-width: 200px; }
+  .fa-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 6px;
+  }
+  .fa-progress-bar {
+    height: 10px;
+    background: #f1f1f1;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .fa-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--green));
+    width: 0%;
+    transition: width 0.4s;
+  }
+  .fa-score-chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .score-chip {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    border: 2px solid;
+    white-space: nowrap;
+  }
+  .score-chip.low  { background: #e8f5e9; border-color: #a5d6a7; color: #1b5e20; }
+  .score-chip.mid  { background: #fff8e1; border-color: #ffe082; color: #f57f17; }
+  .score-chip.high { background: #fce4ec; border-color: #f48fb1; color: #880e4f; }
+
+  /* ── 난이도 탭 ── */
+  .diff-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .diff-tab {
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    border: 2.5px solid var(--border);
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .diff-tab:hover { border-color: var(--primary); }
+  .diff-tab.active-low  { background: #e8f5e9; border-color: #2f9e44; color: #1b5e20; }
+  .diff-tab.active-mid  { background: #fff8e1; border-color: #f59f00; color: #e67700; }
+  .diff-tab.active-high { background: #fce4ec; border-color: #e03131; color: #c92a2a; }
+  .diff-tab .tab-check { font-size: 14px; }
+
+  /* ── 문항 카드 ── */
+  .q-section { display: none; }
+  .q-section.active { display: block; }
+
+  .q-card {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    border: 2px solid var(--border);
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+  .q-card.answered { border-color: #e0e0e0; }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .q-number-badge {
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .q-number-badge.low  { background: #2f9e44; }
+  .q-number-badge.mid  { background: #f59f00; }
+  .q-number-badge.high { background: #e03131; }
+  .type-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    background: #4c6ef5;
+    color: white;
+  }
+  .type-badge.combo { background: #7950f2; }
+
+  .q-text {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  /* 보기조합형 보기 박스 */
+  .bogi-box {
+    background: #f8f9fa;
+    border: 2px solid #dee2e6;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+  .bogi-box .bogi-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #495057;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .bogi-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 6px 24px;
+  }
+  .bogi-item {
+    font-weight: 600;
+    color: #333;
+    line-height: 1.5;
+  }
+  .bogi-item strong { color: #4c6ef5; font-size: 15px; }
+
+  /* 선택지 */
+  .options { display: grid; gap: 10px; }
+  .option {
+    background: #fafafa;
+    border: 2.5px solid #e9ecef;
+    border-radius: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .option:hover:not(.disabled) { border-color: var(--primary); background: #fff4d6; }
+  .option.selected:not(.correct):not(.wrong) { border-color: var(--primary); background: #fff4d6; }
+  .option.correct  { border-color: #2f9e44; background: #d3f9d8; }
+  .option.wrong    { border-color: var(--accent); background: #ffe3e3; }
+  .option.disabled { cursor: default; }
+  .option .num {
+    width: 34px; height: 34px;
+    background: white;
+    border: 2px solid #ced4da;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: #495057;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .option:hover:not(.disabled) .num,
+  .option.selected:not(.correct):not(.wrong) .num { background: var(--primary); border-color: var(--primary); color: white; }
+  .option.correct .num  { background: #2f9e44; border-color: #2f9e44; color: white; }
+  .option.wrong .num    { background: var(--accent); border-color: var(--accent); color: white; }
+
+  /* 해설 박스 */
+  .explanation {
+    display: none;
+    margin-top: 16px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-size: 15px;
+    line-height: 1.75;
+    animation: fadeIn 0.3s;
+  }
+  .explanation.correct-exp {
+    background: #ebfbee;
+    border-left: 6px solid #2f9e44;
+  }
+  .explanation.wrong-exp {
+    background: #fff4d6;
+    border-left: 6px solid var(--primary);
+  }
+  .explanation .exp-title {
+    font-weight: 800;
+    margin-bottom: 6px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+  .explanation.correct-exp .exp-title { color: #2f9e44; }
+  .explanation.wrong-exp .exp-title { color: #e67700; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── 결과 화면 ── */
+  #result-screen {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .result-emoji { font-size: 80px; margin-bottom: 16px; }
+  .result-title { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+  .result-sub { font-size: 17px; color: var(--text-light); margin-bottom: 32px; }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 700px;
+    margin: 0 auto 32px;
+  }
+  .result-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 20px;
+    border: 3px solid;
+  }
+  .result-card.low  { border-color: #2f9e44; }
+  .result-card.mid  { border-color: #f59f00; }
+  .result-card.high { border-color: #e03131; }
+  .result-card .rc-label { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .result-card.low  .rc-label { color: #2f9e44; }
+  .result-card.mid  .rc-label { color: #e67700; }
+  .result-card.high .rc-label { color: #c92a2a; }
+  .result-card .rc-score {
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .result-card.low  .rc-score { color: #2f9e44; }
+  .result-card.mid  .rc-score { color: #e67700; }
+  .result-card.high .rc-score { color: #c92a2a; }
+  .result-card .rc-detail { font-size: 14px; color: var(--text-light); }
+  .result-total {
+    background: linear-gradient(135deg, #fff4d6, #ffe6a3);
+    border-radius: 20px;
+    padding: 24px;
+    max-width: 400px;
+    margin: 0 auto 32px;
+    border: 3px solid var(--primary);
+  }
+  .result-total .rt-label { font-size: 16px; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; }
+  .result-total .rt-score { font-size: 56px; font-weight: 900; color: var(--primary-dark); line-height: 1; }
+  .result-total .rt-max  { font-size: 22px; font-weight: 700; color: var(--primary-dark); }
+
+  .result-stars { font-size: 40px; letter-spacing: 4px; margin-bottom: 8px; }
+
+  /* 반응형 */
+  @media (max-width: 600px) {
+    .q-card { padding: 20px 16px; }
+    .q-text { font-size: 17px; }
+    .option { font-size: 14px; padding: 12px 14px; }
+    .diff-tab { padding: 8px 16px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <h1>📝 형성평가</h1>
+    <div class="subtitle">IV. 정보 통신 기술의 세계 · 1-02 · 중학교 3학년 기술</div>
+  </div>
+  <nav><a href="index.html">🏠 홈</a></nav>
+</header>
+
+<div class="container">
+
+  <!-- 안내 / 시작 화면 -->
+  <div id="intro-screen">
+    <div class="objective-box" style="margin-bottom:24px;">
+      <h2>형성평가 안내</h2>
+      <ul>
+        <li>총 <strong>15문항</strong> — 난이도별(하·중·상) 각 5문항</li>
+        <li>각 난이도에 <strong>보기조합형 2문항</strong> 포함 (5지선다)</li>
+        <li>문항을 선택하면 즉시 채점 및 해설이 제공됩니다</li>
+        <li>난이도 탭을 자유롭게 이동하며 풀 수 있습니다</li>
+      </ul>
+    </div>
+    <div style="text-align:center;">
+      <button class="btn" style="font-size:18px;padding:16px 48px;" onclick="startAssessment()">📝 형성평가 시작하기</button>
+    </div>
+  </div>
+
+  <!-- 평가 화면 -->
+  <div id="assessment-screen" style="display:none;">
+
+    <!-- 진행 현황 -->
+    <div class="fa-top">
+      <div class="fa-progress-wrap">
+        <div class="fa-progress-label">
+          <span>전체 진행</span>
+          <span id="progress-text">0 / 15 문항</span>
+        </div>
+        <div class="fa-progress-bar">
+          <div class="fa-progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="fa-score-chips">
+        <div class="score-chip low">하 <span id="chip-low">0/5</span></div>
+        <div class="score-chip mid">중 <span id="chip-mid">0/5</span></div>
+        <div class="score-chip high">상 <span id="chip-high">0/5</span></div>
+      </div>
+    </div>
+
+    <!-- 난이도 탭 -->
+    <div class="diff-tabs">
+      <button class="diff-tab" id="tab-low"  onclick="switchTab('low')" >🟢 하 (기초)</button>
+      <button class="diff-tab" id="tab-mid"  onclick="switchTab('mid')" >🟡 중 (보통)</button>
+      <button class="diff-tab" id="tab-high" onclick="switchTab('high')">🔴 상 (심화)</button>
+      <button class="btn btn-accent" id="finish-btn" style="display:none;margin-left:auto;" onclick="showResult()">✅ 채점 완료 보기</button>
+    </div>
+
+    <!-- ══════ 하 난이도 ══════ -->
+    <div class="q-section active" id="section-low">
+
+      <!-- 하-1 (일반) -->
+      <div class="q-card" id="q1">
+        <div class="q-header">
+          <span class="q-number-badge low">하 · 1번</span>
+          <span class="type-badge">객관식</span>
+        </div>
+        <p class="q-text">정보 통신 기술의 4요소에 <strong>해당하지 않는</strong> 것은?</p>
+        <div class="options" id="opts1">
+          <div class="option" onclick="answer(1,1,4)"><span class="num">①</span> 정보원</div>
+          <div class="option" onclick="answer(1,2,4)"><span class="num">②</span> 정보 대상물</div>
+          <div class="option" onclick="answer(1,3,4)"><span class="num">③</span> 전송 매체</div>
+          <div class="option" onclick="answer(1,4,4)"><span class="num">④</span> 정보 처리 장치</div>
+          <div class="option" onclick="answer(1,5,4)"><span class="num">⑤</span> 정보 목적지</div>
+        </div>
+        <div class="explanation" id="exp1">
+          <div class="exp-title">📚 해설</div>
+          정보 통신 기술의 4요소는 <strong>① 정보원 · ② 정보 대상물 · ③ 전송 매체 · ④ 정보 목적지</strong>입니다.
+          '정보 처리 장치'는 4요소에 속하지 않으며, 정보 처리 <em>시스템</em>의 구성 요소(컴퓨터)입니다.
+        </div>
+      </div>
+
+      <!-- 하-2 (일반) -->
+      <div class="q-card" id="q2">
+        <div class="q-header">
+          <span class="q-number-badge low">하 · 2번</span>
+          <span class="type-badge">객관식</span>
+        </div>
+        <p class="q-text">다음 중 <strong>출력 장치</strong>에 해당하는 것은?</p>
+        <div class="options" id="opts2">
+          <div class="option" onclick="answer(2,1,3)"><span class="num">①</span> 키보드</div>
+          <div class="option" onclick="answer(2,2,3)"><span class="num">②</span> 마우스</div>
+          <div class="option" onclick="answer(2,3,3)"><span class="num">③</span> 모니터</div>
+          <div class="option" onclick="answer(2,4,3)"><span class="num">④</span> 웹캠</div>
+          <div class="option" onclick="answer(2,5,3)"><span class="num">⑤</span> 스캐너</div>
+        </div>
+        <div class="explanation" id="exp2">
+          <div class="exp-title">📚 해설</div>
+          <strong>출력 장치</strong>는 컴퓨터가 처리한 결과를 사람이 인식할 수 있는 형태로 내보내는 장치입니다.
+          모니터, 프린터, 스피커 등이 해당합니다.
+          키보드·마우스·웹캠·스캐너는 모두 <strong>입력 장치</strong>입니다.
+        </div>
+      </div>
+
+      <!-- 하-3 (보기조합형) -->
+      <div class="q-card" id="q3">
+        <div class="q-header">
+          <span class="q-number-badge low">하 · 3번</span>
+          <span class="type-badge combo">보기조합형</span>
+        </div>
+        <p class="q-text">다음 &lt;보기&gt;에서 <strong>입력 장치</strong>에 해당하는 것을 모두 고른 것은?</p>
+        <div class="bogi-box">
+          <div class="bogi-title">〈 보 기 〉</div>
+          <div class="bogi-items">
+            <div class="bogi-item"><strong>ㄱ.</strong> 키보드</div>
+            <div class="bogi-item"><strong>ㄴ.</strong> 모니터</div>
+            <div class="bogi-item"><strong>ㄷ.</strong> 마우스</div>
+            <div class="bogi-item"><strong>ㄹ.</strong> 프린터</div>
+            <div class="bogi-item"><strong>ㅁ.</strong> 스캐너</div>
+          </div>
+        </div>
+        <div class="options" id="opts3">
+          <div class="option" onclick="answer(3,1,3)"><span class="num">①</span> ㄱ, ㄷ</div>
+          <div class="option" onclick="answer(3,2,3)"><span class="num">②</span> ㄴ, ㄹ</div>
+          <div class="option" onclick="answer(3,3,3)"><span class="num">③</span> ㄱ, ㄷ, ㅁ</div>
+          <div class="option" onclick="answer(3,4,3)"><span class="num">④</span> ㄴ, ㄷ, ㄹ</div>
+          <div class="option" onclick="answer(3,5,3)"><span class="num">⑤</span> ㄱ, ㄴ, ㄷ</div>
+        </div>
+        <div class="explanation" id="exp3">
+          <div class="exp-title">📚 해설</div>
+          <strong>입력 장치</strong>: <em>ㄱ. 키보드</em>, <em>ㄷ. 마우스</em>, <em>ㅁ. 스캐너</em> — 사람의 동작·데이터를 컴퓨터에 전달합니다.<br>
+          <strong>출력 장치</strong>: ㄴ. 모니터, ㄹ. 프린터 — 컴퓨터가 처리한 결과를 사람에게 보여줍니다.
+        </div>
+      </div>
+
+      <!-- 하-4 (일반) -->
+      <div class="q-card" id="q4">
+        <div class="q-header">
+          <span class="q-number-badge low">하 · 4번</span>
+          <span class="type-badge">객관식</span>
+        </div>
+        <p class="q-text"><strong>CPU</strong>에 대한 설명으로 옳은 것은?</p>
+        <div class="options" id="opts4">
+          <div class="option" onclick="answer(4,1,3)"><span class="num">①</span> 데이터를 영구적으로 저장하는 장치이다.</div>
+          <div class="option" onclick="answer(4,2,3)"><span class="num">②</span> 전원이 꺼지면 데이터가 사라지는 주기억장치이다.</div>
+          <div class="option" onclick="answer(4,3,3)"><span class="num">③</span> 컴퓨터의 두뇌 역할로 연산과 제어를 담당한다.</div>
+          <div class="option" onclick="answer(4,4,3)"><span class="num">④</span> 전기 신호를 아날로그 신호로 변환하는 장치이다.</div>
+          <div class="option" onclick="answer(4,5,3)"><span class="num">⑤</span> 각 부품들을 물리적으로 연결해 주는 회로 기판이다.</div>
+        </div>
+        <div class="explanation" id="exp4">
+          <div class="exp-title">📚 해설</div>
+          <strong>CPU(중앙 처리 장치)</strong>는 컴퓨터의 두뇌에 해당하며, 명령어를 해석하고 연산·제어를 수행합니다.
+          ①은 HDD/SSD, ②는 RAM, ④는 모뎀, ⑤는 메인보드에 대한 설명입니다.
+        </div>
+      </div>
+
+      <!-- 하-5 (보기조합형) -->
+      <div class="q-card" id="q5">
+        <div class="q-header">
+          <span class="q-number-badge low">하 · 5번</span>
+          <span class="type-badge combo">보기조합형</span>
+        </div>
+        <p class="q-text">다음 &lt;보기&gt;에서 <strong>정보 전송 시스템</strong>에 속하는 장치를 모두 고른 것은?</p>
+        <div class="bogi-box">
+          <div class="bogi-title">〈 보 기 〉</div>
+          <div class="bogi-items">
+            <div class="bogi-item"><strong>ㄱ.</strong> 모뎀</div>
+            <div class="bogi-item"><strong>ㄴ.</strong> CPU</div>
+            <div class="bogi-item"><strong>ㄷ.</strong> 라우터</div>
+            <div class="bogi-item"><strong>ㄹ.</strong> RAM</div>
+            <div class="bogi-item"><strong>ㅁ.</strong> 전송 회선</div>
+          </div>
+        </div>
+        <div class="options" id="opts5">
+          <div class="option" onclick="answer(5,1,3)"><span class="num">①</span> ㄱ, ㄴ</div>
+          <div class="option" onclick="answer(5,2,3)"><span class="num">②</span> ㄴ, ㄷ</div>
+          <div class="option" onclick="answer(5,3,3)"><span class="num">③</span> ㄱ, ㄷ, ㅁ</div>
+          <div class="option" onclick="answer(5,4,3)"><span class="num">④</span> ㄱ, ㄴ, ㄹ</div>
+          <div class="option" onclick="answer(5,5,3)"><span class="num">⑤</span> ㄴ, ㄷ, ㄹ</div>
+        </div>
+        <div class="explanation" id="exp5">
+          <div class="exp-title">📚 해설</div>
+          <strong>정보 전송 시스템</strong>은 데이터를 목적지까지 전달하는 통신 장치로 구성됩니다.
+          <em>ㄱ. 모뎀</em>(신호 변환), <em>ㄷ. 라우터</em>(경로 결정), <em>ㅁ. 전송 회선</em>(광케이블 등 전송 경로)이 해당합니다.
+          CPU와 RAM은 <strong>정보 처리 시스템</strong>(컴퓨터 내부)에 속합니다.
+        </div>
+      </div>
+
+    </div><!-- /section-low -->
+
+    <!-- ══════ 중 난이도 ══════ -->
+    <div class="q-section" id="section-mid">
+
+      <!-- 중-1 (일반) -->
+      <div class="q-card" id="q6">
+        <div class="q-header">
+          <span class="q-number-badge mid">중 · 1번</span>
+          <span class="type-badge">객관식</span>
+        </div>
+        <p class="q-text"><strong>모뎀(MODEM)</strong>의 주요 기능으로 가장 옳은 것은?</p>
+        <div class="options" id="opts6">
+          <div class="option" onclick="answer(6,1,2)"><span class="num">①</span> 네트워크에서 데이터 패킷의 최적 경로를 결정하여 전달한다.</div>
+          <div class="option" onclick="answer(6,2,2)"><span class="num">②</span> 디지털 신호와 아날로그 신호를 상호 변환한다.</div>
+          <div class="option" onclick="answer(6,3,2)"><span class="num">③</span> 데이터를 임시 저장하여 CPU에 빠르게 공급한다.</div>
+          <div class="option" onclick="answer(6,4,2)"><span class="num">④</span> 컴퓨터의 각 부품을 물리적으로 연결하는 회로 기판이다.</div>
+          <div class="option" onclick="answer(6,5,2)"><span class="num">⑤</span> 전자기파를 이용하여 데이터를 무선으로 전송한다.</div>
+        </div>
+        <div class="explanation" id="exp6">
+          <div class="exp-title">📚 해설</div>
+          <strong>모뎀(MODEM)</strong>은 <em>MOdulator(변조) + DEModulator(복조)</em>의 합성어로,
+          컴퓨터의 <strong>디지털 신호 ↔ 전화선의 아날로그 신호</strong>를 상호 변환합니다.
+          ①은 라우터, ③은 RAM, ④는 메인보드, ⑤는 무선 AP에 대한 설명입니다.
+        </div>
+      </div>
+
+      <!-- 중-2 (보기조합형) -->
+      <div class="q-card" id="q7">
+        <div class="q-header">
+          <span class="q-number-badge mid">중 · 2번</span>
+          <span class="type-badge combo">보기조합형</span>
+        </div>
+        <p class="q-text">다음 &lt;보기&gt;에서 <strong>RAM</strong>에 대한 설명으로 옳은 것을 모두 고른 것은?</p>
+        <div class="bogi-box">
+          <div class="bogi-title">〈 보 기 〉</div>
+          <div class="bogi-items">
+            <div class="bogi-item"><strong>ㄱ.</strong> 주기억장치에 해당한다.</div>
+            <div class="bogi-item"><strong>ㄴ.</strong> 전원이 꺼져도 데이터가 유지된다.</div>
+            <div class="bogi-item"><strong>ㄷ.</strong> CPU와 보조기억장치 사이에서 데이터를 임시 저장한다.</div>
+            <div class="bogi-item"><strong>ㄹ.</strong> 용량이 클수록 여러 프로그램을 동시에 실행하기 유리하다.</div>
+            <div class="bogi-item"><strong>ㅁ.</strong> 데이터를 영구 보존하는 보조기억장치이다.</div>
+          </div>
+        </div>
+        <div class="options" id="opts7">
+          <div class="option" onclick="answer(7,1,3)"><span class="num">①</span> ㄱ, ㄴ</div>
+          <div class="option" onclick="answer(7,2,3)"><span class="num">②</span> ㄴ, ㅁ</div>
+          <div class="option" onclick="answer(7,3,3)"><span class="num">③</span> ㄱ, ㄷ, ㄹ</div>
+          <div class="option" onclick="answer(7,4,3)"><span class="num">④</span> ㄴ, ㄷ, ㄹ</div>
+          <div class="option" onclick="answer(7,5,3)"><span class="num">⑤</span> ㄱ, ㄴ, ㄷ</div>
+        </div>
+        <div class="explanation" id="exp7">
+          <div class="exp-title">📚 해설</div>
+          <strong>RAM</strong>은 ① 주기억장치이며, ③ CPU와 보조기억장치 사이의 임시 저장소이고, ④ 용량이 클수록 멀티태스킹에 유리합니다.
+          <br>ㄴ(비휘발성 X → <strong>휘발성</strong>: 전원 차단 시 데이터 소멸)과
+          ㅁ(영구 저장 X → 그것은 HDD/SSD)은 <strong>틀린 설명</strong>입니다.
+        </div>
+      </div>
+
+      <!-- 중-3 (일반) -->
+      <div class="q-card" id="q8">
+        <div class="q-header">
+          <span class="q-number-badge mid">중 · 3번</span>
+          <span class="type-badge">객관식</span>
+        </div>
+        <p class="q-text">다음 중 컴퓨터의 <strong>구성 요소</strong>와 그 역할이 바르게 연결된 것은?</p>
+        <div class="options" id="opts8">
+          <div class="option" onclick="answer(8,1,4)"><span class="num">①</span> CPU — 데이터를 영구적으로 저장한다.</div>
+          <div class="option" onclick="answer(8,2,4)"><span class="num">②</span> RAM — 연산과 제어를 수행한다.</div>
+          <div class="option" onclick="answer(8,3,4)"><span class="num">③</span> HDD/SSD — 처리 중인 데이터를 임시 저장한다.</div>
+          <div class="option" onclick="answer(8,4,4)"><span class="num">④</span> 메인보드 — 각 부품들을 연결하는 회로 기판이다.</div>
+          <div class="option" onclick="answer(8,5,4)"><span class="num">⑤</span> 모니터 — 사용자의 입력을 컴퓨터에 전달한다.</div>
+        </div>
+        <div class="explanation" id="exp8">
+          <div class="exp-title">📚 해설</div>
+          <strong>메인보드(마더보드)</strong>는 CPU, RAM, 저장장치, 입출력 장치 등 모든 부품을 연결하는 핵심 회로 기판입니다.<br>
+          ① CPU는 연산·제어, ② RAM은 임시 기억, ③ HDD/SSD는 영구 저장, ⑤ 모니터는 출력 장치입니다.
+        </div>
+      </div>
+
+      <!-- 중-4 (일반) -->
+      <div class="q-card" id="q9">
+        <div class="q-header">
+          <span class="q-number-badge mid">중 · 4번</span>
+          <span class="type-badge">객관식</span>
+        </div>
+        <p class="q-text">정보 통신 기술에서 <strong>'전송 매체'</strong>에 해당하는 것은?</p>
+        <div class="options" id="opts9">
+          <div class="option" onclick="answer(9,1,3)"><span class="num">①</span> 카카오톡 문자 메시지</div>
+          <div class="option" onclick="answer(9,2,3)"><span class="num">②</span> 메시지를 보내는 스마트폰</div>
+          <div class="option" onclick="answer(9,3,3)"><span class="num">③</span> 광케이블</div>
+          <div class="option" onclick="answer(9,4,3)"><span class="num">④</span> 메시지를 받는 수신자</div>
+          <div class="option" onclick="answer(9,5,3)"><span class="num">⑤</span> 이미지 파일</div>
+        </div>
+        <div class="explanation" id="exp9">
+          <div class="exp-title">📚 해설</div>
+          <strong>전송 매체</strong>는 정보를 한 곳에서 다른 곳으로 전달하는 통로입니다. <em>광케이블, 무선 전파, 동축 케이블</em> 등이 해당합니다.<br>
+          ①·⑤는 정보 대상물, ②는 정보원(발신 기기), ④는 정보 목적지입니다.
+        </div>
+      </div>
+
+      <!-- 중-5 (보기조합형) -->
+      <div class="q-card" id="q10">
+        <div class="q-header">
+          <span class="q-number-badge mid">중 · 5번</span>
+          <span class="type-badge combo">보기조합형</span>
+        </div>
+        <p class="q-text">친구에게 카카오톡 메시지를 보낼 때, 정보 통신 기술의 <strong>4요소</strong>와 해당 사례를 바르게 짝지은 것을 모두 고른 것은?</p>
+        <div class="bogi-box">
+          <div class="bogi-title">〈 보 기 〉</div>
+          <div class="bogi-items">
+            <div class="bogi-item"><strong>ㄱ.</strong> 정보원 — 메시지를 보내는 사람</div>
+            <div class="bogi-item"><strong>ㄴ.</strong> 정보 대상물 — 스마트폰</div>
+            <div class="bogi-item"><strong>ㄷ.</strong> 전송 매체 — 무선 네트워크(Wi-Fi)</div>
+            <div class="bogi-item"><strong>ㄹ.</strong> 정보 목적지 — 텍스트 메시지 내용</div>
+            <div class="bogi-item"><strong>ㅁ.</strong> 정보 대상물 — 텍스트 메시지 내용</div>
+          </div>
+        </div>
+        <div class="options" id="opts10">
+          <div class="option" onclick="answer(10,1,4)"><span class="num">①</span> ㄱ, ㄴ</div>
+          <div class="option" onclick="answer(10,2,4)"><span class="num">②</span> ㄴ, ㄷ</div>
+          <div class="option" onclick="answer(10,3,4)"><span class="num">③</span> ㄱ, ㄷ</div>
+          <div class="option" onclick="answer(10,4,4)"><span class="num">④</span> ㄱ, ㄷ, ㅁ</div>
+          <div class="option" onclick="answer(10,5,4)"><span class="num">⑤</span> ㄴ, ㄷ, ㄹ</div>
+        </div>
+        <div class="explanation" id="exp10">
+          <div class="exp-title">📚 해설</div>
+          <em>ㄱ.</em> 정보원 = 보내는 사람 ✅ &nbsp;|&nbsp;
+          <em>ㄷ.</em> 전송 매체 = Wi-Fi(무선 전파) ✅ &nbsp;|&nbsp;
+          <em>ㅁ.</em> 정보 대상물 = 텍스트 메시지 내용 ✅<br>
+          ㄴ. 스마트폰은 <strong>정보 처리 시스템(기기)</strong>이며 정보 대상물이 아닙니다.<br>
+          ㄹ. 정보 목적지는 '메시지를 받는 사람'이지 메시지 내용이 아닙니다.
+        </div>
+      </div>
+
+    </div><!-- /section-mid -->
+
+    <!-- ══════ 상 난이도 ══════ -->
+    <div class="q-section" id="section-high">
+
+      <!-- 상-1 (일반) -->
+      <div class="q-card" id="q11">
+        <div class="q-header">
+          <span class="q-number-badge high">상 · 1번</span>
+          <span class="type-badge">객관식</span>
+        </div>
+        <p class="q-text"><strong>SSD와 HDD</strong>를 비교한 내용으로 <strong>옳지 않은</strong> 것은?</p>
+        <div class="options" id="opts11">
+          <div class="option" onclick="answer(11,1,4)"><span class="num">①</span> SSD는 HDD보다 데이터 접근 속도가 빠르다.</div>
+          <div class="option" onclick="answer(11,2,4)"><span class="num">②</span> HDD는 자기 디스크(플래터)를 이용하여 데이터를 저장한다.</div>
+          <div class="option" onclick="answer(11,3,4)"><span class="num">③</span> SSD는 전원이 꺼져도 데이터가 유지되는 비휘발성 장치이다.</div>
+          <div class="option" onclick="answer(11,4,4)"><span class="num">④</span> HDD는 기계적 부품이 없어 SSD보다 충격에 강하다.</div>
+          <div class="option" onclick="answer(11,5,4)"><span class="num">⑤</span> 두 장치 모두 보조기억장치에 해당한다.</div>
+        </div>
+        <div class="explanation" id="exp11">
+          <div class="exp-title">📚 해설</div>
+          <strong>④ 틀린 내용</strong>: HDD는 자기 디스크(플래터)와 헤드 등 <em>기계적 부품</em>을 사용하므로 충격에 취약합니다.
+          반면 SSD는 낸드 플래시 메모리 기반으로 기계적 부품이 없어 충격에 강합니다.
+          즉, SSD가 HDD보다 충격에 더 강합니다.
+        </div>
+      </div>
+
+      <!-- 상-2 (보기조합형) -->
+      <div class="q-card" id="q12">
+        <div class="q-header">
+          <span class="q-number-badge high">상 · 2번</span>
+          <span class="type-badge combo">보기조합형</span>
+        </div>
+        <p class="q-text">다음 &lt;보기&gt;에서 <strong>CPU가 프로그램을 실행하는 과정</strong>에 대한 설명으로 옳은 것을 모두 고른 것은?</p>
+        <div class="bogi-box">
+          <div class="bogi-title">〈 보 기 〉</div>
+          <div class="bogi-items">
+            <div class="bogi-item"><strong>ㄱ.</strong> 프로그램은 실행 전 보조기억장치에서 주기억장치(RAM)로 불러와진다.</div>
+            <div class="bogi-item"><strong>ㄴ.</strong> CPU는 RAM에 올라온 명령어를 읽어 처리한다.</div>
+            <div class="bogi-item"><strong>ㄷ.</strong> CPU의 처리 속도는 클럭 속도와 코어 수에 영향을 받는다.</div>
+            <div class="bogi-item"><strong>ㄹ.</strong> 처리 결과는 항상 바로 HDD에 직접 저장된다.</div>
+            <div class="bogi-item"><strong>ㅁ.</strong> RAM의 용량은 CPU 처리 속도에 전혀 영향을 주지 않는다.</div>
+          </div>
+        </div>
+        <div class="options" id="opts12">
+          <div class="option" onclick="answer(12,1,3)"><span class="num">①</span> ㄱ, ㄷ</div>
+          <div class="option" onclick="answer(12,2,3)"><span class="num">②</span> ㄴ, ㄹ</div>
+          <div class="option" onclick="answer(12,3,3)"><span class="num">③</span> ㄱ, ㄴ, ㄷ</div>
+          <div class="option" onclick="answer(12,4,3)"><span class="num">④</span> ㄴ, ㄷ, ㄹ</div>
+          <div class="option" onclick="answer(12,5,3)"><span class="num">⑤</span> ㄱ, ㄴ, ㄷ, ㄹ</div>
+        </div>
+        <div class="explanation" id="exp12">
+          <div class="exp-title">📚 해설</div>
+          옳은 것: <em>ㄱ</em>(프로그램 로딩), <em>ㄴ</em>(CPU→RAM 명령어 처리), <em>ㄷ</em>(클럭·코어 영향).<br>
+          <strong>ㄹ. 틀림</strong>: 처리 결과는 먼저 RAM에 저장되고, 필요 시 HDD에 기록됩니다.<br>
+          <strong>ㅁ. 틀림</strong>: RAM 용량이 부족하면 가상 메모리(HDD 사용)로 전환되어 속도가 느려집니다.
+        </div>
+      </div>
+
+      <!-- 상-3 (일반) -->
+      <div class="q-card" id="q13">
+        <div class="q-header">
+          <span class="q-number-badge high">상 · 3번</span>
+          <span class="type-badge">객관식</span>
+        </div>
+        <p class="q-text">아날로그 신호를 디지털 신호로 변환하는 과정의 <strong>순서</strong>로 올바른 것은?</p>
+        <div class="options" id="opts13">
+          <div class="option" onclick="answer(13,1,1)"><span class="num">①</span> 표본화 → 양자화 → 부호화</div>
+          <div class="option" onclick="answer(13,2,1)"><span class="num">②</span> 부호화 → 표본화 → 양자화</div>
+          <div class="option" onclick="answer(13,3,1)"><span class="num">③</span> 양자화 → 부호화 → 표본화</div>
+          <div class="option" onclick="answer(13,4,1)"><span class="num">④</span> 표본화 → 부호화 → 양자화</div>
+          <div class="option" onclick="answer(13,5,1)"><span class="num">⑤</span> 양자화 → 표본화 → 부호화</div>
+        </div>
+        <div class="explanation" id="exp13">
+          <div class="exp-title">📚 해설</div>
+          아날로그 → 디지털 변환(ADC) 3단계:
+          <br>① <strong>표본화(Sampling)</strong>: 연속 신호에서 일정 간격으로 값을 추출
+          <br>② <strong>양자화(Quantization)</strong>: 추출한 값을 정해진 레벨(단계) 중 가까운 값으로 근사
+          <br>③ <strong>부호화(Encoding)</strong>: 양자화된 값을 0과 1의 이진수로 변환
+        </div>
+      </div>
+
+      <!-- 상-4 (일반) -->
+      <div class="q-card" id="q14">
+        <div class="q-header">
+          <span class="q-number-badge high">상 · 4번</span>
+          <span class="type-badge">객관식</span>
+        </div>
+        <p class="q-text"><strong>라우터(Router)</strong>의 기능으로 가장 옳은 것은?</p>
+        <div class="options" id="opts14">
+          <div class="option" onclick="answer(14,1,2)"><span class="num">①</span> 아날로그 신호를 디지털 신호로 변환한다.</div>
+          <div class="option" onclick="answer(14,2,2)"><span class="num">②</span> 네트워크에서 데이터 패킷의 최적 전송 경로를 결정하여 전달한다.</div>
+          <div class="option" onclick="answer(14,3,2)"><span class="num">③</span> 처리 중인 데이터를 임시 저장하여 CPU에 빠르게 공급한다.</div>
+          <div class="option" onclick="answer(14,4,2)"><span class="num">④</span> 전기 신호를 광 신호로 변환하여 장거리 전송을 가능하게 한다.</div>
+          <div class="option" onclick="answer(14,5,2)"><span class="num">⑤</span> 각 하드웨어 부품들을 물리적으로 연결하는 회로 기판이다.</div>
+        </div>
+        <div class="explanation" id="exp14">
+          <div class="exp-title">📚 해설</div>
+          <strong>라우터</strong>는 인터넷에서 데이터 패킷이 목적지까지 가는 <em>최적 경로(라우팅)</em>를 결정하고 전달하는 장치입니다.
+          ①은 모뎀, ③은 RAM, ④는 광전 변환기(미디어 컨버터), ⑤는 메인보드입니다.
+        </div>
+      </div>
+
+      <!-- 상-5 (보기조합형) -->
+      <div class="q-card" id="q15">
+        <div class="q-header">
+          <span class="q-number-badge high">상 · 5번</span>
+          <span class="type-badge combo">보기조합형</span>
+        </div>
+        <p class="q-text">다음 &lt;보기&gt;에서 <strong>정보 통신 기술의 발전</strong>과 관련된 설명으로 옳은 것을 모두 고른 것은?</p>
+        <div class="bogi-box">
+          <div class="bogi-title">〈 보 기 〉</div>
+          <div class="bogi-items">
+            <div class="bogi-item"><strong>ㄱ.</strong> 통신 기술은 유선 중심에서 무선 중심으로 발전해 왔다.</div>
+            <div class="bogi-item"><strong>ㄴ.</strong> 통신 세대(1G→5G)가 바뀌어도 전송 속도는 크게 변하지 않는다.</div>
+            <div class="bogi-item"><strong>ㄷ.</strong> IoT(사물인터넷)는 정보 처리 시스템과 정보 전송 시스템이 융합된 기술이다.</div>
+            <div class="bogi-item"><strong>ㄹ.</strong> 5G는 4G보다 빠른 전송 속도와 낮은 지연 시간을 제공한다.</div>
+            <div class="bogi-item"><strong>ㅁ.</strong> 클라우드 서비스는 원격 서버를 이용해 데이터를 저장·처리할 수 있는 기술이다.</div>
+          </div>
+        </div>
+        <div class="options" id="opts15">
+          <div class="option" onclick="answer(15,1,4)"><span class="num">①</span> ㄱ, ㄴ</div>
+          <div class="option" onclick="answer(15,2,4)"><span class="num">②</span> ㄴ, ㄷ</div>
+          <div class="option" onclick="answer(15,3,4)"><span class="num">③</span> ㄱ, ㄷ, ㄹ</div>
+          <div class="option" onclick="answer(15,4,4)"><span class="num">④</span> ㄱ, ㄷ, ㄹ, ㅁ</div>
+          <div class="option" onclick="answer(15,5,4)"><span class="num">⑤</span> ㄱ, ㄴ, ㄷ, ㄹ, ㅁ</div>
+        </div>
+        <div class="explanation" id="exp15">
+          <div class="exp-title">📚 해설</div>
+          ㄱ(유선→무선 발전 ✅) · ㄷ(IoT = 처리+전송 융합 ✅) · ㄹ(5G 고속·저지연 ✅) · ㅁ(클라우드 ✅)은 모두 옳습니다.<br>
+          <strong>ㄴ. 틀림</strong>: 1G(음성) → 2G → 3G → 4G LTE → 5G로 세대가 바뀔수록 전송 속도는 획기적으로 빨라졌습니다.
+        </div>
+      </div>
+
+    </div><!-- /section-high -->
+
+  </div><!-- /assessment-screen -->
+
+  <!-- ── 결과 화면 ── -->
+  <div id="result-screen">
+    <div class="result-emoji" id="result-emoji">🎉</div>
+    <div class="result-stars" id="result-stars"></div>
+    <div class="result-title" id="result-title">형성평가 완료!</div>
+    <div class="result-sub" id="result-sub"></div>
+
+    <div class="result-grid">
+      <div class="result-card low">
+        <div class="rc-label">🟢 하 (기초)</div>
+        <div class="rc-score" id="r-low">-</div>
+        <div class="rc-detail">/ 5문항</div>
+      </div>
+      <div class="result-card mid">
+        <div class="rc-label">🟡 중 (보통)</div>
+        <div class="rc-score" id="r-mid">-</div>
+        <div class="rc-detail">/ 5문항</div>
+      </div>
+      <div class="result-card high">
+        <div class="rc-label">🔴 상 (심화)</div>
+        <div class="rc-score" id="r-high">-</div>
+        <div class="rc-detail">/ 5문항</div>
+      </div>
+    </div>
+
+    <div class="result-total">
+      <div class="rt-label">총점</div>
+      <div><span class="rt-score" id="r-total">0</span><span class="rt-max"> / 15</span></div>
+    </div>
+
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-secondary" onclick="retryAssessment()">🔄 다시 풀기</button>
+      <button class="btn btn-blue"      onclick="reviewAnswers()">📋 해설 다시 보기</button>
+      <a class="btn" href="index.html">🏠 홈으로</a>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  // ── 상태 ──
+  const state = {
+    answers: {},   // { qNum: selectedChoice }
+    correct: {},   // { qNum: correctChoice }
+    score: { low: 0, mid: 0, high: 0 },
+    answered: { low: 0, mid: 0, high: 0 },
+    currentTab: 'low'
+  };
+
+  // 정답 맵 (qNum → correctChoice)
+  const ANSWERS = {
+    1:4,  2:3,  3:3,  4:3,  5:3,
+    6:2,  7:3,  8:4,  9:3, 10:4,
+    11:4, 12:3, 13:1, 14:2, 15:4
+  };
+
+  const DIFF = {
+    1:'low', 2:'low', 3:'low', 4:'low', 5:'low',
+    6:'mid', 7:'mid', 8:'mid', 9:'mid',10:'mid',
+    11:'high',12:'high',13:'high',14:'high',15:'high'
+  };
+
+  function startAssessment() {
+    document.getElementById('intro-screen').style.display = 'none';
+    document.getElementById('assessment-screen').style.display = 'block';
+    switchTab('low');
+  }
+
+  function switchTab(diff) {
+    ['low','mid','high'].forEach(d => {
+      document.getElementById('section-' + d).classList.toggle('active', d === diff);
+      const tab = document.getElementById('tab-' + d);
+      tab.className = 'diff-tab';
+      if (d === diff) tab.classList.add('active-' + d);
+    });
+    state.currentTab = diff;
+    updateTabLabels();
+  }
+
+  function updateTabLabels() {
+    const labels = { low:'🟢 하 (기초)', mid:'🟡 중 (보통)', high:'🔴 상 (심화)' };
+    const done   = { low: state.answered.low, mid: state.answered.mid, high: state.answered.high };
+    ['low','mid','high'].forEach(d => {
+      const tab = document.getElementById('tab-' + d);
+      const cnt = done[d];
+      const check = cnt === 5 ? ' ✅' : (cnt > 0 ? ` (${cnt}/5)` : '');
+      tab.innerHTML = labels[d] + `<span class="tab-check">${check}</span>`;
+      if (d === state.currentTab) tab.classList.add('active-' + d);
+    });
+  }
+
+  function answer(qNum, chosen, correct) {
+    if (state.answers[qNum] !== undefined) return; // 이미 답함
+
+    state.answers[qNum] = chosen;
+    const diff = DIFF[qNum];
+    state.answered[diff]++;
+
+    const isCorrect = (chosen === correct);
+    if (isCorrect) state.score[diff]++;
+
+    // 선택지 스타일
+    const opts = document.getElementById('opts' + qNum);
+    opts.querySelectorAll('.option').forEach((el, i) => {
+      el.classList.add('disabled');
+      if (i + 1 === chosen)  el.classList.add(isCorrect ? 'correct' : 'wrong');
+      if (!isCorrect && i + 1 === correct) el.classList.add('correct');
+    });
+
+    // 해설 표시
+    const exp = document.getElementById('exp' + qNum);
+    exp.style.display = 'block';
+    exp.classList.add(isCorrect ? 'correct-exp' : 'wrong-exp');
+    exp.querySelector('.exp-title').textContent = isCorrect ? '✅ 정답입니다!' : '❌ 오답입니다. 해설을 확인하세요.';
+
+    // 카드 스타일
+    document.getElementById('q' + qNum).classList.add('answered');
+
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = Object.keys(state.answers).length;
+    document.getElementById('progress-text').textContent = total + ' / 15 문항';
+    document.getElementById('progress-fill').style.width = (total / 15 * 100) + '%';
+
+    document.getElementById('chip-low').textContent  = state.score.low  + '/' + state.answered.low;
+    document.getElementById('chip-mid').textContent  = state.score.mid  + '/' + state.answered.mid;
+    document.getElementById('chip-high').textContent = state.score.high + '/' + state.answered.high;
+
+    updateTabLabels();
+
+    if (total === 15) {
+      document.getElementById('finish-btn').style.display = 'inline-flex';
+    }
+  }
+
+  function showResult() {
+    document.getElementById('assessment-screen').style.display = 'none';
+    const rs = document.getElementById('result-screen');
+    rs.style.display = 'block';
+
+    const total = state.score.low + state.score.mid + state.score.high;
+    document.getElementById('r-low').textContent  = state.score.low;
+    document.getElementById('r-mid').textContent  = state.score.mid;
+    document.getElementById('r-high').textContent = state.score.high;
+    document.getElementById('r-total').textContent = total;
+
+    const pct = total / 15;
+    let emoji, stars, title, sub;
+    if (pct >= 14/15) {
+      emoji='🏆'; stars='⭐⭐⭐⭐⭐'; title='최우수!'; sub='정보 통신 기술 개념을 완벽하게 이해했습니다!';
+    } else if (pct >= 11/15) {
+      emoji='😊'; stars='⭐⭐⭐⭐'; title='우수!'; sub='핵심 개념을 잘 이해하고 있습니다. 틀린 문항을 다시 확인해 보세요.';
+    } else if (pct >= 8/15) {
+      emoji='🙂'; stars='⭐⭐⭐'; title='보통'; sub='기본 개념은 갖추었습니다. 해설을 통해 부족한 부분을 보완하세요.';
+    } else if (pct >= 5/15) {
+      emoji='📚'; stars='⭐⭐'; title='노력 필요'; sub='학습 내용을 다시 복습하고 재도전해 보세요!';
+    } else {
+      emoji='💪'; stars='⭐'; title='분발 필요'; sub='정보 통신 기술 개념을 처음부터 다시 학습해 보세요.';
+    }
+
+    document.getElementById('result-emoji').textContent = emoji;
+    document.getElementById('result-stars').textContent = stars;
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-sub').textContent = sub;
+  }
+
+  function retryAssessment() {
+    // 상태 초기화
+    state.answers = {};
+    state.score   = { low:0, mid:0, high:0 };
+    state.answered = { low:0, mid:0, high:0 };
+
+    // 모든 문항 초기화
+    for (let q = 1; q <= 15; q++) {
+      const opts = document.getElementById('opts' + q);
+      opts.querySelectorAll('.option').forEach(el => {
+        el.className = 'option';
+      });
+      const exp = document.getElementById('exp' + q);
+      exp.style.display = 'none';
+      exp.className = 'explanation';
+      document.getElementById('q' + q).classList.remove('answered');
+    }
+
+    document.getElementById('progress-fill').style.width = '0%';
+    document.getElementById('progress-text').textContent = '0 / 15 문항';
+    ['low','mid','high'].forEach(d => {
+      document.getElementById('chip-' + d).textContent = '0/5';
+    });
+    document.getElementById('finish-btn').style.display = 'none';
+
+    document.getElementById('result-screen').style.display = 'none';
+    document.getElementById('assessment-screen').style.display = 'block';
+    switchTab('low');
+  }
+
+  function reviewAnswers() {
+    document.getElementById('result-screen').style.display = 'none';
+    document.getElementById('assessment-screen').style.display = 'block';
+    // 모든 해설 표시
+    for (let q = 1; q <= 15; q++) {
+      document.getElementById('exp' + q).style.display = 'block';
+    }
+    switchTab('low');
+  }
+</script>
+
+</body>
+</html>
