@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>학습활동 2 · 아날로그 ↔ 디지털 신호 변환</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { font-size: 16px; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 1000px) { .layout { grid-template-columns: 1.5fr 1fr; } }
+
+  .canvas-wrap {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    border: 2px solid var(--border);
+  }
+  canvas {
+    width: 100%;
+    height: 340px;
+    background: #fafafa;
+    border-radius: 16px;
+    touch-action: none;
+  }
+
+  .signal-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .slider-group { background: #f9f6ef; border-radius: 14px; padding: 12px 16px; }
+  .slider-group label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .slider-group label span { font-size: 16px; font-weight: 900; color: var(--primary-dark); }
+  .slider-group input[type=range] {
+    width: 100%;
+    accent-color: var(--primary);
+  }
+
+  .explanation {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    border: 2px solid var(--border);
+  }
+  .explanation h3 { color: var(--primary-dark); margin-bottom: 12px; font-size: 22px; }
+
+  .step {
+    background: #fff4d6;
+    border-left: 6px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 10px 0;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .step strong { color: var(--primary-dark); font-size: 17px; }
+
+  .binary-display {
+    font-family: 'Courier New', monospace;
+    font-size: 20px;
+    font-weight: bold;
+    background: #1a1a1a;
+    color: #51cf66;
+    padding: 16px;
+    border-radius: 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+    letter-spacing: 4px;
+    text-align: center;
+    margin: 12px 0;
+  }
+
+  .mode-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .mode-toggle button {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .mode-toggle button.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+  }
+
+  .challenge {
+    background: linear-gradient(135deg, #e7f5ff 0%, #d0ebff 100%);
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 16px;
+    border-left: 6px solid var(--blue-dark);
+  }
+  .challenge h4 { color: var(--blue-dark); margin-bottom: 8px; }
+  .challenge ol li { font-size: 15px; line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <h1>📈 아날로그 ↔ 디지털 신호 변환</h1>
+    <div class="subtitle">신호 변환 장치(모뎀)의 원리를 직접 체험!</div>
+  </div>
+  <nav><a href="/iv-1-02-simulator/index.html">🏠 홈</a></nav>
+</header>
+
+<div class="container">
+
+  <div class="layout">
+
+    <div class="canvas-wrap">
+      <div class="mode-toggle">
+        <button class="active" data-mode="convert">🔁 변환 체험 (A → D)</button>
+        <button data-mode="compare">📊 나란히 비교</button>
+      </div>
+
+      <canvas id="canvas" width="900" height="340"></canvas>
+
+      <div class="signal-controls">
+        <div class="slider-group">
+          <label>주파수 (Frequency) <span id="freqVal">2</span> Hz</label>
+          <input type="range" id="freq" min="1" max="6" step="0.5" value="2">
+        </div>
+        <div class="slider-group">
+          <label>진폭 (Amplitude) <span id="ampVal">80</span> %</label>
+          <input type="range" id="amp" min="20" max="100" step="5" value="80">
+        </div>
+        <div class="slider-group">
+          <label>샘플링 (Sampling) <span id="sampleVal">16</span> 회</label>
+          <input type="range" id="sample" min="4" max="32" step="2" value="16">
+        </div>
+        <div class="slider-group">
+          <label>임계값 (Threshold) <span id="thresholdVal">0</span></label>
+          <input type="range" id="threshold" min="-50" max="50" step="5" value="0">
+        </div>
+      </div>
+
+      <div class="binary-display" id="binaryDisplay">0101010101010101</div>
+
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn btn-blue" id="animateBtn">🎬 샘플링 애니메이션</button>
+        <button class="btn btn-secondary" id="resetBtn">↺ 기본값</button>
+      </div>
+    </div>
+
+    <div class="explanation">
+      <h3>🔍 원리 이해하기</h3>
+
+      <div class="step">
+        <strong>1️⃣ 아날로그 신호란?</strong><br>
+        소리·영상처럼 <strong>연속적으로 변하는 파형</strong>입니다.<br>마이크로 소리를 녹음하면, 공기 진동이 전기 파형(아날로그)으로 변해요.<br>파형이 높을수록 소리가 크고, 주파수가 높을수록 음이 높아요.
+      </div>
+
+      <div class="step">
+        <strong>2️⃣ 샘플링 (Sampling)</strong><br>
+        아날로그 파형의 높이를 <strong>일정 간격으로 측정</strong>하는 과정입니다.<br>샘플링 횟수가 많을수록 원본 파형에 더 가까워져요.<br>CD 음질(44,100회/초) vs MP3(압축) — 샘플링 수가 다를수록 음질이 달라져요!
+      </div>
+
+      <div class="step">
+        <strong>3️⃣ 디지털 변환 (0/1)</strong><br>
+        측정값을 임계값과 비교해 <strong>1(높음) 또는 0(낮음)</strong>으로 변환합니다.<br>이 2진수(비트) 데이터는 광케이블이나 Wi-Fi로 전송 가능해요.<br>모뎀이 바로 이 아날로그→디지털 변환을 담당합니다!
+      </div>
+
+      <div class="step">
+        <strong>4️⃣ 역변환 (수신측 모뎀)</strong><br>
+        수신 측 <strong>모뎀</strong>이 받은 디지털 신호(0/1)를 다시 아날로그로 바꿔요.<br>그 결과가 스피커나 모니터로 출력되어 우리 귀와 눈에 전달됩니다.<br>이 전체 과정이 <strong>1초에 수천~수백만 번</strong> 일어나요!
+      </div>
+
+      <div class="challenge">
+        <h4>🎯 미션</h4>
+        <ol style="padding-left:20px;">
+          <li><strong>샘플링을 4로 낮추고, 다시 32로 올려보세요.</strong><br>숫자가 클수록 디지털 신호가 원래 파형에 가까워지나요?</li>
+          <li><strong>진폭을 낮추고 임계값을 올려보세요.</strong><br>0이 많이 나올까요, 1이 많이 나올까요? 왜 그럴까요?</li>
+          <li><strong>🎬 애니메이션 버튼</strong>을 눌러 샘플링 과정을 천천히 관찰해 보세요.<br>샘플링 지점(노란 점)이 늘어날수록 어떻게 달라지나요?</li>
+        </ol>
+      </div>
+
+      <div style="background:linear-gradient(135deg,#f3f0ff,#e5dbff);border-radius:16px;padding:18px 20px;margin-top:16px;border-left:6px solid #9775fa;">
+        <h4 style="color:#5f3dc4;font-size:17px;margin-bottom:10px;">📡 핵심 정리</h4>
+        <div style="font-size:15px;line-height:1.8;">
+          <strong>정보 전송 시스템에서 모뎀의 역할:</strong><br>
+          아날로그(전화선/케이블) ↔ 디지털(컴퓨터) 신호를 서로 변환<br><br>
+          <strong>샘플링 ↑</strong> = 더 정확한 디지털 변환 = 더 높은 음질/화질<br>
+          <strong>샘플링 ↓</strong> = 데이터 양이 줄어 전송이 빠름 (압축 원리)
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+const freqInput = document.getElementById('freq');
+const ampInput = document.getElementById('amp');
+const sampleInput = document.getElementById('sample');
+const thresholdInput = document.getElementById('threshold');
+
+const freqVal = document.getElementById('freqVal');
+const ampVal = document.getElementById('ampVal');
+const sampleVal = document.getElementById('sampleVal');
+const thresholdVal = document.getElementById('thresholdVal');
+
+const binaryDisplay = document.getElementById('binaryDisplay');
+
+let mode = 'convert';
+let animateIdx = null;
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+window.addEventListener('resize', resize);
+
+function draw() {
+  const W = canvas.clientWidth;
+  const H = canvas.clientHeight;
+  ctx.clearRect(0, 0, W, H);
+
+  const freq = parseFloat(freqInput.value);
+  const amp = parseFloat(ampInput.value) / 100;
+  const samples = parseInt(sampleInput.value);
+  const threshold = parseFloat(thresholdInput.value) / 100;
+
+  const midY = H / 2;
+  const margin = 40;
+  const innerW = W - margin * 2;
+
+  // Grid
+  ctx.strokeStyle = '#eee';
+  ctx.lineWidth = 1;
+  for (let x = margin; x <= W - margin; x += innerW / 10) {
+    ctx.beginPath(); ctx.moveTo(x, 20); ctx.lineTo(x, H - 20); ctx.stroke();
+  }
+  for (let y = 20; y <= H - 20; y += (H - 40) / 6) {
+    ctx.beginPath(); ctx.moveTo(margin, y); ctx.lineTo(W - margin, y); ctx.stroke();
+  }
+
+  // X-axis
+  ctx.strokeStyle = '#bbb';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(margin, midY); ctx.lineTo(W - margin, midY); ctx.stroke();
+
+  // Threshold line
+  const thresholdY = midY - threshold * (H / 3);
+  ctx.strokeStyle = '#ff6b6b';
+  ctx.setLineDash([6, 4]);
+  ctx.beginPath(); ctx.moveTo(margin, thresholdY); ctx.lineTo(W - margin, thresholdY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#ff6b6b';
+  ctx.font = 'bold 11px sans-serif';
+  ctx.fillText('임계값', W - margin - 40, thresholdY - 6);
+
+  // Analog wave
+  ctx.strokeStyle = '#1c7ed6';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let x = 0; x <= innerW; x++) {
+    const t = x / innerW;
+    const y = midY - Math.sin(t * Math.PI * 2 * freq) * (H / 3) * amp;
+    if (x === 0) ctx.moveTo(margin + x, y); else ctx.lineTo(margin + x, y);
+  }
+  ctx.stroke();
+
+  // Sample points & digital signal
+  const bits = [];
+  const sampleXs = [];
+  for (let i = 0; i < samples; i++) {
+    const t = i / samples;
+    const x = margin + t * innerW;
+    const analogY = midY - Math.sin(t * Math.PI * 2 * freq) * (H / 3) * amp;
+    const bit = analogY < thresholdY ? 1 : 0; // y is inverted; lower y = higher signal
+    bits.push(bit);
+    sampleXs.push(x);
+
+    // Sample marker (dot)
+    ctx.fillStyle = '#ffb400';
+    ctx.beginPath(); ctx.arc(x, analogY, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#e59c00';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Drop line
+    ctx.strokeStyle = 'rgba(255, 180, 0, 0.3)';
+    ctx.setLineDash([2, 2]);
+    ctx.beginPath(); ctx.moveTo(x, analogY); ctx.lineTo(x, midY); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Draw digital signal (square wave)
+  if (mode === 'convert' || mode === 'compare') {
+    const baseY = mode === 'compare' ? H - 60 : midY;
+    const lowY = baseY + 40;
+    const highY = baseY - 40;
+
+    ctx.strokeStyle = '#2f9e44';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let i = 0; i < bits.length; i++) {
+      const x1 = sampleXs[i];
+      const x2 = i < bits.length - 1 ? sampleXs[i + 1] : (margin + innerW);
+      const y = bits[i] === 1 ? highY : lowY;
+      if (i === 0) ctx.moveTo(x1, y); else {
+        const prevY = bits[i - 1] === 1 ? highY : lowY;
+        if (prevY !== y) ctx.lineTo(x1, y);
+        else ctx.lineTo(x1, y);
+      }
+      ctx.lineTo(x2, y);
+    }
+    ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = '#2f9e44';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('1', margin - 16, highY + 4);
+    ctx.fillText('0', margin - 16, lowY + 4);
+
+    // Bit labels
+    ctx.fillStyle = '#444';
+    ctx.font = 'bold 11px monospace';
+    for (let i = 0; i < bits.length && i < 32; i++) {
+      ctx.fillText(bits[i], sampleXs[i] - 3, highY - 14);
+    }
+  }
+
+  // Legend
+  ctx.fillStyle = '#1c7ed6';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillText('∿ 아날로그 신호', 12, 18);
+  ctx.fillStyle = '#2f9e44';
+  ctx.fillText('▁▔ 디지털 신호', 160, 18);
+  ctx.fillStyle = '#ffb400';
+  ctx.fillText('● 샘플링 지점', 300, 18);
+
+  // Binary display
+  binaryDisplay.textContent = bits.join(' ');
+}
+
+[freqInput, ampInput, sampleInput, thresholdInput].forEach(input => {
+  input.addEventListener('input', () => {
+    freqVal.textContent = freqInput.value;
+    ampVal.textContent = ampInput.value;
+    sampleVal.textContent = sampleInput.value;
+    thresholdVal.textContent = thresholdInput.value;
+    draw();
+  });
+});
+
+document.querySelectorAll('.mode-toggle button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-toggle button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mode = btn.dataset.mode;
+    draw();
+  });
+});
+
+document.getElementById('animateBtn').addEventListener('click', () => {
+  if (animateIdx !== null) return;
+  const target = parseInt(sampleInput.value);
+  let cur = 2;
+  sampleInput.value = cur;
+  sampleVal.textContent = cur;
+  draw();
+  animateIdx = setInterval(() => {
+    cur += 2;
+    if (cur > target) {
+      clearInterval(animateIdx);
+      animateIdx = null;
+      return;
+    }
+    sampleInput.value = cur;
+    sampleVal.textContent = cur;
+    draw();
+  }, 200);
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  freqInput.value = 2; ampInput.value = 80; sampleInput.value = 16; thresholdInput.value = 0;
+  freqVal.textContent = 2; ampVal.textContent = 80; sampleVal.textContent = 16; thresholdVal.textContent = 0;
+  draw();
+});
+
+resize();
+</script>
+
+</body>
+</html>
