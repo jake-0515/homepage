@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEP 1 · AI 학습 실험실 | AI 시대 무엇을 배워야 할까</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.stage { display: none; }
+.stage.active { display: block; animation: fadeUp 0.35s ease-out; }
+
+.steps { display: flex; gap: 10px; margin-bottom: 26px; flex-wrap: wrap; }
+.steps .s {
+  flex: 1 1 170px; background: white; border: 2px solid var(--border);
+  border-radius: 14px; padding: 11px 16px; font-weight: 800; font-size: 14.5px;
+  color: var(--text-light);
+}
+.steps .s.on { background: var(--primary); border-color: var(--primary); color: white; }
+.steps .s.done { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+
+.lab { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .lab { grid-template-columns: 1fr; } }
+
+.specimen {
+  background: #fbfaff; border: 2px solid var(--border); border-radius: 20px;
+  padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.specimen svg { width: 200px; height: 200px; border-radius: 16px; }
+.choice { display: flex; gap: 12px; }
+.choice button {
+  font-size: 17px; font-weight: 900; padding: 13px 26px; border-radius: 16px;
+  border: 3px solid var(--border); background: white; cursor: pointer;
+  font-family: inherit; transition: transform .12s, border-color .15s, background .15s;
+}
+.choice button:hover { transform: translateY(-3px); border-color: var(--primary); background: var(--primary-soft); }
+.choice button .em { font-size: 26px; display: block; }
+
+.examples { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.example { text-align: center; }
+.example svg { width: 132px; height: 132px; border-radius: 14px; border: 3px solid var(--border); }
+.example .tag { font-weight: 900; margin-top: 6px; font-size: 15px; }
+
+.mini-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; max-height: 168px; overflow-y: auto; }
+.mini { position: relative; }
+.mini svg { width: 50px; height: 50px; border-radius: 8px; border: 2px solid var(--border); display: block; }
+.mini .lab-dot {
+  position: absolute; right: -3px; bottom: -3px; font-size: 13px;
+  background: white; border-radius: 50%; line-height: 1; padding: 1px;
+}
+
+.vec { display: flex; gap: 1px; align-items: flex-end; height: 52px; margin-top: 8px; }
+.vec i { display: block; border-radius: 2px 2px 0 0; }
+.vec i.info  { flex: 0 0 15px; background: var(--primary); }
+.vec i.info:nth-of-type(4) { margin-right: 12px; }
+.vec i.noise { flex: 1 1 0; min-width: 0; background: #cfcbe6; }
+.vec-legend { font-size: 12.5px; color: var(--text-light); margin-top: 6px; }
+
+canvas#curve { width: 100%; height: 190px; display: block; }
+
+.result-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 760px) { .result-row { grid-template-columns: 1fr; } }
+.result-box { border-radius: 20px; padding: 22px; border: 3px solid; text-align: center; }
+.result-box.human { background: var(--human-soft); border-color: var(--human); }
+.result-box.ai { background: var(--ai-soft); border-color: var(--primary); }
+.result-box .big { font-size: 46px; font-weight: 900; line-height: 1.1; }
+.result-box.human .big { color: var(--human-dark); }
+.result-box.ai .big { color: var(--primary-dark); }
+.result-box .cap { font-size: 14.5px; font-weight: 700; color: var(--text-light); margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <h1>🤖 STEP 1 · AI 학습 실험실</h1>
+    <div class="subtitle">인공지능은 몇 장을 봐야 구분할 수 있을까?</div>
+  </div>
+  <nav>
+    <a href="index.html">🏠 홈</a>
+    <a href="sim_detect.html">다음 STEP 2 →</a>
+  </nav>
+</header>
+
+<div class="container narrow">
+
+  <div class="steps">
+    <div class="s on"   id="st1">① 사람이 먼저 도전</div>
+    <div class="s"      id="st2">② AI 훈련시키기</div>
+    <div class="s"      id="st3">③ 사람 vs AI 비교</div>
+  </div>
+
+  <!-- ══════════ STAGE 1 : 사람 ══════════ -->
+  <section class="stage active" id="stage1">
+    <div class="card">
+      <h3 style="font-size:22px">🧑 먼저 사람이 도전합니다</h3>
+      <p style="color:var(--text-light);margin:6px 0 18px">
+        아래 두 장이 여러분이 받는 <b>학습 데이터 전부</b>입니다. 딱 한 장씩만 보고 특징을 파악해 보세요.
+      </p>
+
+      <div class="examples" id="humanExamples"></div>
+
+      <div class="hint" style="margin-top:18px">
+        👀 무엇을 보고 구분했나요? 귀 모양 · 얼굴 형태 · 수염 길이 · 주둥이 길이 중에서 골라 보세요.
+        (배경의 알록달록한 <b>무늬 칸은 아무 의미 없는 방해 정보</b>입니다. 여러분은 이미 무시하고 있죠?)
+      </div>
+
+      <div style="text-align:center;margin-top:22px">
+        <button class="btn big" onclick="startHumanQuiz()">2장만 보고 문제 풀기 시작 →</button>
+      </div>
+    </div>
+
+    <div class="card" id="humanQuiz" style="margin-top:22px;display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <h3 style="font-size:20px">사람 테스트 <span id="hqNo">1</span> / 8</h3>
+        <span class="badge human" id="hqScore">맞힌 개수 0</span>
+      </div>
+      <div class="progress-track" style="margin:12px 0 18px"><div class="progress-fill human" id="hqBar"></div></div>
+
+      <div class="specimen">
+        <svg id="hqSvg" viewBox="0 0 160 160"></svg>
+        <div class="choice">
+          <button onclick="answerHuman('cat')"><span class="em">🐱</span>고양이</button>
+          <button onclick="answerHuman('dog')"><span class="em">🐶</span>강아지</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ STAGE 2 : AI ══════════ -->
+  <section class="stage" id="stage2">
+    <div class="card">
+      <h3 style="font-size:22px">🤖 이번엔 AI를 훈련시킵니다</h3>
+      <p style="color:var(--text-light);margin:6px 0 16px">
+        여러분이 그림을 보고 <b>이름표(라벨)</b>를 붙여 주면, 그것이 AI의 학습 데이터가 됩니다.
+        라벨을 붙일 때마다 AI가 새 문제 <b>200개</b>를 푼 정확도가 오른쪽에 표시됩니다.
+      </p>
+
+      <div class="lab">
+        <div>
+          <div class="specimen">
+            <svg id="trSvg" viewBox="0 0 160 160"></svg>
+            <div class="choice">
+              <button onclick="labelIt('cat')"><span class="em">🐱</span>고양이</button>
+              <button onclick="labelIt('dog')"><span class="em">🐶</span>강아지</button>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:16px">
+            <h3 style="font-size:16px">🔍 AI가 실제로 보는 것</h3>
+            <div class="panel-sub" style="margin-bottom:8px">AI에게 그림은 <b>숫자 200개</b>일 뿐입니다.</div>
+            <div class="vec" id="vecBars"></div>
+            <div class="vec-legend">
+              <span style="color:var(--primary);font-weight:800">■ 왼쪽 굵은 4개</span> = 귀·얼굴·수염·주둥이 (진짜 중요한 정보)<br>
+              <span style="color:#a9a4c9;font-weight:800">■ 나머지 196개</span> = 배경 무늬 14×14칸 (아무 의미 없는 정보)<br>
+              여러분은 배경 무늬를 <b>저절로 무시</b>하지만, AI는 <b>어느 것이 중요한지 미리 알지 못합니다.</b>
+              그래서 수많은 사례를 봐야 스스로 알아낼 수 있습니다.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <h3 style="font-size:17px">📈 AI 성적표</h3>
+            <div class="panel-sub">새 문제 200개에 대한 정답률</div>
+            <div class="stat-row">
+              <div class="stat"><div class="label">학습 데이터</div><div class="value" id="nTrain">0</div></div>
+              <div class="stat green"><div class="label">AI 정확도</div><div class="value" id="aiAcc">-</div></div>
+            </div>
+            <div class="progress-track" style="margin-top:14px"><div class="progress-fill" id="aiBar"></div></div>
+            <canvas id="curve" width="560" height="380"></canvas>
+            <div class="vec-legend" style="text-align:center">가로 : 학습 데이터 수 &nbsp;|&nbsp; 세로 : 정확도</div>
+          </div>
+
+          <div class="panel" style="margin-top:16px">
+            <h3 style="font-size:16px">🗂️ 내가 만든 학습 데이터</h3>
+            <div class="mini-grid" id="miniGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hint" style="margin-top:18px" id="trainHint">
+        🎯 목표 : AI 정확도를 <b>85% 이상</b>으로 올려 보세요. 몇 장이 필요할까요?
+      </div>
+
+      <div style="text-align:center;margin-top:20px">
+        <button class="btn btn-secondary" onclick="autoLabel(10)">⚡ 10장 한 번에 학습시키기</button>
+        <button class="btn" id="goCompare" onclick="showCompare()" disabled>결과 비교하기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ STAGE 3 : 비교 ══════════ -->
+  <section class="stage" id="stage3">
+    <div class="card">
+      <h3 style="font-size:22px">📊 사람 vs 인공지능</h3>
+      <p style="color:var(--text-light);margin:6px 0 20px">같은 문제를 푼 결과입니다.</p>
+
+      <div class="result-row">
+        <div class="result-box human">
+          <div style="font-size:40px">🧑</div>
+          <div class="big" id="rHumanAcc">-</div>
+          <div class="cap">사람의 정답률</div>
+          <div style="margin-top:12px;font-weight:900;color:var(--human-dark);font-size:18px">
+            학습 데이터 <span style="font-size:26px">2</span>장
+          </div>
+        </div>
+        <div class="result-box ai">
+          <div style="font-size:40px">🤖</div>
+          <div class="big" id="rAiAcc">-</div>
+          <div class="cap">AI의 정답률</div>
+          <div style="margin-top:12px;font-weight:900;color:var(--primary-dark);font-size:18px">
+            학습 데이터 <span style="font-size:26px" id="rAiN">0</span>장
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:20px">
+        <h3 style="font-size:17px">🧮 AI가 85%에 도달하기까지</h3>
+        <div class="panel-sub" id="milestone">아직 85%에 도달하지 않았습니다.</div>
+        <div class="stat-row">
+          <div class="stat"><div class="label">내가 붙인 라벨</div><div class="value" id="mLabels">0</div></div>
+          <div class="stat"><div class="label">라벨 정확도</div><div class="value" id="mQuality">-</div></div>
+          <div class="stat green"><div class="label">최종 AI 정확도</div><div class="value" id="mFinal">-</div></div>
+        </div>
+      </div>
+
+      <div class="insight">
+        <h3>💡 오늘의 발견 — 맥락적 사고</h3>
+        <p>인공지능은 엄청난 양의 <b>데이터를 학습해야</b> 비로소 무언가를 할 수 있습니다.
+           무엇이 중요한 특징인지 스스로 알지 못한 채, 그림 전체를 숫자로 받아들이고
+           수많은 사례에서 규칙을 찾아내기 때문입니다.</p>
+        <p>반면 사람은 <b>단 한두 번의 경험만으로도 상황을 파악하고 행동</b>합니다.
+           “귀가 뾰족하네, 수염이 기네”처럼 <b>무엇이 중요한지를 스스로 골라내는 힘</b>,
+           이것이 인공지능이 아직 따라오지 못한 <b>맥락적 사고</b>입니다.</p>
+        <p>또 한 가지. 내가 이름표를 잘못 붙이면 AI도 똑같이 틀리게 배웁니다.
+           AI의 실력은 결국 <b>사람이 만든 데이터의 품질</b>에 달려 있습니다.</p>
+      </div>
+
+      <div class="page-nav">
+        <button class="btn btn-secondary" onclick="location.href='index.html'">🏠 홈으로</button>
+        <button class="btn" onclick="location.href='sim_detect.html'">STEP 2 · 진짜? 가짜? →</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════ 데이터 생성 ══════════════ */
+// AI 입력 = 모양 정보 4개 + 배경 무늬 14×14(196칸) = 모두 200개의 숫자.
+// 방해 정보를 이만큼 넣어야 "AI는 데이터가 많이 필요하다"가 실제로 재현된다.
+// (방해 정보가 12개뿐이면 AI가 2장만 보고도 98%를 맞혀 수업 의도가 성립하지 않는다)
+const INFO = 4, TILE = 14, NOISE = TILE * TILE, DIM = INFO + NOISE;
+const CAT_BASE = [0.82, 0.80, 0.86, 0.20];   // 귀뾰족 / 얼굴둥글 / 수염김 / 주둥이길이
+const DOG_BASE = [0.28, 0.30, 0.18, 0.82];
+const SIGMA = 0.21;
+
+function gauss() {
+  let u = 0, v = 0;
+  while (u === 0) u = Math.random();
+  while (v === 0) v = Math.random();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+const clamp01 = x => Math.max(0, Math.min(1, x));
+
+function makeSample(species) {
+  const base = species === 'cat' ? CAT_BASE : DOG_BASE;
+  const info = base.map(b => clamp01(b + gauss() * SIGMA));
+  const noise = Array.from({ length: NOISE }, () => Math.random());
+  return { species, v: info.concat(noise) };
+}
+function randSample() { return makeSample(Math.random() < 0.5 ? 'cat' : 'dog'); }
+
+/* ══════════════ 그림 그리기 ══════════════ */
+const FUR = ['#f4a261', '#d8cfc4', '#9c8b7a', '#e9c46a', '#b8b8c8', '#8d7b68'];
+
+function drawSVG(s) {
+  const [ear, face, whis, snout] = s.v;
+  const n = s.v.slice(INFO);
+  const fur = FUR[Math.floor(n[3] * FUR.length) % FUR.length];
+  const bgHue = Math.floor(n[0] * 360);
+  const cx = 80, cy = 86;
+  const rx = 30 + face * 20, ry = 48 - face * 4;
+
+  // 귀 : pointiness 가 낮으면 stroke 를 두껍게 해서 둥글게 보이도록
+  const earH = ry * (0.55 + ear * 0.95);
+  const round = (1 - ear) * 15 + 2;
+  const earPath = (dir) => {
+    const bx = cx + dir * rx * 0.62, tx = cx + dir * rx * 0.92;
+    return `M ${cx + dir * rx * 0.18} ${cy - ry * 0.86}
+            L ${tx} ${cy - ry * 0.62 - earH}
+            L ${bx + dir * rx * 0.05} ${cy - ry * 0.30} Z`;
+  };
+
+  const snoutY = cy + ry * 0.30 + snout * 16;
+  const snoutRx = 11 + snout * 7, snoutRy = 8 + snout * 11;
+  const wl = 10 + whis * 34;
+
+  let whiskers = '';
+  for (let i = 0; i < 3; i++) {
+    const dy = (i - 1) * 7;
+    whiskers += `<line x1="${cx - snoutRx - 2}" y1="${snoutY + dy * 0.5}" x2="${cx - snoutRx - 2 - wl}" y2="${snoutY + dy}" stroke="#4a4458" stroke-width="1.6" stroke-linecap="round"/>`;
+    whiskers += `<line x1="${cx + snoutRx + 2}" y1="${snoutY + dy * 0.5}" x2="${cx + snoutRx + 2 + wl}" y2="${snoutY + dy}" stroke="#4a4458" stroke-width="1.6" stroke-linecap="round"/>`;
+  }
+
+  // 의미 없는 방해 정보 : 배경 무늬 14×14칸. 값 하나가 칸 하나의 밝기가 된다.
+  const T = 160 / TILE;
+  let tiles = '';
+  for (let i = 0; i < NOISE; i++) {
+    const c = i % TILE, r = (i / TILE) | 0;
+    tiles += `<rect x="${(c * T).toFixed(2)}" y="${(r * T).toFixed(2)}" width="${T.toFixed(2)}" height="${T.toFixed(2)}" fill="hsl(${bgHue} 34% ${72 + n[i] * 24}%)"/>`;
+  }
+
+  // 동물은 조금 작게 그려서 배경 무늬가 함께 보이도록 한다
+  return `
+  <rect width="160" height="160" rx="14" fill="hsl(${bgHue} 34% 82%)"/>
+  <g clip-path="inset(0 round 14px)">${tiles}</g>
+  <g transform="translate(80,84) scale(0.74) translate(-80,-84)">
+    <g stroke="${fur}" stroke-width="${round}" stroke-linejoin="round" fill="${fur}">
+      <path d="${earPath(-1)}"/><path d="${earPath(1)}"/>
+    </g>
+    <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fur}" stroke="#00000033" stroke-width="2"/>
+    <ellipse cx="${cx - rx * 0.40}" cy="${cy - ry * 0.16}" rx="6.5" ry="${7 - ear * 2.2}" fill="#2b2740"/>
+    <ellipse cx="${cx + rx * 0.40}" cy="${cy - ry * 0.16}" rx="6.5" ry="${7 - ear * 2.2}" fill="#2b2740"/>
+    <ellipse cx="${cx}" cy="${snoutY}" rx="${snoutRx}" ry="${snoutRy}" fill="#ffffffdd"/>
+    <ellipse cx="${cx}" cy="${snoutY - snoutRy * 0.45}" rx="4.6" ry="3.4" fill="#3a2f45"/>
+    ${whiskers}
+  </g>`;
+}
+const paint = (el, s) => { el.innerHTML = drawSVG(s); };
+
+/* ══════════════ 분류기 (최근접 중심) ══════════════ */
+const TEST = Array.from({ length: 200 }, randSample);
+
+function centroid(list) {
+  const c = new Array(DIM).fill(0);
+  list.forEach(s => s.v.forEach((x, i) => c[i] += x));
+  return c.map(x => x / list.length);
+}
+const dist2 = (a, b) => a.reduce((s, x, i) => s + (x - b[i]) ** 2, 0);
+
+function evaluate(train) {
+  const cats = train.filter(t => t.label === 'cat');
+  const dogs = train.filter(t => t.label === 'dog');
+  if (!cats.length || !dogs.length) return null;
+  const c = centroid(cats), d = centroid(dogs);
+  let ok = 0;
+  for (const t of TEST) {
+    const pred = dist2(t.v, c) < dist2(t.v, d) ? 'cat' : 'dog';
+    if (pred === t.species) ok++;
+  }
+  return ok / TEST.length;
+}
+
+/* ══════════════ 상태 ══════════════ */
+let humanQ = [], humanIdx = 0, humanOk = 0, humanAcc = null;
+const HUMAN_N = 8;
+let train = [], current = null, history = [], milestoneN = null;
+
+function toast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type || '');
+  setTimeout(() => t.className = 'toast ' + (type || ''), 1600);
+}
+function setStage(n) {
+  [1, 2, 3].forEach(i => document.getElementById('stage' + i).classList.toggle('active', i === n));
+  [1, 2, 3].forEach(i => {
+    const el = document.getElementById('st' + i);
+    el.className = 's' + (i === n ? ' on' : i < n ? ' done' : '');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ══════════════ STAGE 1 ══════════════ */
+function initHumanExamples() {
+  const box = document.getElementById('humanExamples');
+  box.innerHTML = '';
+  [['cat', '🐱 고양이'], ['dog', '🐶 강아지']].forEach(([sp, tag]) => {
+    // 대표적인 예시가 되도록 노이즈가 적은 샘플을 고른다
+    let best = null, bestD = 1e9;
+    const base = sp === 'cat' ? CAT_BASE : DOG_BASE;
+    for (let i = 0; i < 40; i++) {
+      const s = makeSample(sp);
+      const d = dist2(s.v.slice(0, INFO), base);
+      if (d < bestD) { bestD = d; best = s; }
+    }
+    const div = document.createElement('div');
+    div.className = 'example';
+    div.innerHTML = `<svg viewBox="0 0 160 160">${drawSVG(best)}</svg><div class="tag">${tag}</div>`;
+    box.appendChild(div);
+  });
+}
+
+function startHumanQuiz() {
+  humanQ = Array.from({ length: HUMAN_N }, randSample);
+  humanIdx = 0; humanOk = 0;
+  document.getElementById('humanQuiz').style.display = 'block';
+  renderHumanQ();
+  document.getElementById('humanQuiz').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function renderHumanQ() {
+  document.getElementById('hqNo').textContent = humanIdx + 1;
+  document.getElementById('hqScore').textContent = '맞힌 개수 ' + humanOk;
+  document.getElementById('hqBar').style.width = (humanIdx / HUMAN_N * 100) + '%';
+  paint(document.getElementById('hqSvg'), humanQ[humanIdx]);
+}
+function answerHuman(pick) {
+  const correct = humanQ[humanIdx].species === pick;
+  if (correct) { humanOk++; toast('정답! 🎉', 'success'); }
+  else { toast('아쉬워요 😅', 'error'); }
+  humanIdx++;
+  if (humanIdx >= HUMAN_N) {
+    humanAcc = humanOk / HUMAN_N;
+    document.getElementById('hqBar').style.width = '100%';
+    setTimeout(() => {
+      toast(`사람 정답률 ${Math.round(humanAcc * 100)}% — 이제 AI 차례!`, 'success');
+      setStage(2);
+      nextTrain();
+    }, 700);
+  } else renderHumanQ();
+}
+
+/* ══════════════ STAGE 2 ══════════════ */
+function nextTrain() {
+  current = randSample();
+  paint(document.getElementById('trSvg'), current);
+  const bars = document.getElementById('vecBars');
+  bars.innerHTML = current.v.map((x, i) =>
+    `<i class="${i < INFO ? 'info' : 'noise'}" style="height:${8 + x * 92}%"></i>`).join('');
+}
+
+function labelIt(label) {
+  train.push({ v: current.v, label, truth: current.species });
+  const acc = evaluate(train);
+  if (acc !== null) history.push({ n: train.length, acc });
+  if (acc !== null && acc >= 0.85 && milestoneN === null) {
+    milestoneN = train.length;
+    toast(`🎉 ${milestoneN}장 만에 85% 달성!`, 'success');
+  }
+  addMini(train[train.length - 1]);
+  updateAI(acc);
+  nextTrain();
+}
+
+function autoLabel(k) {
+  for (let i = 0; i < k; i++) {
+    const s = randSample();
+    train.push({ v: s.v, label: s.species, truth: s.species });   // 정확한 라벨
+    const acc = evaluate(train);
+    if (acc !== null) history.push({ n: train.length, acc });
+    if (acc !== null && acc >= 0.85 && milestoneN === null) milestoneN = train.length;
+    addMini(train[train.length - 1]);
+  }
+  updateAI(evaluate(train));
+  nextTrain();
+  toast(`${k}장을 한 번에 학습시켰습니다`, 'success');
+}
+
+function addMini(t) {
+  const g = document.getElementById('miniGrid');
+  const d = document.createElement('div');
+  d.className = 'mini pop';
+  d.innerHTML = `<svg viewBox="0 0 160 160">${drawSVG({ v: t.v })}</svg>
+                 <span class="lab-dot">${t.label === 'cat' ? '🐱' : '🐶'}</span>`;
+  g.prepend(d);
+}
+
+function updateAI(acc) {
+  document.getElementById('nTrain').textContent = train.length;
+  document.getElementById('aiAcc').textContent = acc === null ? '-' : Math.round(acc * 100) + '%';
+  document.getElementById('aiBar').style.width = acc === null ? '0%' : (acc * 100) + '%';
+  document.getElementById('goCompare').disabled = train.length < 4;
+  const hint = document.getElementById('trainHint');
+  if (acc === null) hint.innerHTML = '⚠️ 아직 한쪽 이름표만 있습니다. <b>두 종류 모두</b> 라벨을 붙여야 AI가 구분을 시작합니다.';
+  else if (acc < 0.7) hint.innerHTML = '😵 AI가 거의 찍고 있습니다. 데이터를 더 주세요!';
+  else if (acc < 0.85) hint.innerHTML = '🙂 조금씩 배우고 있습니다. <b>85%</b>까지 조금만 더!';
+  else hint.innerHTML = `🎉 <b>${milestoneN}장</b>에서 85%를 넘었습니다. 사람은 2장이면 충분했는데요?`;
+  drawCurve();
+}
+
+function drawCurve() {
+  const cv = document.getElementById('curve');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height, P = 68;   // 왼쪽 여백 : '100%' 라벨이 잘리지 않도록
+  ctx.clearRect(0, 0, W, H);
+
+  const maxN = Math.max(20, train.length);
+  const X = n => P + (n / maxN) * (W - P - 18);
+  const Y = a => H - P + 10 - ((a - 0.4) / 0.6) * (H - P - 34);
+
+  ctx.strokeStyle = '#e4e0fb'; ctx.lineWidth = 2;
+  ctx.fillStyle = '#6b6885'; ctx.font = '600 20px sans-serif'; ctx.textAlign = 'right';
+  [0.4, 0.6, 0.8, 1.0].forEach(a => {
+    ctx.beginPath(); ctx.moveTo(P, Y(a)); ctx.lineTo(W - 18, Y(a)); ctx.stroke();
+    ctx.fillText(Math.round(a * 100) + '%', P - 8, Y(a) + 7);
+  });
+
+  // 85% 목표선
+  ctx.strokeStyle = '#16a34a'; ctx.setLineDash([8, 6]); ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(P, Y(0.85)); ctx.lineTo(W - 18, Y(0.85)); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 사람 기준선
+  if (humanAcc !== null) {
+    ctx.strokeStyle = '#f97316'; ctx.setLineDash([3, 5]); ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(P, Y(humanAcc)); ctx.lineTo(W - 18, Y(humanAcc)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#c2410c'; ctx.textAlign = 'left'; ctx.font = '800 20px sans-serif';
+    ctx.fillText('사람 (2장 학습)', P + 8, Y(humanAcc) - 10);
+  }
+
+  if (history.length > 1) {
+    ctx.strokeStyle = '#5b3df5'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    history.forEach((p, i) => i ? ctx.lineTo(X(p.n), Y(p.acc)) : ctx.moveTo(X(p.n), Y(p.acc)));
+    ctx.stroke();
+    const last = history[history.length - 1];
+    ctx.fillStyle = '#5b3df5';
+    ctx.beginPath(); ctx.arc(X(last.n), Y(last.acc), 7, 0, 7); ctx.fill();
+  }
+}
+
+/* ══════════════ STAGE 3 ══════════════ */
+function showCompare() {
+  const acc = evaluate(train);
+  document.getElementById('rHumanAcc').textContent = Math.round(humanAcc * 100) + '%';
+  document.getElementById('rAiAcc').textContent = Math.round(acc * 100) + '%';
+  document.getElementById('rAiN').textContent = train.length;
+  document.getElementById('mLabels').textContent = train.length;
+
+  const good = train.filter(t => t.label === t.truth).length;
+  document.getElementById('mQuality').textContent = Math.round(good / train.length * 100) + '%';
+  document.getElementById('mFinal').textContent = Math.round(acc * 100) + '%';
+  document.getElementById('milestone').innerHTML = milestoneN
+    ? `AI는 <b>${milestoneN}장</b>의 데이터를 보고 나서야 85%를 넘었습니다. 사람은 <b>2장</b>이면 충분했습니다.`
+    : '아직 85%에 도달하지 않았습니다. 데이터를 더 모으면 정확도가 계속 올라갑니다.';
+  setStage(3);
+}
+
+/* ══════════════ 시작 ══════════════ */
+initHumanExamples();
+drawCurve();
+</script>
+</body>
+</html>

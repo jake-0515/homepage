@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEP 4 · 미래 예측소 | AI 시대 무엇을 배워야 할까</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+.pcard {
+  background: linear-gradient(160deg, #fdf6e8 0%, #f5e6cc 100%);
+  border: 4px solid #c9a86a; border-radius: 18px; padding: 20px;
+  position: relative; overflow: hidden;
+}
+.pcard .year { font-size: 12px; font-weight: 900; letter-spacing: .14em; color: #8a6d3b; }
+.pcard .em { font-size: 60px; text-align: center; line-height: 1.1; margin: 8px 0 4px; filter: sepia(.35); }
+.pcard h4 { font-size: 18px; color: #5b4520; margin-bottom: 6px; }
+.pcard .desc { font-size: 14.5px; color: #6b5533; line-height: 1.55; min-height: 62px; }
+.pcard .btns { display: flex; gap: 10px; margin-top: 14px; }
+.pcard .btns button {
+  flex: 1; padding: 11px 8px; border-radius: 13px; border: 3px solid #c9a86a;
+  background: #fffaf0; font-family: inherit; font-weight: 900; font-size: 14.5px;
+  cursor: pointer; color: #5b4520; transition: transform .12s, background .12s;
+}
+.pcard .btns button:hover { transform: translateY(-3px); background: #fff; }
+.pcard .reveal { display: none; margin-top: 14px; border-radius: 14px; padding: 14px 16px; font-size: 14.5px; line-height: 1.6; }
+.pcard.done .reveal { display: block; animation: fadeUp .35s ease-out; }
+.pcard.done .btns { display: none; }
+.pcard .reveal.hit  { background: #dcfce7; border-left: 6px solid var(--green); color: #14532d; }
+.pcard .reveal.miss { background: #ffe4e6; border-left: 6px solid var(--red); color: #881337; }
+.pcard .mark {
+  position: absolute; top: 14px; right: 16px; font-size: 26px; opacity: 0; transition: opacity .3s;
+}
+.pcard.done .mark { opacity: 1; }
+
+.chart-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 780px) { .chart-wrap { grid-template-columns: 1fr; } }
+.chart-box { border-radius: 18px; padding: 18px; border: 3px solid; background: white; }
+.chart-box.west { border-color: var(--red); }
+.chart-box.kr { border-color: var(--green); }
+.chart-box h4 { font-size: 17px; margin-bottom: 4px; }
+.chart-box .cap { font-size: 13px; color: var(--text-light); margin-bottom: 12px; }
+
+.capsule textarea {
+  width: 100%; border: 3px solid var(--border); border-radius: 14px; padding: 13px 15px;
+  font-family: inherit; font-size: 15.5px; resize: vertical; min-height: 62px; color: var(--text);
+  background: #fbfaff;
+}
+.capsule textarea:focus { outline: none; border-color: var(--primary); background: white; }
+.capsule label { font-weight: 800; display: block; margin: 16px 0 7px; font-size: 15.5px; }
+
+#capsuleOut { display: none; }
+.capsule-card {
+  background: linear-gradient(150deg, #1e1b34 0%, #4126c9 100%); color: white;
+  border-radius: 22px; padding: 28px 30px; border-left: 8px solid var(--cyan);
+}
+.capsule-card h3 { color: #a5f3fc; font-size: 20px; margin-bottom: 14px; }
+.capsule-card ol { padding-left: 22px; }
+.capsule-card li { font-size: 16px; font-weight: 600; margin: 9px 0; line-height: 1.6; }
+.capsule-card .sig { margin-top: 18px; font-size: 14px; opacity: .8; }
+
+@media print {
+  .app-header, .page-nav, .btn, #quizSection, #dataSection, .capsule form { display: none !important; }
+  body { background: white; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <h1>🔮 STEP 4 · 미래 예측소</h1>
+    <div class="subtitle">1900년 사람들은 2000년을 얼마나 맞혔을까?</div>
+  </div>
+  <nav>
+    <a href="index.html">🏠 홈</a>
+    <a href="sim_chaos.html">← STEP 3</a>
+    <a href="sim_compass.html">STEP 5 →</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- ═══ 1. 1900년의 예측 ═══ -->
+  <section id="quizSection">
+    <div class="card">
+      <span class="badge">예측 적중률 게임</span>
+      <h3 style="font-size:23px;margin:10px 0 6px">1900년, 사람들이 상상한 2000년</h3>
+      <p style="color:var(--text-light);font-size:15.5px">
+        100년 전 사람들도 미래를 예측했습니다. 아래 여섯 가지 예측이 <b>실제로 이루어졌을지</b> 맞혀 보세요.
+        카드마다 <b>“이루어졌다 / 빗나갔다”</b>를 고르면 실제 결과가 공개됩니다.
+      </p>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:18px 0 8px">
+        <span class="badge ghost" id="progressTag">0 / 6 판정</span>
+        <span class="badge green" id="scoreTag">맞힌 개수 0</span>
+      </div>
+      <div class="progress-track" style="margin-bottom:20px"><div class="progress-fill" id="bar"></div></div>
+
+      <div class="cards" id="cards"></div>
+
+      <div id="quizResult" style="display:none;margin-top:24px">
+        <div class="stat-row">
+          <div class="stat"><div class="label">나의 예측 적중률</div><div class="value" id="myAcc">-</div></div>
+          <div class="stat human"><div class="label">1900년 사람들의 적중률</div><div class="value">3 / 6</div></div>
+        </div>
+        <div class="hint" style="margin-top:16px">
+          🤔 1900년 사람들은 <b>절반밖에 맞히지 못했습니다.</b> 그것도 “무엇이 가능해질까”는 꽤 맞혔지만,
+          <b>“그것이 우리 삶을 어떻게 바꿀까”</b>는 거의 맞히지 못했습니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 2. 스마트폰 사례 ═══ -->
+  <section id="dataSection" style="margin-top:32px">
+    <div class="card">
+      <span class="badge cyan">실제 사례</span>
+      <h3 style="font-size:23px;margin:10px 0 6px">가장 최근의 예측 실패 — 스마트폰</h3>
+      <p style="color:var(--text-light);font-size:15.5px;margin-bottom:20px">
+        2007년 스마트폰이 등장했을 때, 그것이 <b>청소년의 마음</b>에 영향을 줄 것이라고 예측한 사람은 거의 없었습니다.
+        『불안세대』(조너선 하이트)는 이렇게 설명합니다.
+      </p>
+
+      <div class="chart-wrap">
+        <div class="chart-box west">
+          <h4>🌍 서구 국가 <span class="badge red">2010 → 2015</span></h4>
+          <div class="cap">스마트폰·SNS가 빠르게 퍼진 시기</div>
+          <svg viewBox="0 0 260 150" style="width:100%;height:auto">
+            <line x1="34" y1="126" x2="250" y2="126" stroke="#e4e0fb" stroke-width="2"/>
+            <rect x="58"  y="94"  width="46" height="32"  rx="5" fill="#fda4af"/>
+            <rect x="150" y="30"  width="46" height="96" rx="5" fill="#e11d48"/>
+            <text x="81"  y="140" text-anchor="middle" font-size="13" font-weight="800" fill="#6b6885">2010년</text>
+            <text x="173" y="140" text-anchor="middle" font-size="13" font-weight="800" fill="#6b6885">2015년</text>
+            <text x="173" y="22"  text-anchor="middle" font-size="15" font-weight="900" fill="#e11d48">약 3배 ↑</text>
+          </svg>
+          <p style="font-size:14px;font-weight:700;color:#881337;margin-top:6px">
+            청소년 우울·자살률이 <b>3배 이상 급증</b>. SNS에 멋진 모습을 올려야 한다는 강박과
+            ‘좋아요’ 경쟁이 원인으로 분석되었습니다.
+          </p>
+        </div>
+
+        <div class="chart-box kr">
+          <h4>🇰🇷 한국 <span class="badge green">같은 기간</span></h4>
+          <div class="cap">스마트폰 보급이 약 3년 늦었던 시기</div>
+          <svg viewBox="0 0 260 150" style="width:100%;height:auto">
+            <line x1="34" y1="126" x2="250" y2="126" stroke="#e4e0fb" stroke-width="2"/>
+            <rect x="58"  y="66" width="46" height="60" rx="5" fill="#86efac"/>
+            <rect x="150" y="74" width="46" height="52" rx="5" fill="#16a34a"/>
+            <text x="81"  y="140" text-anchor="middle" font-size="13" font-weight="800" fill="#6b6885">2010년</text>
+            <text x="173" y="140" text-anchor="middle" font-size="13" font-weight="800" fill="#6b6885">2015년</text>
+            <text x="173" y="64"  text-anchor="middle" font-size="15" font-weight="900" fill="#16a34a">오히려 소폭 ↓</text>
+          </svg>
+          <p style="font-size:14px;font-weight:700;color:#14532d;margin-top:6px">
+            같은 기술이 들어왔는데도 <b>뚜렷한 나쁜 영향이 나타나지 않았고, 오히려 약간 개선</b>되었습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="hint" style="margin-top:18px">
+        ※ 위 그래프는 정확한 수치가 아니라 <b>자료가 설명하는 경향을 나타낸 모식도</b>입니다.
+      </div>
+
+      <div class="insight">
+        <h3>💡 여기서 배울 점</h3>
+        <p>같은 기술이 들어와도 <b>나라마다, 사람마다 결과가 달랐습니다.</b>
+           기술 자체가 미래를 결정하는 것이 아니라, <b>그 기술을 어떻게 쓰느냐</b>가 결과를 만듭니다.</p>
+        <p>그러니 “AI가 내 직업을 없앨까?”를 겁내며 예측하려 애쓰기보다,
+           <b>“나는 이 기술을 어떻게 쓸 것인가”</b>를 스스로 결정할 수 있는 힘 —
+           그것이 <b>스스로 서는 독립심</b>입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 3. 타임캡슐 ═══ -->
+  <section class="capsule" style="margin-top:32px">
+    <div class="card">
+      <span class="badge">2050 타임캡슐</span>
+      <h3 style="font-size:23px;margin:10px 0 6px">이제 여러분 차례입니다</h3>
+      <p style="color:var(--text-light);font-size:15.5px">
+        여러분이 <b>42살</b>이 되는 2050년, 세상은 어떻게 바뀌어 있을까요?
+        틀려도 괜찮습니다. 1900년 사람들도 절반은 틀렸으니까요.
+      </p>
+
+      <form onsubmit="event.preventDefault();makeCapsule()">
+        <label>① 2050년에는 <b>사라져 있을</b> 것 하나</label>
+        <textarea id="q1" placeholder="예) 종이 교과서, 운전면허 시험 …"></textarea>
+
+        <label>② 2050년에도 <b>여전히 남아 있을</b> 것 하나</label>
+        <textarea id="q2" placeholder="예) 친구와 직접 만나서 노는 일 …"></textarea>
+
+        <label>③ 그 미래에서 <b>내가 잘하고 싶은 일</b> 하나</label>
+        <textarea id="q3" placeholder="예) 내 생각을 글로 잘 설명하는 일 …"></textarea>
+
+        <div style="text-align:center;margin-top:22px">
+          <button class="btn big" type="submit">🔒 타임캡슐 봉인하기</button>
+        </div>
+      </form>
+
+      <div id="capsuleOut" style="margin-top:24px">
+        <div class="capsule-card" id="capsuleCard"></div>
+        <div style="text-align:center;margin-top:18px">
+          <button class="btn btn-secondary" onclick="window.print()">🖨️ 인쇄 / PDF 저장</button>
+          <button class="btn btn-secondary" onclick="editCapsule()">✏️ 다시 쓰기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <button class="btn btn-secondary" onclick="location.href='sim_chaos.html'">← STEP 3</button>
+      <button class="btn" onclick="location.href='sim_compass.html'">STEP 5 · 역량 나침반 →</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════ 1900년의 예측 ══════════ */
+const PREDICTIONS = [
+  { em: '🐋🚌', title: '고래가 끄는 바닷속 버스', hit: false,
+    desc: '바닷속을 여행할 때는 고래에게 줄을 매어 버스처럼 끌게 할 것이다.',
+    real: '<b>빗나갔습니다.</b> 잠수함은 만들어졌지만 동물이 아니라 엔진과 원자력으로 움직입니다. 사람들은 “새로운 원리”를 상상하지 못하고 <b>이미 아는 것(말·마차)</b>을 미래에 그대로 옮겨 놓았습니다.' },
+  { em: '📺👨‍🏫', title: '멀리 있는 사람의 얼굴을 보며 대화', hit: true,
+    desc: '화면을 통해 멀리 떨어진 사람의 얼굴을 보면서 이야기하게 될 것이다.',
+    real: '<b>이루어졌습니다.</b> 영상 통화와 온라인 수업이 바로 그것입니다. 다만 그것이 <b>스마트폰 한 대 안에</b> 들어올 줄은 아무도 몰랐습니다.' },
+  { em: '📚🧠', title: '책을 갈아 머릿속에 넣는 학습기', hit: false,
+    desc: '책을 기계에 넣고 갈아서 전선으로 학생 머리에 직접 지식을 넣어 줄 것이다.',
+    real: '<b>빗나갔습니다.</b> 100년이 지나도 배움은 여전히 <b>스스로 읽고 생각하고 질문하는 과정</b>입니다. 지식을 옮겨 담는 기술은 생기지 않았습니다.' },
+  { em: '🧹🤖', title: '기계가 알아서 집을 청소', hit: true,
+    desc: '버튼만 누르면 기계가 스스로 집안 먼지를 빨아들일 것이다.',
+    real: '<b>이루어졌습니다.</b> 로봇청소기가 실제로 집을 돌아다니며 청소합니다. 예측 중에서 가장 정확했던 편입니다.' },
+  { em: '🚒🕊️', title: '하늘을 나는 소방관', hit: false,
+    desc: '소방관들이 등에 날개를 달고 하늘을 날아 불을 끄러 갈 것이다.',
+    real: '<b>빗나갔습니다.</b> 사람이 날개를 달고 날지는 않습니다. 대신 <b>드론</b>이 하늘에서 화재를 살핍니다. 방향은 비슷했지만 방법은 전혀 달랐습니다.' },
+  { em: '🚜🌾', title: '기계가 대신 하는 농사', hit: true,
+    desc: '밭을 갈고 씨를 뿌리고 거두는 일을 기계가 대신하게 될 것이다.',
+    real: '<b>이루어졌습니다.</b> 콤바인과 스마트팜이 그 일을 합니다. 덕분에 농사짓는 사람의 수는 크게 줄었습니다 — 이것 역시 예측하지 못한 변화였습니다.' },
+];
+
+let judged = 0, score = 0;
+
+function renderCards() {
+  const box = document.getElementById('cards');
+  box.innerHTML = PREDICTIONS.map((p, i) => `
+    <div class="pcard" id="pc${i}">
+      <div class="year">1900년의 예측 ${String(i + 1).padStart(2, '0')}</div>
+      <div class="mark" id="mk${i}"></div>
+      <div class="em">${p.em}</div>
+      <h4>${p.title}</h4>
+      <div class="desc">${p.desc}</div>
+      <div class="btns">
+        <button onclick="judge(${i}, true)">⭕ 이루어졌다</button>
+        <button onclick="judge(${i}, false)">❌ 빗나갔다</button>
+      </div>
+      <div class="reveal ${p.hit ? 'hit' : 'miss'}">${p.real}</div>
+    </div>`).join('');
+}
+
+function judge(i, pick) {
+  const p = PREDICTIONS[i];
+  const card = document.getElementById('pc' + i);
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  const correct = pick === p.hit;
+  if (correct) score++;
+  judged++;
+  document.getElementById('mk' + i).textContent = correct ? '🎯' : '🙈';
+  document.getElementById('progressTag').textContent = judged + ' / 6 판정';
+  document.getElementById('scoreTag').textContent = '맞힌 개수 ' + score;
+  document.getElementById('bar').style.width = (judged / 6 * 100) + '%';
+  toast(correct ? '정답! 🎯' : '아쉬워요 🙈', correct ? 'success' : 'error');
+
+  if (judged === 6) {
+    document.getElementById('myAcc').textContent = score + ' / 6';
+    document.getElementById('quizResult').style.display = 'block';
+    document.getElementById('quizResult').classList.add('fade-up');
+  }
+}
+
+/* ══════════ 타임캡슐 ══════════ */
+const KEY = 'ai-era-capsule-2050';
+
+function makeCapsule() {
+  const a = document.getElementById('q1').value.trim();
+  const b = document.getElementById('q2').value.trim();
+  const c = document.getElementById('q3').value.trim();
+  if (!a || !b || !c) { toast('세 칸을 모두 채워 주세요', 'error'); return; }
+
+  const data = { a, b, c, at: new Date().toLocaleDateString('ko-KR') };
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* 저장 불가 환경 무시 */ }
+  showCapsule(data);
+  toast('타임캡슐이 봉인되었습니다 🔒', 'success');
+}
+
+function showCapsule(d) {
+  document.getElementById('capsuleCard').innerHTML = `
+    <h3>🔒 2050년에게 보내는 나의 예측</h3>
+    <ol>
+      <li>사라져 있을 것 — <b>${esc(d.a)}</b></li>
+      <li>여전히 남아 있을 것 — <b>${esc(d.b)}</b></li>
+      <li>내가 잘하고 싶은 일 — <b>${esc(d.c)}</b></li>
+    </ol>
+    <div class="sig">봉인일 ${d.at} · 개봉 예정 2050년<br>
+      “1900년 사람들도 절반은 틀렸습니다. 맞히는 것보다, 어떤 미래가 와도 흔들리지 않는 힘을 기르는 것이 중요합니다.”</div>`;
+  document.querySelector('.capsule form').style.display = 'none';
+  document.getElementById('capsuleOut').style.display = 'block';
+  document.getElementById('capsuleOut').classList.add('fade-up');
+}
+
+function editCapsule() {
+  document.querySelector('.capsule form').style.display = 'block';
+  document.getElementById('capsuleOut').style.display = 'none';
+}
+
+const esc = s => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + (type || '');
+  setTimeout(() => el.className = 'toast ' + (type || ''), 1800);
+}
+
+/* ══════════ 시작 ══════════ */
+renderCards();
+try {
+  const saved = localStorage.getItem(KEY);
+  if (saved) {
+    const d = JSON.parse(saved);
+    document.getElementById('q1').value = d.a;
+    document.getElementById('q2').value = d.b;
+    document.getElementById('q3').value = d.c;
+  }
+} catch (e) { /* 무시 */ }
+</script>
+</body>
+</html>
