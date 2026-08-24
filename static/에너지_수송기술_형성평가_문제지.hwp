@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>중학교 3학년 기술·가정 ② 형성평가</title>
+<style>
+    body { font-family: "맑은 고딕", "Malgun Gothic", sans-serif; line-height: 1.6; color: #333333; margin: 30px; }
+    h1 { text-align: center; color: #2c3e50; font-size: 24pt; margin-bottom: 5px; }
+    .subtitle { text-align: center; color: #7f8c8d; font-size: 11pt; margin-bottom: 20px; }
+    .line { border-bottom: 2px solid #2980b9; margin-bottom: 20px; }
+    .info-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+    .info-table td { border: 1px solid #bdc3c7; padding: 10px; text-align: center; background-color: #f2f4f4; font-weight: bold; }
+    .section-title { font-size: 16pt; font-weight: bold; color: #2980b9; margin-top: 40px; border-left: 5px solid #2980b9; padding-left: 10px; }
+    .subsection-title { font-size: 13pt; font-weight: bold; color: #2c3e50; margin-top: 25px; margin-bottom: 10px; }
+    .question-block { margin-bottom: 25px; page-break-inside: avoid; }
+    .question-title { font-size: 11pt; font-weight: bold; margin-bottom: 8px; }
+    .difficulty { font-size: 9pt; color: #7f8c8d; font-weight: normal; font-style: italic; }
+    .box-text { border: 1px solid #7f8c8d; background-color: #faf9f6; padding: 12px; margin: 10px 0; font-size: 9.5pt; white-space: pre-wrap; font-family: inherit; }
+    .options { list-style-type: none; padding-left: 15px; margin: 5px 0; }
+    .options li { margin-bottom: 4px; font-size: 10pt; }
+    .page-break { page-break-before: always; }
+    .answer-table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 30px; }
+    .answer-table th, .answer-table td { border: 1px solid #bdc3c7; padding: 8px; text-align: center; font-size: 10pt; }
+    .answer-table th { background-color: #eaecee; font-weight: bold; }
+    .explanation-block { margin-bottom: 25px; border-bottom: 1px dashed #bdc3c7; padding-bottom: 15px; page-break-inside: avoid; }
+    .explanation-title { font-size: 11pt; font-weight: bold; color: #c0392b; margin-bottom: 5px; }
+    .explanation-body { background-color: #f8f9f9; border: 1px solid #e5e8e8; padding: 12px; font-size: 9.5pt; margin-top: 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<h1>중학교 3학년 기술·가정 ② 형성평가 문제지</h1>
+<div class="subtitle">대단원: ⚡ 에너지와 신재생에너지  |  🚗 수송기술의 세계와 안전</div>
+<div class="line"></div>
+
+<table class="info-table">
+    <tr>
+        <td style="width: 40%;">단원: 기술·가정 ②</td>
+        <td style="width: 30%;">학년/반: ( &nbsp; &nbsp; )학년 ( &nbsp; &nbsp; )반</td>
+        <td style="width: 30%;">이름: ( &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; )</td>
+    </tr>
+</table>
+
+<div class="section-title">■ [문제편]</div>
+
+<div class="subsection-title">1. 에너지와 신재생에너지 (1~10번)</div>
+
+<div class="question-block">
+    <div class="question-title">1. 에너지는 여러 가지 형태로 우리 주변에 존재하며 다른 형태로 쉽게 변환되기도 합니다. 에너지 형태에 대한 설명으로 옳은 것은? <span class="difficulty">[난이도: 하]</span></div>
+    
+    <ul class="options">
+        <li>① 열에너지: 태양이나 전등과 같이 빛을 내는 물체에서 방출되며 전자기파 형태로 전달된다.</li><li>② 빛에너지: 원자핵이 분열하거나 융합할 때 방출되는 막대한 양의 에너지이다.</li><li>③ 화학에너지: 물질의 화학 결합을 통해 내부에 저장된 에너지로 음식물이나 연료 등에 포함된다.</li><li>④ 전기에너지: 물체의 온도를 높이거나 상태를 변화시키는 에너지이다.</li><li>⑤ 역학적에너지: 도선을 통해 흐르는 전류에 의해 전달되는 가장 편리한 변환 에너지이다.</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">2. 일상생활 속에서 일어나는 에너지 변환 사례로 옳지 않은 것은? <span class="difficulty">[난이도: 하]</span></div>
+    
+    <ul class="options">
+        <li>① 스마트폰을 사용하는 동안: 화학에너지 → 전기에너지 → 빛/소리에너지</li><li>② 선풍기를 작동시킬 때: 전기에너지 → 역학적(운동)에너지</li><li>③ 수력 발전소에서 전기를 생산할 때: 높은 곳에 있는 물의 위치에너지 → 전기에너지</li><li>④ 화력 발전소에서 전기를 생산할 때: 석탄의 화학에너지 → 열에너지 → 역학적에너지 → 전기에너지</li><li>⑤ 식물이 햇빛을 받아 광합성을 할 때: 화학에너지 → 빛에너지</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">3. 다음은 에너지 보존 법칙에 대한 설명입니다. 빈칸에 들어갈 알맞은 단어는? <span class="difficulty">[난이도: 하]</span></div>
+    <div class="box-text">에너지가 한 형태에서 다른 형태로 변환될 때, 에너지는 새로 생성되거나 소멸되지 않으며, 우주 전체의 에너지 총량은 항상 (   )하다.</div>
+    <ul class="options">
+        <li>① 증가</li><li>② 감소</li><li>③ 일정</li><li>④ 소멸</li><li>⑤ 불안정</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">4. 신재생에너지 중 '재생에너지'의 특징에 대한 설명으로 옳은 것을 보기에서 모두 고른 것은? <span class="difficulty">[난이도: 하]</span></div>
+    <div class="box-text"><보기>
+ㄱ. 화석 연료처럼 사용할수록 지구 매장량이 줄어들어 결국 고갈된다.
+ㄴ. 태양광, 풍력, 수력 등 자연에서 끊임없이 순환되어 무한히 얻을 수 있다.
+ㄷ. 화석 연료에 비해 연소 시 온실가스(이산화탄소)나 대기오염 물질 배출이 현저히 적다.
+ㄹ. 초기 설비 건설 비용이 전혀 들지 않고 설치 즉시 초대량 발전이 보장된다.</div>
+    <ul class="options">
+        <li>① ㄱ, ㄴ</li><li>② ㄴ, ㄷ</li><li>③ ㄷ, ㄹ</li><li>④ ㄱ, ㄴ, ㄷ</li><li>⑤ ㄴ, ㄷ, ㄹ</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">5. 태양 에너지를 활용하는 태양광 발전과 태양열 발전의 차이점에 대한 설명으로 옳은 것은? <span class="difficulty">[난이도: 중]</span></div>
+    
+    <ul class="options">
+        <li>① 태양광 발전은 태양의 열로 물을 끓여 수증기를 발생시킨 후 터빈을 돌려 전기를 만든다.</li><li>② 태양열 발전은 반도체 소자인 태양 패널을 이용해 빛에너지를 전기에너지로 직접 변환한다.</li><li>③ 태양광 발전은 날씨나 계절, 시간(낮과 밤)에 상관없이 항상 일정한 출력을 보장한다.</li><li>④ 태양열 발전은 태양열을 한곳으로 모아 난방이나 온수 공급, 또는 증기 터빈 발전에 사용한다.</li><li>⑤ 두 발전 방식 모두 화석 연료를 추가로 혼합 연소해야만 물리적으로 전류 유도가 가능하다.</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">6. 우리나라 법에 규정된 '신재생에너지' 중 '신에너지(New Energy)'에 해당하는 것만을 고른 것은? <span class="difficulty">[난이도: 중]</span></div>
+    <div class="box-text"><보기>
+ㄱ. 수소 에너지
+ㄴ. 풍력 에너지
+ㄷ. 연료전지
+ㄹ. 지열 에너지
+ㅁ. 석탄 액화·가스화 에너지</div>
+    <ul class="options">
+        <li>① ㄱ, ㄴ, ㄷ</li><li>② ㄱ, ㄷ, ㅁ</li><li>③ ㄴ, ㄷ, ㄹ</li><li>④ ㄴ, ㄹ, ㅁ</li><li>⑤ ㄷ, ㄹ, ㅁ</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">7. 풍력 발전소에서 바람의 속도(풍속)와 전력 발전 효율의 물리적 관계에 대한 설명으로 옳은 것은? <span class="difficulty">[난이도: 중]</span></div>
+    
+    <ul class="options">
+        <li>① 풍력 발전의 전력 생산량은 바람의 속도에 단순 비례하여 증가한다.</li><li>② 바람의 풍속이 2배로 강해지면 발전 가능한 풍력 에너지는 8배로 기하급수적으로 증가한다.</li><li>③ 바람이 태풍이나 폭풍 수준으로 강해질수록 날개가 빠르게 돌아 발전 전력도 최대치가 된다.</li><li>④ 풍력 발전기의 날개(블레이드) 개수가 많아질수록 공기 저항이 극단적으로 낮아져 날개 수에 비례해 효율이 증대된다.</li><li>⑤ 풍력 에너지는 바람의 밀도와는 무관하고 오직 바람의 방향에 의해서만 결정된다.</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">8. 에너지 변환 시 에너지는 전체 양이 소멸되지 않고 일정하게 보존됨에도 불구하고, 우리가 일상생활 속에서 끊임없이 에너지를 절약해야 하는 물리적 원인으로 가장 타당한 것은? <span class="difficulty">[난이도: 상]</span></div>
+    
+    <ul class="options">
+        <li>① 에너지 변환을 거칠 때마다 일부 에너지가 화학적으로 소멸하여 우주 공간 밖으로 사라지기 때문에</li><li>② 변환 과정에서 발생하는 소리나 마찰열 등 우리가 다시 통제하고 활용할 수 없는 낮은 가치의 에너지 형태로 분산되기 때문에</li><li>③ 가전제품 내부에서 전기가 흐를 때 에너지가 방사성 물질로 축적되어 인체에 유해해지기 때문에</li><li>④ 에너지를 소비할수록 지구의 총질량이 감소하여 자전 속도와 중력이 점차 왜곡되기 때문에</li><li>⑤ 에너지의 총량이 소비량에 맞춰 동적으로 매번 재분배되며 실시간으로 감소하기 때문에</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">9. 다음은 친환경 에너지로 각광받는 연료전지(Hydrogen Fuel Cell)의 원리와 특징에 대한 과학적 기술이다. 이 중 사실과 다른 설명은? <span class="difficulty">[난이도: 상]</span></div>
+    
+    <ul class="options">
+        <li>① 연료전지는 수소와 산소의 전극 화학 반응을 통해 전기에너지를 직접 발생시키는 장치이다.</li><li>② 화력 발전과 달리 물을 끓여 터빈을 돌리는 기계적 마찰 단계가 없어 에너지 유실이 적고 발전 효율이 높다.</li><li>③ 화학 반응 시 온실가스나 매연을 배출하지 않고 오직 순수한 물(H₂O)과 약간의 열만 방출하는 친환경 장치이다.</li><li>④ 소음이 거의 없고 안정적이어서 우주선(아폴로호 등)의 전력 및 식수 공급원으로도 역사적으로 널리 쓰였다.</li><li>⑤ 주원료인 수소(H₂) 기체는 지구 대기 중에 높은 비율로 자유롭게 존재하므로 화학적 추출 과정 없이 무한 조달이 가능하다.</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">10. 신재생에너지 발전 방식별 지리적 입지 조건과 환경적 한계점에 대한 비교 분석으로 가장 적절하지 않은 것은? <span class="difficulty">[난이도: 상]</span></div>
+    
+    <ul class="options">
+        <li>① 태양광 발전은 일사량이 풍부하고 넓은 평지가 유리하지만, 야간이나 강우 시 출력이 없고 대규모 패널 포설로 인해 산림 벌채와 같은 생태계 훼손 문제가 있다.</li><li>② 풍력 발전은 강한 바람이 지속되는 해안선이나 산악 지대에 적합하지만, 발전기 회전에 의한 소음 공해 및 저주파 피해, 철새 등의 조류 충돌 사망 사고를 유발한다.</li><li>③ 수력 발전은 낙차와 유량이 큰 지형이 적합하여 대규모 댐을 지어야 하므로 주변 넓은 토지가 수몰되어 주민 이주 및 계곡 생태계의 영구 파괴를 초래한다.</li><li>④ 조력 발전은 조수 간만의 차가 큰 서해안 등에 댐을 건설하여 양방향 발전을 하지만, 밀물과 썰물 시기에만 발전하여 시간 통제가 불가능하고 넓은 갯벌이 유실될 위험이 크다.</li><li>⑤ 바이오 에너지는 식물 및 유기 폐기물을 연소하여 에너지를 얻기 때문에, 연소 시 기후변화 원인 물질인 이산화탄소를 물질적으로 완전히 차단하여 전혀 발생시키지 않는 완전 무탄소 청정에너지이다.</li>
+    </ul>
+</div>
+
+<div class="page-break"></div>
+<div class="subsection-title">2. 수송기술의 세계와 안전 (11~20번)</div>
+
+<div class="question-block">
+    <div class="question-title">11. 수송기술은 사람이나 물건을 목적지까지 안전하고 효율적으로 이동시키는 수단과 방법을 의미합니다. 다음 중 수송기술의 3요소와 그 구체적 예시의 연결이 옳지 않은 것은? <span class="difficulty">[난이도: 하]</span></div>
+    
+    <ul class="options">
+        <li>① 수송 수단 - KTX 고속열차, 컨테이너 화물선</li><li>② 수송 통로 - 도로, 철도 레일, 하늘의 지정된 항공로</li><li>③ 지원 시설 - 신호등, 여객 터미널, 활주로</li><li>④ 수송 수단 - 천연가스를 운반하는 지하 송유관</li><li>⑤ 지원 시설 - 기차 정비소, 버스 정류장, 고속도로 휴게소</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">12. 수송기술 시스템은 공학적 흐름에 따라 '투입 - 과정 - 산출 - 되먹임' 단계로 순환 작동합니다. 다음 보기 중 수송기술 시스템의 구성 내용과 단계의 연결로 옳은 것은? <span class="difficulty">[난이도: 하]</span></div>
+    <div class="box-text"><보기>
+ㄱ. 투입: 운전자(인력), 가솔린 연료(에너지), 네비게이션 지도 데이터
+ㄴ. 과정: 차량 안전 검사 및 정비, 도로 위 주행 운송, 항법 관제 시스템 작동
+ㄷ. 산출: 목적지에 안전하게 도달한 승객과 화물, 매연으로 인한 대기 정체 현상
+ㄹ. 되먹임: 교통 체증 시 실시간 우회로 탐색, 만족도 설문 피드백을 반영한 운행 횟수 조정</div>
+    <ul class="options">
+        <li>① ㄱ, ㄴ</li><li>② ㄷ, ㄹ</li><li>③ ㄱ, ㄷ, ㄹ</li><li>④ ㄴ, ㄷ, ㄹ</li><li>⑤ ㄱ, ㄴ, ㄷ, ㄹ</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">13. 육상(도로), 철도, 해상, 항공 수송 수단이 가진 일반적인 특징에 대한 설명으로 옳지 않은 것은? <span class="difficulty">[난이도: 하]</span></div>
+    
+    <ul class="options">
+        <li>① 도로 수송은 집 앞이나 개별 공장까지 즉각 도달하는 문전 배송성(접근성)이 전 매체 중 가장 높다.</li><li>② 철도 수송은 전용 레일을 사용하므로 날씨 영향이 비교적 적고 대량 승객 수송 및 정시성이 탁월하다.</li><li>③ 해상 수송은 이동 속도가 매우 느리지만, 수만 톤의 원자재를 전 세계에 가장 싼 단가로 보낼 수 있다.</li><li>④ 항공 수송은 가장 신속하여 세계 1일 생활권을 지탱하지만, 에너지 소비가 커 운임이 가장 비싸다.</li><li>⑤ 해상 수송은 기상 이변(태풍, 강풍, 풍랑)이 발생하더라도 철도보다 운행 스케줄의 지연 영향이 가장 적다.</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">14. 일상 속에서 다양한 수송 수단을 안전하게 이용하기 위한 생활 수칙으로 가장 올바르지 않은 것은? <span class="difficulty">[난이도: 하]</span></div>
+    
+    <ul class="options">
+        <li>① 자전거를 타고 공터나 도로를 다닐 때는 머리를 보호하기 위해 헬멧(안전모)을 상시 착용한다.</li><li>② 지하철 승강장에서 열차를 기다릴 때는 선로 실족 추락을 막기 위해 노란 안전선 바깥에 선다.</li><li>③ 버스가 도로를 주행 중인 상황에서는 낙상 사고를 방지하기 위해 완전히 멈출 때까지 자리에서 일어나지 않는다.</li><li>④ 비행기 탑승 중 안전벨트 표시등이 꺼졌더라도, 예측 불가능한 난기류에 대비해 좌석에 앉아 있을 때는 벨트를 매고 있는다.</li><li>⑤ 어두운 야간에 자전거를 탈 때는 자신의 위치를 보행자와 차량에 알리기 위해 전조등과 반사판을 장착한다.</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">15. 교통 및 수송 사고의 발생 원인은 크게 '인적 요인', '차량 요인', '환경 요인'의 세 가지로 분류됩니다. 다음 중 원인 분류와 사고 구체 사례의 연결이 가장 적절하지 않은 것은? <span class="difficulty">[난이도: 중]</span></div>
+    
+    <ul class="options">
+        <li>① 환경 요인: 한겨울 기온 급강하로 아스팔트 위에 보이지 않는 얇은 빙판이 생겨 발생한 대형 연쇄 추돌 사고</li><li>② 인적 요인: 운전자가 피로로 인해 깜박 졸거나, 운전 중 휴대폰으로 메시지를 확인하다 전방을 보지 못해 들이받은 사고</li><li>③ 차량 요인: 오랜 운행으로 자동차의 제동 장치(브레이크 패드)가 완전히 마모되어 브레이크가 듣지 않아 난 사고</li><li>④ 환경 요인: 서해안 고속도로에 갑작스럽게 짙은 안개가 발생하여 시야가 10m 이내로 막혀 앞서 멈춘 차량을 들이받은 사고</li><li>⑤ 차량 요인: 술에 취한 운전자가 면허 취소 수치의 음주 상태로 과속 주행을 하다 코너 가드레일을 들이받은 사고</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">16. 인류 수송 기술의 역사적 마일스톤(중요 발달 시기)을 역사 순서대로 올바르게 배열한 것은? <span class="difficulty">[난이도: 중]</span></div>
+    <div class="box-text"><보기>
+ㄱ. 증기 기관차 발명 (리처드 트레비식)
+ㄴ. 아폴로 11호 달 착륙 성공 (우주 수송 기술)
+ㄷ. 가솔린 자동차 발명 (칼 벤츠)
+ㄹ. 동력 비행기 첫 비행 성공 (라이트 형제)
+ㅁ. 가축과 돛을 이용한 마차 및 범선 사용</div>
+    <ul class="options">
+        <li>① ㅁ - ㄱ - ㄷ - ㄹ - ㄴ</li><li>② ㅁ - ㄷ - ㄱ - ㄹ - ㄴ</li><li>③ ㄱ - ㅁ - ㄷ - ㄹ - ㄴ</li><li>④ ㅁ - ㄱ - ㄹ - ㄷ - ㄴ</li><li>⑤ ㄷ - ㅁ - ㄱ - ㄹ - ㄴ</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">17. 여객선이나 어선 등 해상 수송 매체에 탑승하였을 때 준수해야 할 위기 대처 안전 수칙으로 가장 타당한 것은? <span class="difficulty">[난이도: 중]</span></div>
+    
+    <ul class="options">
+        <li>① 여객선 탑승 즉시 중요한 짐을 지키기 위해 비상구를 등지고 침실 안쪽 구석방으로 먼저 이동한다.</li><li>② 바다 물놀이 중 해안가에서 먼 바다 쪽으로 거세게 흐르는 역파도(이안류)를 만나면, 해안가를 향해 정면으로 온 힘을 다해 헤엄친다.</li><li>③ 배에 사고가 발생하여 침수 대피령이 내렸을 때는 신속히 아래층 기계실로 대피해 몸을 숨긴다.</li><li>④ 이안류에 쓸려갈 때는 흐름에 맞서 힘을 빼기보다, 해안선과 평행한 옆 방향으로 헤엄쳐 강한 유속 구역을 먼저 빠져나온 후 복귀한다.</li><li>⑤ 파도가 심하게 치는 악천후라 할지라도 소형 선박은 구명조끼를 착용하면 몸이 둔해져 위험하므로 착용하지 않고 선실 바닥에 둔다.</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">18. 비행기 작동의 과학적 배경 및 위기 탈출 매뉴얼에 관한 항공 수송 안전 설명으로 옳지 않은 것은? <span class="difficulty">[난이도: 상]</span></div>
+    
+    <ul class="options">
+        <li>① 비행기는 고속 전진 시 날개 윗면과 아랫면의 기압 차이로 인하여 비행체를 위로 띄우는 양력(Lift)을 얻는다.</li><li>② 비행기 내부가 감압되어 천장에서 산소마스크가 낙하할 때, 동반 아동을 동행한 보호자는 질식을 막기 위해 자신의 마스크를 먼저 확실히 쓴 후에 아동에게 씌워주어야 한다.</li><li>③ 해상 비상 착수 시, 기내 침수가 진행되기 전에 안심할 수 있도록 앉은 좌석에서 미리 구명조끼를 완전히 팽창시켜 빵빵하게 만든 후 탈출해야 한다.</li><li>④ 기내에서 미리 구명조끼를 팽창시키면 비행기에 물이 들어찰 때 몸이 물 위에 떠서 천장에 밀착되어 좁은 출구 해치를 통과하지 못하고 갇히게 된다.</li><li>⑤ 비상 착륙 충격 방지 자세(Brace Position)는 머리를 최대한 숙여 앞좌석 등받이에 대거나 몸을 웅크려 척추와 목뼈의 충격을 줄이는 방어 자세이다.</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">19. 우주 공간의 극한 환경적 특성과 우주 수송선 설계 및 운용 안전에 대한 설명으로 옳은 것만을 보기에서 있는 대로 고른 것은? <span class="difficulty">[난이도: 상]</span></div>
+    <div class="box-text"><보기>
+ㄱ. 우주는 대기 압력이 0인 진공이므로 선내 압력이 유출될 경우 우주 비행사들은 체액 비등과 감압 질식을 겪는다. 따라서 발사와 재진입 등 선체 압력 변화가 큰 구간에서는 밀폐형 가압 우주복을 착용해야 한다.
+ㄴ. 무중력 우주정거장 외벽을 수리하러 나갈 때(선외 활동)는 관성력이 작용하지 않아 우주선에서 떨어져 나가도 제자리에 정지하므로 안전 결속줄(Tether)을 걸 필요가 없다.
+ㄷ. 중력이 없는 우주선 안에서 전기 누전으로 화재가 발생할 경우, 뜨거운 공기가 위로 올라가는 대류 현상이 없어 불꽃이 구형으로 뭉치고 유독가스가 체류하게 된다. 진화 후 즉시 환기 순환 팬을 가동하여 가스를 강제 희석해야 한다.
+ㄹ. 지구의 보호 자기장 영역을 벗어나는 심우주 영역으로 항행 시, 치명적인 고에너지 태양풍과 방사선 입자 피폭 위험이 커지므로 기체 전반에 두터운 물리적 방사선 차폐벽 설계가 생명 보존에 필수적이다.</div>
+    <ul class="options">
+        <li>① ㄱ, ㄴ</li><li>② ㄴ, ㄷ</li><li>③ ㄱ, ㄷ, ㄹ</li><li>④ ㄴ, ㄷ, ㄹ</li><li>⑤ ㄱ, ㄴ, ㄷ, ㄹ</li>
+    </ul>
+</div>
+
+<div class="question-block">
+    <div class="question-title">20. 미래의 초고속 친환경 궤도 수송 기술인 '하이퍼루프(Hyperloop)'와 차세대 삼차원 공중 모빌리티 'UAM(도심항공교통)'의 물리적 핵심 메커니즘을 옳게 비교 분석한 것은? <span class="difficulty">[난이도: 상]</span></div>
+    
+    <ul class="options">
+        <li>① 하이퍼루프는 도심 상공에서 대형 프로펠러로 수직이착륙(VTOL)하여 도심 정체를 회피하는 삼차원 도심 항공 교통체계이다.</li><li>② UAM은 공기를 모두 제거한 밀폐 진공 튜브 파이프 속에서 차량을 띄워 공기 저항 없이 음속 수준인 시속 1,000km 이상으로 주행하는 열차 기술이다.</li><li>③ 하이퍼루프는 궤도 주행 중 이동체와 레일 간의 마찰 저항을 0에 가깝게 구현하기 위하여 자석의 척력/인력을 이용하는 자기부상 기술과 튜브 내의 기압을 낮춰 공기 마찰을 최소화하는 진공 기술을 융합한다.</li><li>④ UAM은 초대형 내연기관 가솔린 엔진을 장착해 화석 연료를 원료로 하며, 주로 장거리 대륙 횡단 비행을 목표로 정시성 확보를 극대화한다.</li><li>⑤ 두 수송 수단 모두 기존의 콘크리트 아스팔트 일반 도로 표지 인프라와 신호 제어 체계를 개조 없이 그대로 호환하여 사용하므로 구축 원가가 낮다.</li>
+    </ul>
+</div>
+
+<div class="page-break"></div>
+<div class="section-title">■ [정답 및 해설편]</div>
+<div class="subsection-title">● 빠른 정답표</div>
+
+<table class="answer-table">
+    <tr>
+        <th>번호</th>
+        <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th>
+    </tr>
+    <tr>
+        <td>정답</td>
+<td>③</td><td>⑤</td><td>③</td><td>②</td><td>④</td><td>②</td><td>②</td><td>②</td><td>⑤</td><td>⑤</td>
+    </tr>
+    <tr>
+        <th>번호</th>
+        <th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th>
+    </tr>
+    <tr>
+        <td>정답</td>
+<td>④</td><td>⑤</td><td>⑤</td><td>②</td><td>⑤</td><td>①</td><td>④</td><td>③</td><td>③</td><td>③</td>
+    </tr>
+</table>
+
+<div class="subsection-title">● 상세 해설: 에너지와 신재생에너지</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 1번. 정답: ③ <span class="difficulty">(난이도: 하)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 에너지는 여러 가지 형태로 우리 주변에 존재하며 다른 형태로 쉽게 변환되...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        화학에너지는 물질 내부의 결합 상태로 보존된 잠재적 에너지이며, 음식물, 연료(석탄, 석유, 배터리 등)가 화학 반응을 할 때 열이나 전기 형태로 가용화됩니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 2번. 정답: ⑤ <span class="difficulty">(난이도: 하)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 일상생활 속에서 일어나는 에너지 변환 사례로 옳지 않은 것은?...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        식물의 광합성은 태양의 '빛에너지'를 흡수하여 포도당이나 전분 같은 탄수화물 형태의 '화학에너지'로 합성하여 저장하는 과정입니다. 즉, 방향이 '빛에너지 → 화학에너지'입니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 3번. 정답: ③ <span class="difficulty">(난이도: 하)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 다음은 에너지 보존 법칙에 대한 설명입니다. 빈칸에 들어갈 알맞은 단어는...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        에너지 보존 법칙에 따라 에너지 변환 전후의 에너지는 형태만 바뀔 뿐이며, 우주 전체의 에너지의 총량은 항상 일정하게 유지됩니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 4번. 정답: ② <span class="difficulty">(난이도: 하)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 신재생에너지 중 '재생에너지'의 특징에 대한 설명으로 옳은 것을 보기에서...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        재생에너지는 자연 순환력을 이용해 고갈되지 않고 친환경적이지만(ㄴ, ㄷ), 초기 설비 구축 비용이 많이 들고 기후에 따른 발전량 변동이 커 대량 전력 생산을 즉각 보장하기 어려운 제약이 있습니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 5번. 정답: ④ <span class="difficulty">(난이도: 중)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 태양 에너지를 활용하는 태양광 발전과 태양열 발전의 차이점에 대한 설명으...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        태양광 발전은 실리콘 반도체의 '광전효과'를 사용해 빛을 직접 전기로 전환하며, 태양열 발전은 집열판(거울)으로 열을 모아 물을 끓여 터빈을 회전시킵니다. 기후 영향을 많이 받으며 화석 연료와 융합할 필요는 없습니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 6번. 정답: ② <span class="difficulty">(난이도: 중)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 우리나라 법에 규정된 '신재생에너지' 중 '신에너지(New Energy)...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        우리나라 법령상 '신에너지'는 수소 에너지, 연료전지, 석탄 액화·가스화 3가지가 지정되어 있습니다. 풍력, 지열, 태양광, 바이오 등은 '재생에너지'에 포함됩니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 7번. 정답: ② <span class="difficulty">(난이도: 중)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 풍력 발전소에서 바람의 속도(풍속)와 전력 발전 효율의 물리적 관계에 대...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        풍력 에너지 공식에 따르면 가용한 풍력 에너지는 풍속의 세제곱(v³)에 비례합니다. 따라서 풍속이 2배가 되면 2의 세제곱인 8배로 발전 가능 용량이 증대됩니다. 다만 지나치게 강한 강풍 시에는 날개 파손 방지를 위해 브레이크를 걸어 작동을 강제 정지합니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 8번. 정답: ② <span class="difficulty">(난이도: 상)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 에너지 변환 시 에너지는 전체 양이 소멸되지 않고 일정하게 보존됨에도 불...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        에너지 보존 법칙에 따라 총에너지는 변환 시 소멸하지 않지만, 열역학 법칙에 의해 변환될 때마다 마찰력이나 전기 저항에 의한 '열에너지', '소리에너지' 등 쓸모없는 저품질 에너지로 주위로 분산됩니다. 한 번 흩어진 열은 다시 모아 쓰기 어려우므로, 인류가 통제하여 쓸 수 있는 고품질 에너지(전기, 화학 등)를 절약해야 합니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 9번. 정답: ⑤ <span class="difficulty">(난이도: 상)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 다음은 친환경 에너지로 각광받는 연료전지(Hydrogen Fuel Cel...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        수소는 우주 전체의 원소 대부분을 차지하지만, 반응성이 매우 강해 지구상에서는 순수 기체(H₂) 형태가 아닌 물(H₂O)이나 유기물(탄화수소 등)의 화합물 상태로만 존재합니다. 따라서 연료전지에 쓰기 위해서는 물 전기분해나 천연가스 개질 등의 화학적 분리 및 정제 과정을 거쳐 생산해야 합니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 10번. 정답: ⑤ <span class="difficulty">(난이도: 상)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 신재생에너지 발전 방식별 지리적 입지 조건과 환경적 한계점에 대한 비교 ...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        바이오 에너지는 목재, 유기성 폐기물 등의 연료를 직접 연소시키는 과정에서 당연히 이산화탄소(CO₂)와 일산화탄소, 연기 등을 배출합니다. 단, 식물이 자라며 광합성으로 흡수했던 탄소를 배출하므로 지구 순환 관점에서 탄소의 증가가 제로가 되는 '탄소 중립(Carbon Neutral)' 개념이지 연소 시 배출 자체가 물리적으로 0인 '무탄소 발전'은 아닙니다.
+    </div>
+</div>
+
+<div class="page-break"></div>
+<div class="subsection-title">● 상세 해설: 수송기술의 세계와 안전</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 11번. 정답: ④ <span class="difficulty">(난이도: 하)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 수송기술은 사람이나 물건을 목적지까지 안전하고 효율적으로 이동시키는 수단...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        송유관이나 송전선은 가스, 원유, 전기 등의 에너지를 이동시키는 물질 통로로서 '수송 통로'에 해당합니다. 수송 수단은 사람이나 물건을 직접 싣고 달리는 자동차, 기차, 선박 등의 물리적 매체를 의미합니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 12번. 정답: ⑤ <span class="difficulty">(난이도: 하)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 수송기술 시스템은 공학적 흐름에 따라 '투입 - 과정 - 산출 - 되먹임...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        보기의 ㄱ, ㄴ, ㄷ, ㄹ은 모두 수송기술 시스템의 단계별 투입물, 공정 과정, 산출물, 되먹임 제어 루프를 정확하게 설명하고 있습니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 13번. 정답: ⑤ <span class="difficulty">(난이도: 하)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 육상(도로), 철도, 해상, 항공 수송 수단이 가진 일반적인 특징에 대한...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        해상 수송은 날씨(태풍, 풍랑, 짙은 해무 등)의 영향에 매우 취약하며 악천후 발생 시 안전상의 이유로 운항이 전면 통제되거나 며칠씩 지연됩니다. 철도 수송이 기상 변화에 따른 안정성과 정시성이 상대적으로 훨씬 높습니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 14번. 정답: ② <span class="difficulty">(난이도: 하)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 일상 속에서 다양한 수송 수단을 안전하게 이용하기 위한 생활 수칙으로 가...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        기차나 지하철 승강장에서 열차를 기다릴 때는 선로 쪽(바깥쪽)이 아닌 안전한 대기 공간인 '노란 안전선 안쪽'에 서 있어야 열차가 진입할 때 유발되는 풍압에 흡입되거나 발이 빠지는 사고를 막을 수 있습니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 15번. 정답: ⑤ <span class="difficulty">(난이도: 중)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 교통 및 수송 사고의 발생 원인은 크게 '인적 요인', '차량 요인', ...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        음주 운전 및 속도위반(과속)은 기계 장치의 고장이나 차량 자체의 결함이 아니라, 전적으로 운전자의 도덕적 해이와 조작 과실에 의한 '인적 요인'에 해당합니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 16번. 정답: ① <span class="difficulty">(난이도: 중)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 인류 수송 기술의 역사적 마일스톤(중요 발달 시기)을 역사 순서대로 올바...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        수송의 발전 역사는 고대 가축과 바람(범선, 마차) → 1804년 증기 기관차(철도 교통의 시작) → 1886년 최초의 내연기관 가솔린 자동차(칼 벤츠) → 1903년 라이트 형제의 동력 비행기 → 1969년 아폴로 11호의 유인 달 착륙 순으로 확장되었습니다. 따라서 옳은 순서는 ㅁ - ㄱ - ㄷ - ㄹ - ㄴ 입니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 17번. 정답: ④ <span class="difficulty">(난이도: 중)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 여객선이나 어선 등 해상 수송 매체에 탑승하였을 때 준수해야 할 위기 대...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        해안에서 바다 쪽으로 강하게 역류하는 '이안류'를 만났을 때 정면(해안 쪽)으로 헤엄치면 강한 물살을 극복하지 못하고 지쳐 빠지게 됩니다. 유속 방향을 피하기 위해 해안선과 평행하게(옆으로) 헤엄쳐서 물길 폭(보통 10~30m)을 벗어난 후에 해안으로 기어 나와야 합니다. 또한 비상시 선실 아래나 침실 내부에 숨는 것은 탈출로 차단과 수몰로 이어지므로 반드시 구명조끼를 입고 안내원 지시에 따라 갑판 대피 지점으로 모여야 합니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 18번. 정답: ③ <span class="difficulty">(난이도: 상)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 비행기 작동의 과학적 배경 및 위기 탈출 매뉴얼에 관한 항공 수송 안전 ...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        해상 비상 착수 시 구명조끼는 '반드시 탈출 직전 문을 나서는 순간 또는 비행기 밖으로 완전히 탈출한 후에' 부풀려야 합니다. 기내에서 미리 부풀려 놓으면 물이 차오를 때 부력 때문에 몸이 천장에 달라붙어 좁은 비상구 문을 통과하지 못하고 익사하는 치명적인 고립이 발생합니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 19번. 정답: ③ <span class="difficulty">(난이도: 상)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 우주 공간의 극한 환경적 특성과 우주 수송선 설계 및 운용 안전에 대한 ...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        무중력 공간에서 우주선으로부터 몸이 떨어질 때 미세한 반작용력만 가해져도 마찰이 없어 우주 저편으로 끝없이 가속되어 떠밀려 나갑니다. 따라서 우주정거장에서 영구 미아가 되는 것을 방지하기 위해 반드시 이중 강철 와이어(테더)로 선체와 몸을 단단히 연결해야 합니다. ㄴ은 잘못된 설명입니다.
+    </div>
+</div>
+
+<div class="explanation-block">
+    <div class="explanation-title">■ 20번. 정답: ③ <span class="difficulty">(난이도: 상)</span></div>
+    <div style="font-size:9.5pt; color:#7f8c8d; margin-bottom:5px;">문제 요약: 미래의 초고속 친환경 궤도 수송 기술인 '하이퍼루프(Hyperloop)'...</div>
+    <div class="explanation-body">
+        <strong>[해설]</strong><br>
+        하이퍼루프는 '아진공 튜브관'과 '자기부상' 기술을 결합하여 공기 저항 및 마찰 저항을 배제하여 지상에서 시속 1,000km 이상의 초고속 추진력을 내는 기술이며, UAM(도심항공교통)은 친환경 모터와 배터리로 다중 프로펠러 양력을 조절해 활주로 없이 수직이착륙(VTOL)하는 도심 항공 이동 수단입니다. 두 기술 모두 버티포트(UAM용 정류장)나 진공 튜브 터널 등 거대한 신규 차세대 물리 인프라 투자를 필수로 합니다.
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,164 +1,632 @@
-import { Student } from './types';
+import { MatchItem, EnergyChain, RenewableOption, QuizQuestion, EnergyType, TransportCardItem, TransportSafetyScenario, TransportQuizQuestion } from './types';
 
-export const STUDENTS: Student[] = [
+export const ENERGY_TYPE_DETAILS: Record<EnergyType, { name: string; emoji: string; color: string; desc: string; bgClass: string; borderClass: string; textClass: string }> = {
+  '열': {
+    name: '열에너지',
+    emoji: '🔥',
+    color: '#e74c3c',
+    bgClass: 'bg-red-50',
+    borderClass: 'border-red-300',
+    textClass: 'text-red-600',
+    desc: '물체를 구성하는 분자들의 운동으로 발생하는 에너지로, 온도를 높이거나 상태를 변화시킵니다. (예: 끓는 물, 난로)'
+  },
+  '빛': {
+    name: '빛에너지',
+    emoji: '☀️',
+    color: '#f39c12',
+    bgClass: 'bg-amber-50',
+    borderClass: 'border-amber-300',
+    textClass: 'text-amber-600',
+    desc: '태양이나 전등과 같이 빛을 내는 물체에서 방출되는 에너지로, 전자기파의 형태로 공간을 이동합니다. (예: 햇빛, 레이저)'
+  },
+  '화학': {
+    name: '화학에너지',
+    emoji: '🔋',
+    color: '#16a085',
+    bgClass: 'bg-teal-50',
+    borderClass: 'border-teal-300',
+    textClass: 'text-teal-600',
+    desc: '물질 내부의 화학 결합에 의해 저장되어 있는 에너지로, 화학 반응을 통해 방출됩니다. (예: 음식물, 배터리, 석탄)'
+  },
+  '전기': {
+    name: '전기에너지',
+    emoji: '⚡',
+    color: '#2980b9',
+    bgClass: 'bg-blue-50',
+    borderClass: 'border-blue-300',
+    textClass: 'text-blue-600',
+    desc: '도선 내에서 전하를 띤 전자들이 이동하면서 일을 하거나 다른 형태로 쉽게 변환되는 유용한 에너지입니다. (예: 콘센트, 번개)'
+  },
+  '역학적': {
+    name: '역학적에너지',
+    emoji: '⚙️',
+    color: '#27ae60',
+    bgClass: 'bg-emerald-50',
+    borderClass: 'border-emerald-300',
+    textClass: 'text-emerald-600',
+    desc: '물체의 위치에 의한 위치에너지(퍼텐셜)와 물체의 운동 상태에 의한 운동에너지의 합을 의미합니다. (예: 굴러가는 공, 회전 날개)'
+  },
+  '핵': {
+    name: '핵에너지',
+    emoji: '⚛️',
+    color: '#8e44ad',
+    bgClass: 'bg-purple-50',
+    borderClass: 'border-purple-300',
+    textClass: 'text-purple-600',
+    desc: '원자핵이 분열하거나 융합할 때 방출되는 막대한 양의 에너지를 의미합니다. (예: 우라늄 연료, 태양 중심부 반응)'
+  }
+};
+
+export const MATCH_ITEMS: MatchItem[] = [
   {
     id: 1,
-    name: "김지원",
-    grade: 3,
-    classNum: 1,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuA30jAv--XgE3STcdsALqmYKJ7nIrk80q2BqBLddq_6Y6ybAMEyCdNaToR81Zt-kdNMDhz1Uljh9o5NhfjFa1PEf8w0R9TiRawwaT7pQX-4jbfNFxN_Re5G8QwgUepILEAKLaqLxLDXjuAnI48G76rq3Gue0Ms7JhP0hUpBd_IlwSXzh8WVB3gOPeOGStBWzXZF4a50L3pyVM0wiuY3791ctYHH7sLX5wz06frK-tvDbkfrILXUdTWteHQJ1ch-NXZ8G_WFEWesSA",
-    alt: "쾌활한 중학생의 초상화"
+    name: '뜨끈뜨끈 갓 구운 피자 🍕',
+    emoji: '🍕',
+    energyType: '열',
+    description: '맛있게 구워진 피자에서 나오는 뜨거운 온도는 분자 운동에 따른 열에너지에 해당합니다.'
   },
   {
     id: 2,
-    name: "이민아",
-    grade: 3,
-    classNum: 1,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAjXy2e2PzKvJpJUv5MExTJXCOBO3oU-SVa28MTTJYBGEP_Pz1oVQDqZrJdLRApC0YCzN1unFSmztNBe-DwtJF9awE01e-DiWq0-i8RcdRVEhGuplfjc411HT_5djKpl89wgA-kWPM9q86GcclmM01KeRcZsFf1hPvkzLaKxgBdCKQoJMSoB_WIDmFFSh-Atbp_HHkxbu641oIiRh6FPbczGluimqk8etE1aKNu9OHIyt83Wyqo0zN36ncpdMYOptuttvpaO9uMVw",
-    alt: "안경을 쓰고 미소 짓는 어린 학생"
+    name: '지구를 비추는 강렬한 햇빛 ☀️',
+    emoji: '☀️',
+    energyType: '빛',
+    description: '태양으로부터 방출되어 우주를 거쳐 지구에 도달하는 전자기파 형태의 빛에너지입니다.'
   },
   {
     id: 3,
-    name: "박소희",
-    grade: 3,
-    classNum: 1,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDUYeGiSlloXHgQ5zaWrw1NcRw2FVn5xgyre8gCG2XuzN_W61NviT7wbk2t7niSVp3PNSFbo1JhrnJrQFY79X2EVcmvZQIvxCArq_MRLE7afXmKG8QBw3mJltsILi4sFVv8CS9puBwm_bfFT-4Bn3Art_SHjBpqu74OWI107aHt7ip6-C94n_9lcY8idF8TWZ6ozr-ikm5XUGVYD4WV7wLATAlE_JfFysuj1MzNuqLA1q-6ja51m1pZpESaD6-Ii1fHFf06pDyLyw",
-    alt: "뗋은 머리를 하고 미소 짓는 10대 소녀"
+    name: '스마트폰을 채운 리튬 배터리 🔋',
+    emoji: '🔋',
+    energyType: '화학',
+    description: '배터리 내부의 전해질과 활물질의 화학적 결합을 통해 전기 형태로 나오기 직전에 저장된 화학에너지입니다.'
   },
   {
     id: 4,
-    name: "최수빈",
-    grade: 3,
-    classNum: 1,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAPiXvF8I_FTi09Gn_P0I5-D9lfj-eEpn5aCnDOWTB5BKRCtNqsRkeJbsHinF4u9qeYSanRasVS4Z-QGsKzI7muGvZyqsYoGqlSQSHTAkjFw0agRFlAZq1xcqXc0Pt6LTEQeoUiTChZN5yiJVistzDdX3OzMZ706tRl5X2WbbE8OyGDlpiE8UX21eq6oDtgulMmOc3SIgczdIqRmmnUNLlRe8sBPngnQixow2XMfKhAeytb83LfriaMrUvoU2UX_4Z1vXQpdkS-NA",
-    alt: "학생 운동선수 초상화"
+    name: '콘센트에서 흘러나오는 전류 🔌',
+    emoji: '🔌',
+    energyType: '전기',
+    description: '발전소에서 송전선을 거쳐 가정으로 흐르는 전자의 움직임, 즉 전기에너지입니다.'
   },
   {
     id: 5,
-    name: "정은지",
-    grade: 3,
-    classNum: 2,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDPxY1S8afBTyub829B1DHmwN4tGRbqXBka0JaQB0GTTNzJTU9dQ58oTbaNvTPEGw1dFc1wVOqyVAhXfUzVEEYNL-eZSjYmnIDzxNlbDF48xtaLPWtNgujeu4y0uZttN7Td9OHV7P9DgwepD-7ktT1xKryBOnebLiRWobfkILpj1qm3Hd8ZDuvafuofnZz0KuKRFdxED9NvxULFVEarQt9rWLFa45b78AYKxuGpcQYW-hrKNphCx0CFzhaZPN9-ywtlvoXOwtNJlA",
-    alt: "창의적인 학생의 초상화"
+    name: '빠르게 굴러가 핀을 쓰러뜨리는 볼링공 🎳',
+    emoji: '🎳',
+    energyType: '역학적',
+    description: '속도를 가지고 굴러가는 공의 운동에너지와 높이를 가진 물체의 위치에너지가 아우러진 역학적에너지입니다.'
   },
   {
     id: 6,
-    name: "송혜린",
-    grade: 3,
-    classNum: 2,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCIvA4gMB86izXJd2zojRrr5fOyhDjtIN5BtiBp-u3K6u4hoyc5GwYbX9z2TYpdIHvOQ52lnLJZ6taHvepGW40Y7AsRBbR372gULJ574UtCGAxfcTOXsfd66ewOgFJmad8F3zaNUMV24RveItj_QiRF-FiOIbNay3ZvOQH9CSBudLQN3LHqRy5xVtRIbQaK5ovZ9x_4YvIGiBn7sXsH7yFCP_cecH-vo5AwnGLtKttjOI_ZSDm8iUmjyXpMDmld7JqZOqALOzJQ4w",
-    alt: "자신감 넘치는 어린 학생"
+    name: '원자력 발전소의 핵연료 우라늄 ⚛️',
+    emoji: '⚛️',
+    energyType: '핵',
+    description: '원자핵 분열 시 질량 결손에 의해 방출되는 막대한 핵에너지를 담고 있는 연료봉입니다.'
+  }
+];
+
+export const ENERGY_CHAINS: EnergyChain[] = [
+  {
+    id: 'solar',
+    name: '☀️ 태양광 발전 시뮬레이션',
+    icon: '☀️',
+    sourceEnergy: '빛',
+    intermediate: '태양광 패널 (광전효과)',
+    outputEnergy: '전기',
+    description: '태양의 [빛에너지]가 태양광 패널 내부의 실리콘 반도체와 상호작용하여 자유 전자를 발생시키고, 이로 인해 전류가 흐르며 [전기에너지]로 직접 변환됩니다.',
+    animationType: 'solar'
   },
   {
-    id: 7,
-    name: "한수진",
-    grade: 3,
-    classNum: 2,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuB9ukilCwgzatrmcJdqEUvi5sPvZcCZO5btH25ykbSM35lU2qy8WPjXn819h15j0uAPcs-ASUAQTk6eW11nvdTn8IU6e2apzNgkK4t_dbPCJbP_gOlaQyyqFvbm_5cR3lk268cAvm5_KjcUbVx6aDnX3T6CIDdHNFtu6vkzT-yTrh4IV3VxbSk7QqxSmQC1hzzqewxFwoxJwUgJL0QjOE4C-SBZ3Jmj6OCPZKGRMS4UhBAroyCWn8AObY01qokpsd5O36K2JFNHHA",
-    alt: "밝은 미소의 소년"
+    id: 'coal',
+    name: '🔥 화력 발전 시뮬레이션',
+    icon: '🔥',
+    sourceEnergy: '화학',
+    intermediate: '보일러 연소 (열) ➔ 스팀 회전 (역학적)',
+    outputEnergy: '전기',
+    description: '화석 연료(석탄)의 [화학에너지]를 연소하여 고온의 [열에너지]로 바꿉니다. 이 열로 끓인 고압 수증기의 [역학적에너지]로 발전기 터빈을 회전시켜 최종 [전기에너지]를 만들어 냅니다.',
+    animationType: 'coal'
   },
   {
-    id: 8,
-    name: "강유나",
-    grade: 3,
-    classNum: 3,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDJs37VdazfCAnlv1WepsHbPpDuzh_Pc0mscIKzKjnJTK_Tce1NlAtHfAZY3il0EE9_btAFqiXI91c1Zs2k0srdd4Ojr4fWwy9mjS9uhhNxxxGkrLljmUsJ860sMtZWE7SOgFFJhXbVsFuqcVVBlsh679WeZL_UfpoTJ-OUaEDxzZJdB02IGx-9NSQFmpjVEOyRKQIiQQMLrEeb4sPewrnxpWvr0x05QS4DnGUyBthxHqnzj18EZc_WwqBNb97KBrwymKDDq49yQw",
-    alt: "웃고 있는 여학생의 초상화"
+    id: 'hydro',
+    name: '💧 수력 발전 시뮬레이션',
+    icon: '💧',
+    sourceEnergy: '역학적',
+    intermediate: '높은 물의 위치에너지 ➔ 흐르는 수량 운동에너지',
+    outputEnergy: '전기',
+    description: '댐에 갇힌 물의 위치에너지([역학적에너지])가 낙하하면서 물의 운동에너지([역학적에너지])로 바뀌고, 이 강력한 흐름이 수차를 돌려 발전기에서 [전기에너지]를 유도해 냅니다.',
+    animationType: 'hydro'
   },
   {
-    id: 9,
-    name: "윤서아",
-    grade: 3,
-    classNum: 3,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAJr1KnHtPaftjJ8IJLcRlShzNPZxYHqgPNvpa1IbZfOsrQhdWnqBTk0Rwompjw_ROJWFX_q19n8B72-zGji5cgmXvS-cu0X-EGvU43oV7gqT3fV9bupWF-axh7XpeP0toWpGbJrfEwU7I6cStibOtakOzCzbmZKdoc3sdYhGjdwdiklQcAkMVZ3nfCMVCIuMl80o0G3r0tNr0MIS9xBKH13XCH-JyZetAkLeiCP7MjjDczkKirxHHtKWFzN8jMf5iGLpNYyHGXfA",
-    alt: "똑똑한 중학생"
+    id: 'wind',
+    name: '💨 풍력 발전 시뮬레이션',
+    icon: '💨',
+    sourceEnergy: '역학적',
+    intermediate: '바람 운동에너지 ➔ 회전 날개 운동에너지',
+    outputEnergy: '전기',
+    description: '지나가는 바람의 운동에너지([역학적에너지])가 발전기 블레이드(날개)를 회전시켜 회전 운동에너지([역학적에너지])로 변환되고, 기어장치를 거쳐 발전기에서 [전기에너지]로 재생산됩니다.',
+    animationType: 'wind'
   },
   {
-    id: 10,
-    name: "문지아",
-    grade: 3,
-    classNum: 3,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuB9zWbjO37XixW0X9gpYaluYVwPbYpf4EZTWPbSya6SUqEWFVbti32r6apugxVeYbMqE8_qMFwWmD7zFsD1d7zHAur8VN7QvNyYmuP8qh0Iiu2LcK3b_LGnZzXroz8xKd0QrRtd693ICYjbz6HPlaDuHt9al1PoeURzXR2Zrz8AHJ7hlz7hVzM5PLkbLL3yFddbB2CwY3PFKebEIakenl9ga2oCr9kec8obao-jYoqfOeMT2p_MqAP-0w067l5irUHkjNU8SPgPTA",
-    alt: "포즈를 취하는 쾌활한 학생"
+    id: 'fan',
+    name: '🌀 가정용 선풍기 작동',
+    icon: '🌀',
+    sourceEnergy: '전기',
+    intermediate: '모터 코일 전자기력 ➔ 축 회전',
+    outputEnergy: '역학적',
+    description: '콘센트에서 전달받은 [전기에너지]가 모터 내부의 전자기 유도를 일으켜 날개를 돌리는 [역학적에너지]로 변환됩니다. (동시에 모터의 마찰과 전류 저항 때문에 약간의 [열에너지] 손실도 일어납니다.)',
+    animationType: 'fan'
+  }
+];
+
+export const RENEWABLE_OPTIONS: RenewableOption[] = [
+  {
+    id: 'solar',
+    name: '태양광 발전 연구실',
+    emoji: '☀️',
+    description: '태양광 패널의 물리적인 각도(경사각)와 실제 내리쬐는 햇빛의 강도(일사량)가 전력 생산에 주는 효과를 연구해 봅니다.',
+    inputs: [
+      { key: 'angle', label: '태양광 패널 경사각', min: 0, max: 90, unit: '도', defaultValue: 30 },
+      { key: 'sunlight', label: '현재 햇빛 세기 (일사량)', min: 10, max: 100, unit: '%', defaultValue: 80 }
+    ],
+    efficiencyFormula: (inputs) => {
+      const angleRad = ((inputs.angle - 35) * Math.PI) / 180;
+      const angleEfficiency = Math.max(0, Math.cos(angleRad));
+      const sunlightFactor = inputs.sunlight / 100;
+      return Math.round(angleEfficiency * sunlightFactor * 300);
+    }
   },
   {
-    id: 11,
-    name: "오예린",
-    grade: 3,
-    classNum: 3,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBrWpykibBfvQCoQ-aWtOCf0EuerDeY3ZJUrBDwMi5utRRQ1v94NyhKYgCyrikJNlWjL-9GsU8SMO8x7nWJ3VLuPxY-XjWM2waMcQgay7tYKscl4ZMr70L4VeydsCdrH9iUpkk2_oO7mt-LYo4fvGQvr1oBu-Fb_FRUrwcgOoxj8m4EqiQPFwsYhmurWVI4JpWi_2XzetgxApz2A-ooLdvQkLmL1igj2oV6Piao8WB1T23uAaTuZ3Fy_YbcB2PEwITqONSeCCuCiQ",
-    alt: "파란색 스웨터를 입고 미소 짓는 소년"
+    id: 'wind',
+    name: '친환경 풍력 발전소',
+    emoji: '💨',
+    description: '유입되는 바람의 세기(풍속)와 날개 개수가 회전 모멘트 및 최종 발전 효율(W)에 어떻게 기여하는지 분석합니다.',
+    inputs: [
+      { key: 'windSpeed', label: '바람의 속도 (풍속)', min: 0, max: 20, unit: 'm/s', defaultValue: 8 },
+      { key: 'bladeCount', label: '회전 날개 (블레이드) 개수', min: 2, max: 4, unit: '개', defaultValue: 3 }
+    ],
+    efficiencyFormula: (inputs) => {
+      if (inputs.windSpeed < 3) return 0;
+      if (inputs.windSpeed > 18) return 50;
+      const windCube = Math.pow(inputs.windSpeed, 3);
+      const scaledPower = windCube / 12;
+      let bladeMultiplier = 1.0;
+      if (inputs.bladeCount === 2) bladeMultiplier = 0.75;
+      if (inputs.bladeCount === 4) bladeMultiplier = 0.9;
+      return Math.min(500, Math.round(scaledPower * bladeMultiplier));
+    }
   },
   {
-    id: 12,
-    name: "백민서",
-    grade: 3,
-    classNum: 4,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCx_81N66P8yMeWr7pGzFUMW7fwWrN-SwQL2ew7QcRF4pyiz77ijD19TplXujsrH-kxxFXk1ITg-1-5g-B_G_v0aut9bzIkjlniLR-EpoYX7X2rFp83G6bE7enXbB0EDSs7w8X41yCcxfin4bBaw_LUjh6yOjJiKEQkZ3ReQM42cO9frV8iHdbfvnlOQb90CnJEJW53gggE-UnU0aPQtnvvKLmKXTJ3iyGkaYr_NARY1T92DdjNZ6_Vhh2ne0iv6K4qgNH4qt4S4w",
-    alt: "밝은 미소의 어린 소녀"
+    id: 'hydro',
+    name: '소수력 터빈 발전기',
+    emoji: '💧',
+    description: '댐에서 방출하는 물의 높이 차이(낙차)와 단위 시간당 물의 흐름 양(유량)에 비례하는 수력 에너지 공식을 유도합니다.',
+    inputs: [
+      { key: 'head', label: '수조의 높이 (낙차)', min: 1, max: 30, unit: 'm', defaultValue: 15 },
+      { key: 'flowRate', label: '낙하 유량 (초당 흐름)', min: 5, max: 50, unit: 'L/s', defaultValue: 25 }
+    ],
+    efficiencyFormula: (inputs) => {
+      const gravity = 9.8;
+      const efficiency = 0.75;
+      const powerWatts = efficiency * gravity * inputs.flowRate * inputs.head;
+      return Math.min(800, Math.round(powerWatts * 0.08));
+    }
+  }
+];
+
+export const QUIZ_QUESTIONS: QuizQuestion[] = [
+  {
+    id: 1,
+    question: '음식물이나 휴대폰 배터리 내부와 같이, 물질들의 화학 결합에 의해 숨겨져 저장된 에너지를 무엇이라고 부를까요?',
+    options: ['열에너지', '전기에너지', '화학에너지', '핵에너지'],
+    answer: 2,
+    explanation: '화학에너지는 물질 내부의 결합 상태로 보존된 잠재력이며, 음식을 소화하거나 화학 물질이 화학 반응을 일으키는 등 활성화될 때 유용한 에너지로 해제됩니다.'
   },
   {
-    id: 13,
-    name: "임서연",
-    grade: 3,
-    classNum: 4,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBDwfweZWB4pg3qTvSxsCkepqUFOR3PfQW7QwaThBqOrcRIuI08FRcj-rh_IOU9p50U6DMkJapCtoXbJgG8SmM_6FH-2VZyNixDUOtNioJ3h0shv3Zt2pe6zPiqQX5P-OjeOYFQH946ui3IocwwOuLsT4-wcV7ujSAP8ISj-6oKmjMI5DNa7Y_rtMJPsxHkxTwVc1ARMrX724stCxrNmnEAdApqzTNmgu0ncZagfeMzo7pP-FSQ4_nBO5db_fTmy8dkyJFFehBJbw",
-    alt: "가을 공원에서의 학생 초상화"
+    id: 2,
+    question: '식물이 광합성을 통해 태양광을 흡수하여 포도당이나 전분 같은 전해 물질(영양분)을 생성할 때, 에너지 변환 과정은?',
+    options: [
+      '열에너지 ➔ 전기에너지',
+      '빛에너지 ➔ 화학에너지',
+      '역학적에너지 ➔ 빛에너지',
+      '화학에너지 ➔ 핵에너지'
+    ],
+    answer: 1,
+    explanation: '광합성은 태양의 [빛에너지]를 생명체가 보관하여 활용할 수 있는 탄수화물과 같은 [화학에너지] 형태의 결합물질로 직접 축적해 내는 위대한 지구적 화학 공정입니다.'
   },
   {
-    id: 14,
-    name: "고예은",
-    grade: 3,
-    classNum: 4,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAsYZTw6YlE0oK1Rl0--6aFbVlMf3z7o22tGF5PzlRFhP4fWd8QdaKC0xvYD9VCV8ZPw91-qc9DeD59UgwY_yD7a8UkFFPEW1m8xMtPACiUr8YeCFPa0lSHnNmKff736Y-GqAtLnn1LrF3VteXXXvAOG_6SmRSoG0zvK1hNYtLBFhXWNO51fsAkTvfxg21lhQRfkMUNvtXzGTs5pnTGbSZL7G1P08xAyxl-p3I7u7fcBinhUh1iRv-VzBBDEH0hJuMqjCOvf8WV4w",
-    alt: "미소 짓는 10대 소년"
+    id: 3,
+    question: '바람이 불어 풍력 발전소의 날개가 강하게 돌 때, 바람의 풍속(속도)이 2배로 강해지면 생산되는 전기 에너지는 몇 배로 강력해질까요?',
+    options: ['2배', '4배', '8배', '16배'],
+    answer: 2,
+    explanation: '풍력 에너지 공학에 따르면, 움직이는 공기의 바람 운동 에너지는 풍속의 세제곱(v³)에 정확히 비례합니다. 따라서 풍속이 2배가 되면 8배로 기하급수적으로 발전 효율이 증대됩니다.'
   },
   {
-    id: 15,
-    name: "신다인",
-    grade: 3,
-    classNum: 5,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuD-zTfKZwx_5x5K7rA3FU8zUaWaS1LypjzbSDieaT-d0-Sg8Bhmd45ErQm6E4dKgRJO07bOfCjydlB5EwddPGKM4HPxaIfFoNDIVgUTek3f1GQPKbFZ0oElx1Wj6NfP5UMJ_i_VvrA7lVTmKTXYuOaMM3EtkLKSTru9SBIfvbhAU0MEUQ6AskVa97TqvK_G8N7qASfu4NbIT6-vkvd5YBdNxxg4m-lPZjrUCQSGdrIIjs4phw7wrPcWcyOlcApJJQaxakrWYRsHWw",
-    alt: "기술 실습실에서 안경을 쓴 학생"
+    id: 4,
+    question: '주행하는 자동차가 석유를 연소하여 바퀴를 돌리며 전진할 때, 최종 역학적에너지 외에 마찰과 엔진 열로 유실되는 대표적인 손실 에너지는?',
+    options: ['열에너지', '핵에너지', '빛에너지', '전기에너지'],
+    answer: 0,
+    explanation: '에너지 변환 시에는 에너지 보존 법칙이 작용하지만, 쓸 수 없는 소리나 뜨거운 마찰열 등의 [열에너지]로 주변 공간에 고루 유출되게 되므로 유용 효율이 저하됩니다.'
+  }
+];
+
+/* ==========================================================================
+   Transport Technology Constants
+   ========================================================================== */
+export const TRANSPORT_CARDS: TransportCardItem[] = [
+  // 육상 (8)
+  { id: 'car', emoji: '🚗', name: '자동차', type: 'land' },
+  { id: 'bus', emoji: '🚌', name: '버스', type: 'land' },
+  { id: 'truck', emoji: '🚛', name: '트럭', type: 'land' },
+  { id: 'train', emoji: '🚆', name: '기차', type: 'land' },
+  { id: 'metro', emoji: '🚇', name: '지하철', type: 'land' },
+  { id: 'ktx', emoji: '🚄', name: '고속철도', type: 'land' },
+  { id: 'moto', emoji: '🏍️', name: '오토바이', type: 'land' },
+  { id: 'bike', emoji: '🚲', name: '자전거', type: 'land' },
+  // 해상 (5)
+  { id: 'cargo', emoji: '🚢', name: '화물선', type: 'sea' },
+  { id: 'ferry', emoji: ' Ferry', name: '여객선', type: 'sea' },
+  { id: 'tanker', emoji: '🛢️', name: '유조선', type: 'sea' },
+  { id: 'fish', emoji: '🎣', name: '어선', type: 'sea' },
+  { id: 'sub', emoji: '🤿', name: '잠수함', type: 'sea' },
+  // 항공 (4)
+  { id: 'plane', emoji: '✈️', name: '여객기', type: 'air' },
+  { id: 'heli', emoji: '🚁', name: '헬리콥터', type: 'air' },
+  { id: 'drone', emoji: '🛸', name: '드론', type: 'air' },
+  { id: 'cargo2', emoji: '🛩️', name: '화물기', type: 'air' },
+  // 우주 (3)
+  { id: 'rocket', emoji: '🚀', name: '로켓', type: 'space' },
+  { id: 'shuttle', emoji: '🛸', name: '우주선', type: 'space' },
+  { id: 'sat', emoji: '📡', name: '인공위성', type: 'space' }
+];
+
+export const TRANSPORT_SAFETY_SCENARIOS: TransportSafetyScenario[] = [
+  /* ── 육상 ── */
+  {
+    id: 1, cat: 'land',
+    situation: '친구들과 버스를 타고 현장 학습을 가게 되었어요.',
+    question: '버스가 출발하기 전에 안전벨트를 매지 않아도 된다.',
+    answer: 'X',
+    explain: '버스를 포함한 모든 차량에서 안전벨트 착용은 의무입니다. 급정거 시 부상을 막는 가장 중요한 안전 수칙이에요.'
   },
   {
-    id: 16,
-    name: "곽수빈",
-    grade: 3,
-    classNum: 5,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDePcll60nb2mALUt_bZNYz0nBFAE5Qvo04WL49CMPT4n83lr3qjz8o9FR9QOhJKzQ_eQWbhi6P48nymUOdGq8hSQ8Rxq82b72K4kw42j92xDwEpRXUDGE0r2Ze9cOv_0_qneO23lBre8EVKnWxaTECAPil9v5Mdqx3mdH_klQcml0xkRc_EU5HwN5oc4kBHGCfRh3H7XJG4QA6MX9ytKITcCaYqw6BRftenk_Rm371tpshNuZhB-K94VZtoVQumPImspsFKCtX5Q",
-    alt: "교복 점퍼를 입은 중학생 소년"
+    id: 2, cat: 'land',
+    situation: '기차역 승강장에서 기차를 기다리고 있어요.',
+    question: '기차가 들어올 때 노란 안전선 바깥쪽(선로 쪽)에서 기다려야 한다.',
+    answer: 'X',
+    explain: '기차가 고속으로 진입할 때 강한 흡입력이 있는 바람이 생겨 선로 근처에 서있으면 빨려 들어갈 위험이 있습니다. 반드시 노란 안전선 안쪽에서 대기해야 합니다.'
   },
   {
-    id: 17,
-    name: "류나연",
-    grade: 3,
-    classNum: 5,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCtfkn63jaRqZyZcwE23puVQRQ_c9AWPleqIB8hFJu3EdNsQq9Neo8Z26a0S3saP1iWfP03WhZUCw8XhDn1S9fXLxkJ4XtRj3EWcUxupBahN1OJB1uxn-ui8lRP0qVq-L4z7sJNz2cUsTBTvMa0Ap7x3C7ETBEoO5mkJNjaaO5L-JbNcOPZ1ax6gO0DQUaybaTh0HwRECq2MfBgweR7wMlWjDlNUi5lycHmWosSjPL0VOrVrTDEXddKn726V7wI8pBaTk4T-arCYg",
-    alt: "운동장에 있는 어린 여학생"
+    id: 3, cat: 'land',
+    situation: '자전거를 타고 등교하려고 해요.',
+    question: '자전거를 탈 때 헬멧과 보호대를 꼭 착용해야 한다.',
+    answer: 'O',
+    explain: '자전거 사고 시 머리 부상이 가장 위험합니다. 헬멧 착용으로 뇌 손상 위험을 85%까지 줄일 수 있어요.'
   },
   {
-    id: 18,
-    name: "표서현",
-    grade: 3,
-    classNum: 6,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAP7vDQ-gFAH3XbHc5UCdSLlPPJhKKLOJstEqnfRuo8jqtlJT8jcGgR6Z8RoF0vKk_t9ce-xU9qVUEkWLvJZu8vVPGJXsgiZp-9lVPS1m_E6JYzPisQURbV1ApQBNwX1k0AcZx9QeqBoF1iM4RHnKPtjlXerBD-ecxeWhkhtuuVaAoqsl2blSM0zExRMfX3ityP4NaIHX_Foxrs0Ql1_yIXCKM8M0rFLEr1cTDprrAkjLlErnLOT1H5BUYCM5UKB4lSXgMXCL6iog",
-    alt: "환하게 미소 짓는 남학생"
+    id: 4, cat: 'land',
+    situation: '자동차를 타고 고속도로를 달리고 있어요.',
+    question: '비상 상황 시 고속도로 갓길에 차를 정차한 경우, 탑승자는 가드레일 밖 안전한 곳으로 대피해야 한다.',
+    answer: 'O',
+    explain: '고속도로 갓길은 후방 추돌 사고 위험이 매우 높은 곳입니다. 차량을 갓길에 세운 후에는 즉시 비상등을 켜고, 탑승자는 가드레일 밖 안전한 구역으로 신속히 피신해야 합니다.'
   },
   {
-    id: 19,
-    name: "장효주",
-    grade: 3,
-    classNum: 6,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuB5fTazoAAxto1qsd1K8j9AlgGQC5GEmdV18L8yjGS2h8FxZbL20hVOsmUAQ-ZmKdOG4dN4EyD9JbMwagGhKuClK0PNzdw6-bbhjjHIcTnvdUADT65FTsq2UPoX8KS3J2shASsRfiHMUh3w3BbxUcWBjyV-2azOazUdf9VsClRVWtSkvyywprG46m_pQE71d4KDBWarlo4DpwsoSRtuhPlxBq6gZT50s21L1LkRVl0SEKT3fVePEgtdjfXSYglKKSYXgFPL7cM1pQ",
-    alt: "창의적인 여학생 초상화"
+    id: 5, cat: 'land',
+    situation: '지하철을 타고 하교하는 중이에요.',
+    question: '지하철 문이 닫히는 중에 무리하게 뛰어 올라타는 것은 위험하다.',
+    answer: 'O',
+    explain: '닫히는 문에 몸이나 소지품이 끼이거나 승강장 틈새로 발이 빠질 수 있어 매우 위험합니다. 다음 열차를 기다려야 합니다.'
+  },
+  /* ── 해상 ── */
+  {
+    id: 6, cat: 'sea',
+    situation: '가족과 함께 여객선을 타고 섬으로 여행을 가요.',
+    question: '여객선에 탑승하면 구명조끼 위치와 비상탈출구를 먼저 확인해야 한다.',
+    answer: 'O',
+    explain: '비상 상황은 예고 없이 발생하므로, 탑승 즉시 구명조끼 보관 장소, 사용법 및 대피 통로를 숙지하는 것이 생명줄과 같습니다.'
   },
   {
-    id: 20,
-    name: "조지은",
-    grade: 3,
-    classNum: 6,
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuD54LzQC-3I0lhVJbUg3d7NB-RXkvr8phXgYMg6hAZQQbmvhqkbkPXqRm_1M0sr0GdGgpGzRlMyVFUff42Aj5JdlmDAin2nA9ZjlQyq-cijklk2fW2EMetNS0cnw_IBQcp1mHf-uAqdUwdnHw9W1vXBBsA1iTaAOtTEo6eLMVuNyGmnu4iOZl6f-7QaVJZbvLFIpi5wYqsJ43Ejf0DjTxx8ln0YRKHqksmiA_nZ7qcJZPczudxmMRgi5lC99jGnK-9TK3lm_ZsEmQ",
-    alt: "학교 울타리를 배경으로 미소 짓는 소년"
+    id: 7, cat: 'sea',
+    situation: '배가 출항 준비 중이에요.',
+    question: '기상 예보에서 태풍이나 심한 풍랑 경보가 내려진 경우에도 큰 선박은 안전하므로 무조건 예정대로 출항해야 한다.',
+    answer: 'X',
+    explain: '아무리 큰 배라도 거센 파도와 바람 앞에서는 전복 위험이 있습니다. 악천후 시 운항 통제는 승객의 안전을 위한 필수적인 법적 조치입니다.'
+  },
+  {
+    id: 8, cat: 'sea',
+    situation: '바다에서 물놀이를 하던 중 갑작스러운 이안류(역파도)에 휩쓸렸어요.',
+    question: '이안류를 만났을 때 해안가를 향해 정면으로 곧장 맞서 헤엄쳐서 탈출해야 한다.',
+    answer: 'X',
+    explain: '이안류는 바깥 바다로 향하는 흐름이 매우 강하므로 정면 대항 시 급격한 체력 고갈로 익사할 수 있습니다. 해안선과 평행한 방향(45도 방향)으로 비스듬히 헤엄쳐 흐름에서 먼저 벗어난 뒤 해안으로 와야 합니다.'
+  },
+  {
+    id: 9, cat: 'sea',
+    situation: '대형 선박 내에서 화재가 발생하여 대피령이 내렸어요.',
+    question: '선박 화재 시 신속한 이동을 위해 엘리베이터를 적극 이용해 대피한다.',
+    answer: 'X',
+    explain: '화재로 인한 정전 발생 시 엘리베이터에 갇힐 우려가 매우 높고 유독가스가 통로를 타고 올라오므로 절대 사용하면 안 됩니다. 계단을 통하여 갑판 대피소로 이동해야 합니다.'
+  },
+  {
+    id: 10, cat: 'sea',
+    situation: '가까운 근해로 낚시배를 타려고 선착장에 대기 중이에요.',
+    question: '작은 어선이나 레저용 배를 탈 때도 구명조끼를 반드시 상시 착용해야 한다.',
+    answer: 'O',
+    explain: '소형 선박은 파도나 균형 상실로 쉽게 뒤집힐 수 있으며 물에 빠졌을 때 심장마비 및 부력 유실을 막아주므로 항상 구명조끼를 걸치고 있어야 합니다.'
+  },
+  /* ── 항공 ── */
+  {
+    id: 11, cat: 'air',
+    situation: '비행기를 타고 가족들과 이동 중입니다.',
+    question: '승무원이 비상 장비 설명 및 데모를 할 때 이어폰을 낀 채 주의 깊게 듣지 않아도 비상 시 알아서 대처할 수 있다.',
+    answer: 'X',
+    explain: '기종마다 비상구 위치 및 산소마스크, 구명조끼의 세부 작동법이 다릅니다. 이착륙 직전 안전 안내를 시청하는 것은 항공 사고 생존율을 대폭 향상시킵니다.'
+  },
+  {
+    id: 12, cat: 'air',
+    situation: '비행기가 순항 고도에 진입하여 안전벨트 표시등이 꺼졌습니다.',
+    question: '안전벨트 표시등이 꺼졌더라도 좌석에 앉아 있을 때에는 항상 좌석 벨트를 착용하고 있는 것이 안전하다.',
+    answer: 'O',
+    explain: '기상 레이더에 감지되지 않는 마른하늘의 난기류(Clear Air Turbulence)로 비행기가 갑자기 급강하할 수 있습니다. 좌석에 있을 때는 항상 벨트를 느슨하게라도 매 두어야 합니다.'
+  },
+  {
+    id: 13, cat: 'air',
+    situation: '비행기 동체가 물 위로 비상 착수하는 절박한 상황이 발생했습니다.',
+    question: '물속으로 가라앉기 전에 기내(좌석)에서 구명조끼를 미리 부풀린 후 문으로 탈출해야 한다.',
+    answer: 'X',
+    explain: '기내에서 미리 구명조끼를 부풀리면 몸이 붕 떠서 비좁은 탈출구를 빠져나가지 못하고 갇히게 됩니다. 반드시 문을 나서면서 혹은 항공기 외부로 완전히 탈출한 즉시 부풀려야 합니다.'
+  },
+  {
+    id: 14, cat: 'air',
+    situation: '비행기가 이상 기류를 만나 동체가 크게 요동치고 있습니다.',
+    question: '비상 충격 대비 자세(Brace Position)를 취할 때는 머리를 숙여 앞좌석에 대거나 양손으로 감싸 부상을 최소화해야 한다.',
+    answer: 'O',
+    explain: '충격 방어 자세는 비상 착륙 또는 큰 흔들림 시 머리와 목뼈가 흔들려 골절되는 것을 방지하고 신체를 단단히 지지해 줍니다.'
+  },
+  {
+    id: 15, cat: 'air',
+    situation: '새로 선물 받은 완구용 드론을 공터에서 날려 보려고 해요.',
+    question: '드론은 날개 무게가 가볍기 때문에 공항 주변 통제 구역이나 아주 높은 고도에서도 자유롭게 날릴 수 있다.',
+    answer: 'X',
+    explain: '공항 반경 및 고고도(150m 이상) 비행은 여객기와 충돌 우려가 있어 항공법상 전면 통제됩니다. 승인되지 않은 구역에서의 비행은 절대 금지됩니다.'
+  },
+  /* ── 우주 ── */
+  {
+    id: 16, cat: 'space',
+    situation: '우주 비행사가 발사 통제선 내부에서 우주선 탑승을 준비 중입니다.',
+    question: '우주선 발사 단계와 지구 대기권 재진입 시 우주복을 착용해야 하는 이유는 감압 등의 우주선 파손 사고 대처를 위해서이다.',
+    answer: 'O',
+    explain: '발사 및 재진입 과정은 동체에 가장 높은 압력과 열이 가해지는 순간입니다. 선내 압력이 급격히 내려가더라도 산소 공급과 압력을 유지해주는 우주복이 필수적입니다.'
+  },
+  {
+    id: 17, cat: 'space',
+    situation: '우주인이 국제우주정거장 외벽의 안테나를 수리하기 위해 나갑니다.',
+    question: '우주는 완전한 무중력이므로 몸이 날아갈 걱정이 없어 안전줄(Tether)을 연결하지 않고 맨몸으로 나가도 무방하다.',
+    answer: 'X',
+    explain: '우주정거장에서 아주 약하게 손을 밀치기만 해도 반작용으로 우주 저편으로 영원히 튕겨 나갈 수 있습니다. 선외 활동 시에는 이중 안전줄 연결이 의무 사항입니다.'
+  },
+  {
+    id: 18, cat: 'space',
+    situation: '지구 궤도를 돌고 있는 우주 정거장의 레이더에 우주 쓰레기 경보가 발생했습니다.',
+    question: '우주 쓰레기는 버려진 인공위성 파편이므로 크기가 작거나 멈춰 서 있어 부딪쳐도 큰 위협이 되지 않는다.',
+    answer: 'X',
+    explain: '궤도상 우주 쓰레기는 초속 7.5km 이상의 초고속으로 이동합니다. 1cm 남짓한 작은 알갱이라도 소총 탄환보다 강력한 파괴력으로 우주선을 관통할 수 있습니다.'
+  },
+  {
+    id: 19, cat: 'space',
+    situation: '우주 정거장 연구실 모듈 내부의 배선 유도 장치에서 불꽃과 함께 연기가 납니다.',
+    question: '우주선 내부 화재 시 중력이 없어 대류 현상이 일어나지 않으므로 불꽃이 구형으로 뭉쳐 유해 가스가 정체되므로 소화 후 급속 환기가 필수이다.',
+    answer: 'O',
+    explain: '우주에서는 뜨거워진 공기가 위로 올라가는 대류 현상이 없어 불꽃이 제자리에 머물며 가스가 한곳에 강하게 고입니다. 진화 작업 후 환기 시스템을 강제 가동하여 공기를 정화해야만 살 수 있습니다.'
+  },
+  {
+    id: 20, cat: 'space',
+    situation: '달 탐사선을 타고 머나먼 우주 영토로 장기 비행 중입니다.',
+    question: '심우주 공간에서는 태양풍이나 외계 방사선 차단막인 지구의 두터운 자기장이 없어 방사선 피폭 위험이 극도로 증대된다.',
+    answer: 'O',
+    explain: '지구 자기장은 우주의 치명적인 고에너지 입자 방사선을 지구 밖으로 튕겨 내어 줍니다. 이 영역을 벗어나는 심우주 여행에서는 안전 차폐벽이 필수적입니다.'
+  }
+];
+
+export const TRANSPORT_QUIZ_QUESTIONS: TransportQuizQuestion[] = [
+  /* 수송 개념 */
+  {
+    id: 1, cat: 'gen',
+    q: '수송(Transportation)의 가장 올바른 정의는 무엇일까요?',
+    opts: [
+      '사람이나 물건을 한 장소에서 다른 장소로 효율적으로 이동시키는 행위와 기술',
+      '화학적인 물질 반응을 통하여 기계적 에너지를 얻는 산업 기술',
+      '신호와 전파를 이용하여 먼 거리로 정보를 송수신하는 가상 네트워크 기술',
+      '자연에 존재하는 천연 부존 자원을 기계 가공하여 부품을 조달하는 기획 공학'
+    ],
+    ans: 0,
+    exp: '수송은 이동 주체(사람, 물건)를 적절한 수단을 활용해 정해진 목적지까지 실어 보내는 물리적인 제반 장치와 행동을 지칭합니다.'
+  },
+  {
+    id: 2, cat: 'gen',
+    q: '수송기술의 눈부신 발달이 인류에게 가져다준 긍정적 혜택으로 볼 수 없는 사항은?',
+    opts: [
+      '국가 간의 경계가 낮아져 세계 경제적 자유 무역 교류가 활성화됨',
+      '대도시 중심으로 1일 생활권이 정착되어 통근 및 여가 거리가 획기적으로 늘어남',
+      '지구 온난화를 부추기는 화석 연료 배기가스와 분진 미세먼지의 대량 방출',
+      '콜드 체인 기술과 결합하여 신선한 식품을 지구 반대편까지 부패 없이 조달함'
+    ],
+    ans: 2,
+    exp: '배기가스와 이산화탄소 대량 방출에 따른 환경오염 및 지구 온난화는 수송기술 발달이 해결해야 할 대표적 부작용(한계점)입니다.'
+  },
+  /* 육상 */
+  {
+    id: 3, cat: 'land',
+    q: '육상 수송수단(자동차 등)이 가진 타 수단 대비 가장 우수한 강점은 무엇일까요?',
+    opts: [
+      '기후나 폭우, 폭설 등 자연 기상 이변의 제약을 100% 받지 않는 정시성',
+      '문 앞까지 물건을 다이렉트로 날라 주는 문전 배송(Door to Door)의 뛰어난 접근성',
+      '단일 운송선으로 수만 톤 단위의 초대량 원자재를 전송할 수 있는 대량성',
+      '전체 수송 방식 중 단위 킬로미터당 연비와 운송 단가가 가장 낮음'
+    ],
+    ans: 1,
+    exp: '도로를 기반으로 하는 육상 수송은 골목길이나 개별 주택 앞까지 직접 도달할 수 있는 압도적인 문전 배송(접근성)이 최고의 무기입니다.'
+  },
+  {
+    id: 4, cat: 'land',
+    q: '철도 수송(고속철도 및 지하철)이 가지는 육상 수송상의 주요 기술적 이점은?',
+    opts: [
+      '지정된 레일 위를 달리므로 교통 체증이 없고, 대량 수송과 정시성이 매우 뛰어남',
+      '도로 사정에 따라 목적지를 유연하게 바꾸고 즉각적인 경로 변경이 가능함',
+      '차량 초기 구입비 및 레일 인프라 포설 건설 비용이 도로보다 현저히 저렴함',
+      '기차가 달릴 때 생기는 공기 저항이 전혀 없어 속도 제한이 존재하지 않음'
+    ],
+    ans: 0,
+    exp: '철도 수송은 궤도 장벽 위를 정해진 시간표에 따라 안전하게 대량으로 수송할 수 있어 대량 통근 및 정밀 수송에 핵심적인 수단입니다.'
+  },
+  {
+    id: 5, cat: 'land',
+    q: '세계 역사상 인류의 생활을 획기적으로 바꾼 독일의 칼 벤츠가 세계 최초 가솔린 자동차를 발명한 연도는?',
+    opts: ['1789년', '1804년', '1886년', '1903년'],
+    ans: 2,
+    exp: '1886년 특허를 받은 벤츠 페이턴트 모터바겐은 내연기관을 차량 샤시에 접목한 최초의 삼륜 가솔린 자동차로 기록되어 있습니다.'
+  },
+  /* 해상 */
+  {
+    id: 6, cat: 'sea',
+    q: '국제 무역 화물의 대다수를 점유하는 해상 수송(선박)의 최대 장점은?',
+    opts: [
+      '항공 수송보다 이동 속도가 매우 빨라 긴급 조달에 유리함',
+      '날씨 예보에 따른 풍랑 경보에도 전혀 운행 지연이 발생하지 않음',
+      '철저한 정시성으로 오차가 1분도 나지 않는 정확성',
+      '수만 톤의 컨테이너를 저렴한 단가로 운송할 수 있는 독보적인 대량 운송 효율성'
+    ],
+    ans: 3,
+    exp: '초대형 선박은 기름 소모 대비 적재 중량이 기하급수적으로 많아, 국제 무역을 지탱하는 가장 원가 효율적인 운송 수단입니다.'
+  },
+  {
+    id: 7, cat: 'sea',
+    q: '다음 선박 분류 중 액체 형태의 화물인 석유, 천연가스(LNG) 등을 전용 운송하는 특수 배는?',
+    opts: ['벌크선(Bulk carrier)', '유조선/탱커(Tanker)', '컨테이너선(Container ship)', '어선(Fishing boat)'],
+    ans: 1,
+    exp: '탱커(유조선, 가스선 등)는 배 내부에 구획화된 거대한 원형/사각형 탱크들을 장착하여 액체 상태의 자원을 안전하게 수송하도록 설계된 특수선입니다.'
+  },
+  {
+    id: 8, cat: 'sea',
+    q: '현재 기준으로 전 세계 국가 간에 오가는 총 국제 무역량 중 해상 수송이 차지하는 비율은 대략 얼마일까요?',
+    opts: ['약 25%', '약 50%', '약 70%', '약 90% 이상'],
+    ans: 3,
+    exp: '항공 운임의 비쌈과 육로 단절(바다) 등의 이유로 전 세계 벌크 무역 화물의 약 90% 이상이 초대형 바닷길 선박을 통하여 운송됩니다.'
+  },
+  /* 항공 */
+  {
+    id: 9, cat: 'air',
+    q: '항공 수송(비행기)의 장점과 한계점에 대한 기술적 설명으로 올바른 조합은?',
+    opts: [
+      '속도가 가장 빠르지만, 유효 운송 비용이 비싸고 적재량의 제약이 크다',
+      '비용이 매우 저렴하지만, 운송 시간이 자동차보다 훨씬 많이 소요된다',
+      '정해진 경로 없이 아무 데나 착륙할 수 있지만, 날씨 영향이 아예 없다',
+      '화물의 종류에 상관없이 무제한 무게의 중량물을 통째로 실을 수 있다'
+    ],
+    ans: 0,
+    exp: '비행기는 가장 신속한 전 세계 1일 생활권을 구축했으나, 제트 유의 과다 소모와 비행체 양력 유지 한계로 인해 운임 비용이 가장 비쌉니다.'
+  },
+  {
+    id: 10, cat: 'air',
+    q: '미국의 라이트 형제가 인류 역사상 최초로 가솔린 엔진을 얹은 동력 비행에 성공한 해는?',
+    opts: ['1804년', '1886년', '1903년', '1964년'],
+    ans: 2,
+    exp: '1903년 12월 17일, 노스캐롤라이나 킬데빌힐스 언덕에서 라이트 형제의 플라이어 1호가 인류의 첫 역사적 조종 동력 비행을 기록했습니다.'
+  },
+  {
+    id: 11, cat: 'air',
+    q: '도심 상공에서 환자를 이송하거나 지상 빌딩 옥상을 활주로 없이 이용할 수 있는 수직이착륙 항공기는?',
+    opts: ['글라이더(Glider)', '여객선(Ferry)', '초음속 콩코드 여객기', '헬리콥터(Helicopter)'],
+    ans: 3,
+    exp: '헬리콥터는 기체 상부의 대형 로터 회전 날개의 양력을 조절하여 별도의 가속 활주로 없이 제자리에서 수직 상승 및 하강이 가능하여 구조용으로 널리 쓰입니다.'
+  },
+  /* 우주 */
+  {
+    id: 12, cat: 'space',
+    q: '1969년 인류 최초로 유인 달 탐사에 성공하여 달 표면에 발자국을 남긴 우주선 이름은?',
+    opts: ['보이저 1호(Voyager 1)', '아폴로 11호(Apollo 11)', '스푸트니크 1호', '스페이스 셔틀 디스커버리'],
+    ans: 1,
+    exp: '아폴로 11호의 달 착륙선이 고요의 바다에 안착하고 닐 암스트롱이 달 표면에 내려서며 인류 우주 수송의 위대한 첫걸음을 내디뎠습니다.'
+  },
+  {
+    id: 13, cat: 'space',
+    q: '공기 저항이 없는 진공 튜브관 속에서 자력을 띄워 시속 1,000km 이상 고속 추진하는 미래형 철도수송 기술은?',
+    opts: ['트램(Tram)', '모노레일', '하이퍼루프(Hyperloop)', '증기 기관 기차'],
+    ans: 2,
+    exp: '하이퍼루프는 내부 공기를 거의 모두 빼내어 마찰을 거의 없앤 상태의 아진공 튜브관 속에 캡슐형 차량을 띄워 항공기급 속도를 얻는 미래 초고속 수송 기술입니다.'
+  },
+  /* 수송 안전 — 육상 */
+  {
+    id: 14, cat: 'land',
+    q: '자동차 탑승 시 에어백과 더불어 충격으로부터 탑승자의 관성 이탈을 막아 생명을 지켜주는 최고의 기초 장비는?',
+    opts: ['가죽 시트', '선루프', '안전벨트(Seat belt)', '스마트 내비게이션 크루즈'],
+    ans: 2,
+    exp: '안전벨트는 급제동이나 충돌 시 탑승자의 신체가 튕겨 나가 유리창에 부딪히거나 차 밖으로 방출되는 것을 붙잡아주는 가장 강력하고 기초적인 생명줄입니다.'
+  },
+  {
+    id: 15, cat: 'land',
+    q: '지하철이나 기차를 기다리는 플랫폼(승강장)에서 꼭 지켜야 할 안전 수칙은?',
+    opts: [
+      '승강장 아래 선로로 내려가 선로 구조를 탐구해 본다.',
+      '노란색으로 칠해진 철도 안전선 뒤쪽 승객 대기 공간에서 기차를 기다린다.',
+      '기차가 보이기 시작하면 손을 흔들며 기차 문으로 돌진하여 뛰어든다.',
+      '선로 가장자리에 걸터앉아 스마트폰을 보며 기차가 언제 오는지 살펴본다.'
+    ],
+    ans: 2,
+    exp: '노란색 철도 안전선은 진입하는 열차와의 물리적 접촉이나 풍압에 의한 실족 추락을 막아주는 안전선이므로 항상 그 안쪽(배후)에서 기다려야 합니다.'
+  },
+  /* 수송 안전 — 해상 */
+  {
+    id: 16, cat: 'sea',
+    q: '선박 탑승 후 비상 상황이 닥쳤을 때 가장 안전하고 적법한 생존 대피 절차는?',
+    opts: [
+      '신속하게 배 밑바닥 기계실 구석으로 내려가 웅크린다.',
+      '선장 및 승무원의 안내 방송 지시에 귀를 기울이고, 구명조끼를 정확히 착용한 뒤 갑판 대피 지점으로 모인다.',
+      '물건을 챙기기 위해 각자 침실 가방을 챙기러 간다.',
+      '즉시 창문 밖 차가운 바다로 안전 장비 없이 뛰어내린다.'
+    ],
+    ans: 1,
+    exp: '선박 비상시에는 자의적 판단으로 이동하기보다는 훈련된 승무원의 확성기나 통제 지시에 따라 구명조끼를 맨 후 비상 탈출 갑판(Muster station)으로 모이는 것이 올바릅니다.'
+  },
+  {
+    id: 17, cat: 'sea',
+    q: '역파도(이안류)를 만나 바다 멀리 밀려 나갈 때 헤엄쳐 나와야 할 안전한 방향은?',
+    opts: [
+      '해안가를 똑바로 마주 보고 역방향으로 온 힘을 다해 헤엄친다.',
+      '해안선과 거의 평행(옆 방향)으로 헤엄쳐 이안류 영역을 탈출한 후 육지로 향한다.',
+      '체력 유지를 위해 숨을 참은 뒤 바다 밑바닥을 딛고 걸어서 나온다.',
+      '구조를 기다리며 손만 들고 제자리에서 계속 제자리걸음(입수 수영)을 한다.'
+    ],
+    ans: 1,
+    exp: '이안류 물줄기 폭은 좁은 편이므로 옆으로 비스듬히(해안선과 수평 방향) 이동하면 거센 물살 영역에서 비교적 쉽게 벗어날 수 있습니다.'
+  },
+  /* 수송 안전 — 항공 */
+  {
+    id: 18, cat: 'air',
+    q: '비행기 사고로 수상 비상 착수 결정이 내려졌습니다. 이때 구명조끼 작동의 핵심 골든 룰은?',
+    opts: [
+      '좁은 비행기 탈출 문을 빠져나온 직후(항공기 외부)에 줄을 당겨 팽창시킨다.',
+      '좌석에 앉아 있는 이륙 전 대기 상태에서 미리 빵빵하게 팽창시킨다.',
+      '구명조끼를 부풀리면 출구가 보이지 않으므로 아예 부풀리지 않고 헤엄친다.',
+      '비행기 천장의 산소마스크가 내려오면 조끼를 가위로 잘라서 쓴다.'
+    ],
+    ans: 0,
+    exp: '기내에서 미리 팽창시키면 비상구가 물에 잠겨 물이 찰 때 몸이 위로 떠서 비좁은 탈출구를 빠져나가지 못하고 수몰되는 대형 인명 피해로 직결됩니다.'
+  },
+  /* 수송 안전 — 우주 */
+  {
+    id: 19, cat: 'space',
+    q: '우주 비행사가 선외 활동 시, 우주정거장에서 튕겨 나가 영구 분실되는 것을 막아주는 물리적 장치는?',
+    opts: ['마그네틱 특수 우주 장화', '이중 강철 안전줄(Tether)', '위치 추적 스마트 글래스', '무선 블루투스 이어폰'],
+    ans: 1,
+    exp: '마찰이 없는 우주 진공에서는 작은 흔들림에도 우주선과 무한히 멀어집니다. 이를 결속해 주는 든든한 와이어 테더(안전줄)는 우주인의 필수 생명줄입니다.'
+  },
+  /* 종합 */
+  {
+    id: 20, cat: 'gen',
+    q: '수송 기술의 역사적 발달 순서로 가장 타당한 발전 경로는 무엇일까요?',
+    opts: [
+      '마차(바퀴) ➔ 증기기관차(철도) ➔ 가솔린 자동차(내연기관) ➔ 동력 비행기(항공) ➔ 우주 로켓',
+      '가솔린 자동차 ➔ 증기기관차 ➔ 마차 ➔ 우주 로켓 ➔ 동력 비행기',
+      '우주 로켓 ➔ 동력 비행기 ➔ 가솔린 자동차 ➔ 증기기관차 ➔ 마차',
+      '마차 ➔ 동력 비행기 ➔ 증기기관차 ➔ 가솔린 자동차 ➔ 우주 로켓'
+    ],
+    ans: 0,
+    exp: '고대 마차 ➔ 산업혁명 증기기관차(1804년) ➔ 내연기관 자동차(1886년) ➔ 라이트형제 비행기(1903년) ➔ 우주 진출 순으로 동력원과 매체의 영역이 점차 확장 발달되어 왔습니다.'
   }
 ];

@@ -9,3 +9,13 @@ static/uploads/*
 node_modules/
 dist/
 .vercel
+
+# 로컬 도구 / 캐시 (노트북마다 다시 생성됨)
+.claude/
+.agents/
+.expo/
+scratch/
+temp-simulator/
+
+# 생성 오디오 파일 : generate_audio.py 로 재생성 가능 (11MB+)
+*.mp3
