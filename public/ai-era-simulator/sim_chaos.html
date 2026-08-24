@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEP 3 · 예측 실험실 | AI 시대 무엇을 배워야 할까</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.ask { text-align: center; }
+.ask h3 { font-size: 24px; margin-bottom: 8px; }
+.ask p { color: var(--text-light); margin-bottom: 20px; }
+.ask .opts { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.ask .opt {
+  flex: 0 1 300px; background: white; border: 3px solid var(--border); border-radius: 20px;
+  padding: 22px; cursor: pointer; font-family: inherit; text-align: left;
+  transition: transform .15s, border-color .15s, background .15s;
+}
+.ask .opt:hover { transform: translateY(-4px); border-color: var(--primary); background: var(--primary-soft); }
+.ask .opt .em { font-size: 36px; }
+.ask .opt .t { font-weight: 900; font-size: 17px; margin: 6px 0 4px; }
+.ask .opt .d { font-size: 14px; color: var(--text-light); }
+
+.rigs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 900px) { .rigs { grid-template-columns: 1fr; } }
+
+.rig { border-radius: 22px; padding: 20px; border: 3px solid; background: white; }
+.rig.simple { border-color: var(--green); }
+.rig.double { border-color: var(--red); }
+.rig h3 { font-size: 20px; display: flex; align-items: center; gap: 8px; }
+.rig .sub { font-size: 14px; color: var(--text-light); margin: 4px 0 12px; }
+.rig canvas { width: 100%; height: auto; display: block; border-radius: 14px; background: #fbfaff; }
+.rig .verdict {
+  margin-top: 12px; border-radius: 14px; padding: 12px 16px;
+  font-weight: 800; font-size: 15px; text-align: center;
+}
+.rig.simple .verdict { background: var(--green-soft); color: var(--green); }
+.rig.double .verdict { background: var(--red-soft); color: var(--red); }
+
+.controls {
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+  background: white; border: 2px solid var(--border); border-radius: 20px;
+  padding: 18px 22px; margin: 22px 0;
+}
+.controls .grp { display: flex; align-items: center; gap: 10px; }
+.controls label { font-weight: 800; font-size: 14px; white-space: nowrap; }
+.controls input[type=range] { width: 170px; accent-color: var(--primary); }
+.controls .val { font-weight: 900; color: var(--primary-dark); font-size: 15px; min-width: 62px; }
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13.5px; font-weight: 700; margin-top: 10px; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 16px; height: 5px; border-radius: 3px; display: inline-block; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <h1>🌀 STEP 3 · 예측 실험실</h1>
+    <div class="subtitle">0.1°의 차이가 만드는 완전히 다른 미래</div>
+  </div>
+  <nav>
+    <a href="index.html">🏠 홈</a>
+    <a href="sim_detect.html">← STEP 2</a>
+    <a href="sim_future.html">STEP 4 →</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- 예측 질문 -->
+  <div class="card ask" id="askCard">
+    <span class="badge">실험 전 예측</span>
+    <h3 style="margin-top:10px">똑같은 진자를 <u>0.1°만</u> 다르게 놓고 동시에 놓으면?</h3>
+    <p>세 개의 진자를 거의 똑같은 각도(120.0° / 120.1° / 120.2°)에서 동시에 놓습니다.<br>
+       10초 뒤, 세 진자는 어떻게 되어 있을까요?</p>
+    <div class="opts">
+      <button class="opt" onclick="answerAsk('same')">
+        <div class="em">👯</div>
+        <div class="t">거의 나란히 움직인다</div>
+        <div class="d">시작 차이가 아주 작으니 결과도 거의 같을 것이다.</div>
+      </button>
+      <button class="opt" onclick="answerAsk('diff')">
+        <div class="em">💥</div>
+        <div class="t">완전히 따로 논다</div>
+        <div class="d">작은 차이가 점점 커져서 전혀 다른 움직임이 될 것이다.</div>
+      </button>
+    </div>
+    <div class="hint" style="margin-top:20px;text-align:left">
+      🤔 힌트 : 정답은 <b>“어떤 진자냐”에 따라 다릅니다.</b> 두 실험을 동시에 돌려서 직접 확인해 보세요.
+    </div>
+  </div>
+
+  <!-- 실험 본체 -->
+  <div id="labWrap" style="display:none">
+
+    <div class="controls">
+      <button class="btn" id="btnRun" onclick="toggleRun()">▶ 동시에 놓기</button>
+      <button class="btn btn-secondary small" onclick="resetSim()">↺ 처음으로</button>
+      <div class="grp">
+        <label>시작 각도 차이</label>
+        <input type="range" id="deltaR" min="0" max="100" value="61" oninput="onDelta()">
+        <span class="val" id="deltaV">0.10°</span>
+      </div>
+      <div class="grp">
+        <label>속도</label>
+        <input type="range" id="speedR" min="20" max="200" value="100" oninput="onSpeed()">
+        <span class="val" id="speedV">1.0×</span>
+      </div>
+      <div class="grp">
+        <label>경과 시간</label>
+        <span class="val" id="timeV" style="min-width:74px">0.0초</span>
+      </div>
+    </div>
+
+    <div class="rigs">
+      <div class="rig simple">
+        <h3>🟢 예측 가능한 세상 <span class="badge green">단진자</span></h3>
+        <div class="sub">추 하나가 규칙적으로 왕복합니다. 공식으로 100년 뒤 위치도 계산할 수 있습니다.</div>
+        <canvas id="cvA" width="560" height="460"></canvas>
+        <div class="verdict" id="vA">세 진자의 벌어진 각도 : 0.0°</div>
+      </div>
+
+      <div class="rig double">
+        <h3>🔴 예측 불가능한 세상 <span class="badge red">이중진자 · 카오스</span></h3>
+        <div class="sub">추를 하나 더 이었을 뿐인데, 같은 물리 법칙인데도 미래를 계산할 수 없습니다.</div>
+        <canvas id="cvB" width="560" height="460"></canvas>
+        <div class="verdict" id="vB">세 진자의 벌어진 각도 : 0.0°</div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:#5b3df5"></i> 진자 ①  120.00°</span>
+      <span><i style="background:#06b6d4"></i> 진자 ②  120.00° + 차이</span>
+      <span><i style="background:#f97316"></i> 진자 ③  120.00° + 차이 × 2</span>
+    </div>
+
+    <div class="stat-row" style="margin-top:20px">
+      <div class="stat green"><div class="label">단진자 최대 벌어짐</div><div class="value" id="sMaxA">0.0°</div></div>
+      <div class="stat"><div class="label">이중진자 최대 벌어짐</div><div class="value" id="sMaxB">0.0°</div></div>
+      <div class="stat human"><div class="label">예측이 무너진 시각</div><div class="value" id="sBreak">-</div></div>
+    </div>
+
+    <div class="insight hidden" id="insight">
+      <h3>💥 예측이 무너졌습니다</h3>
+      <p id="insightLead"></p>
+      <p><b>단진자</b>는 추가 하나뿐이라 움직임이 규칙적입니다. 시작이 0.1° 달랐다면 끝까지 0.1° 정도만 다릅니다.
+         이것이 <b>예측 가능한 세상</b>입니다.</p>
+      <p><b>이중진자</b>는 추를 하나 더 이었을 뿐인데, 처음의 아주 작은 차이가 시간이 지날수록 눈덩이처럼 커집니다.
+         법칙을 완벽히 알고 컴퓨터로 계산해도 <b>먼 미래는 알 수 없습니다.</b> 이것을 <b>카오스</b>라고 합니다.</p>
+      <p>🤖 <b>인공지능이 바로 이중진자를 닮았습니다.</b> AI는 단순한 도구가 아니라
+         스스로 예측하기 어려운 방향으로 발전합니다. 그래서 “AI가 세상을 어떻게 바꿀지” 정확히 맞히려는 시도보다,
+         <b>어떤 미래가 와도 흔들리지 않을 나의 기초 체력</b>을 기르는 편이 훨씬 현명합니다.</p>
+    </div>
+
+    <div class="page-nav">
+      <button class="btn btn-secondary" onclick="location.href='sim_detect.html'">← STEP 2</button>
+      <button class="btn" onclick="location.href='sim_future.html'">STEP 4 · 미래 예측소 →</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════ 물리 상수 ═══════════ */
+const G = 9.81, L1 = 1.0, L2 = 1.0, M1 = 1.0, M2 = 1.0;
+// 120° : 이중진자가 카오스 영역에 확실히 들어가는 각도.
+// (60°에서는 에너지가 부족해 이중진자도 규칙적으로 움직여 실험이 성립하지 않는다)
+const START = 120 * Math.PI / 180;
+const COLORS = ['#5b3df5', '#06b6d4', '#f97316'];
+const BREAK_DEG = 15;                       // 이만큼 벌어지면 '예측 붕괴'
+
+let deltaDeg = 0.10, speed = 1.0;
+let running = false, t = 0, raf = null;
+let maxA = 0, maxB = 0, breakT = null, guess = null;
+
+let simples = [], doubles = [], trailsA = [], trailsB = [];
+
+/* ═══════════ 단진자 : θ'' = -(g/L)·sinθ ═══════════ */
+function dSimple(s) { return [s[1], -(G / L1) * Math.sin(s[0])]; }
+
+/* ═══════════ 이중진자 ═══════════ */
+function dDouble(s) {
+  const [a1, a2, w1, w2] = s;
+  const d = a1 - a2, s1 = Math.sin(a1), s2 = Math.sin(a2);
+  const den = 2 * M1 + M2 - M2 * Math.cos(2 * d);
+  const dw1 = (-G * (2 * M1 + M2) * s1 - M2 * G * Math.sin(a1 - 2 * a2)
+    - 2 * Math.sin(d) * M2 * (w2 * w2 * L2 + w1 * w1 * L1 * Math.cos(d))) / (L1 * den);
+  const dw2 = (2 * Math.sin(d) * (w1 * w1 * L1 * (M1 + M2) + G * (M1 + M2) * Math.cos(a1)
+    + w2 * w2 * L2 * M2 * Math.cos(d))) / (L2 * den);
+  return [w1, w2, dw1, dw2];
+}
+
+/* ═══════════ RK4 ═══════════ */
+function rk4(state, f, dt) {
+  const add = (a, b, k) => a.map((x, i) => x + b[i] * k);
+  const k1 = f(state);
+  const k2 = f(add(state, k1, dt / 2));
+  const k3 = f(add(state, k2, dt / 2));
+  const k4 = f(add(state, k3, dt));
+  return state.map((x, i) => x + dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+}
+
+/* ═══════════ 초기화 ═══════════ */
+function resetSim() {
+  running = false;
+  document.getElementById('btnRun').textContent = '▶ 동시에 놓기';
+  t = 0; maxA = 0; maxB = 0; breakT = null;
+  const dr = deltaDeg * Math.PI / 180;
+  simples = [0, 1, 2].map(i => [START + dr * i, 0]);
+  doubles = [0, 1, 2].map(i => [START + dr * i, START, 0, 0]);
+  trailsA = [[], [], []]; trailsB = [[], [], []];
+  document.getElementById('insight').classList.add('hidden');
+  updateHUD();
+  render();
+}
+
+function onDelta() {
+  const v = +document.getElementById('deltaR').value;
+  // 0.001° ~ 2.0° 로그 스케일
+  deltaDeg = Math.pow(10, -3 + (v / 100) * (Math.log10(2) + 3));
+  document.getElementById('deltaV').textContent =
+    (deltaDeg < 0.01 ? deltaDeg.toFixed(3) : deltaDeg.toFixed(2)) + '°';
+  resetSim();
+}
+function onSpeed() {
+  speed = +document.getElementById('speedR').value / 100;
+  document.getElementById('speedV').textContent = speed.toFixed(1) + '×';
+}
+
+/* ═══════════ 실행 ═══════════ */
+function toggleRun() {
+  running = !running;
+  document.getElementById('btnRun').textContent = running ? '⏸ 잠깐 멈추기' : '▶ 이어서 놓기';
+  if (running) loop();
+}
+
+function loop() {
+  if (!running) return;
+  const frame = (1 / 60) * speed, SUB = 24, dt = frame / SUB;
+  for (let i = 0; i < SUB; i++) {
+    simples = simples.map(s => rk4(s, dSimple, dt));
+    doubles = doubles.map(s => rk4(s, dDouble, dt));
+  }
+  t += frame;
+
+  const spreadA = spread(simples.map(s => s[0]));
+  const spreadB = spread(doubles.map(s => s[0]));
+  maxA = Math.max(maxA, spreadA);
+  maxB = Math.max(maxB, spreadB);
+  if (breakT === null && spreadB > BREAK_DEG * Math.PI / 180) {
+    breakT = t;
+    revealInsight();
+  }
+
+  pushTrails();
+  updateHUD();
+  render();
+  raf = requestAnimationFrame(loop);
+}
+
+// 각도 차이는 반드시 -180°~180° 로 접어서 잰다.
+// (접지 않으면 여러 바퀴 돈 이중진자가 "605° 벌어짐" 처럼 표시된다)
+function angDiff(a, b) {
+  let d = (a - b) % (2 * Math.PI);
+  if (d > Math.PI) d -= 2 * Math.PI;
+  if (d < -Math.PI) d += 2 * Math.PI;
+  return Math.abs(d);
+}
+function spread(angles) {
+  return Math.max(...angles.map(a => angDiff(a, angles[0])));
+}
+
+/* ═══════════ 좌표 ═══════════ */
+const W = 560, H = 460, PX = W / 2, PY = 120, SCALE = 145;
+const tipSimple = s => [PX + Math.sin(s[0]) * SCALE * 1.55, PY + Math.cos(s[0]) * SCALE * 1.55];
+function jointsDouble(s) {
+  const x1 = PX + Math.sin(s[0]) * SCALE, y1 = PY + Math.cos(s[0]) * SCALE;
+  const x2 = x1 + Math.sin(s[1]) * SCALE, y2 = y1 + Math.cos(s[1]) * SCALE;
+  return [x1, y1, x2, y2];
+}
+function pushTrails() {
+  simples.forEach((s, i) => { trailsA[i].push(tipSimple(s)); if (trailsA[i].length > 130) trailsA[i].shift(); });
+  doubles.forEach((s, i) => { const j = jointsDouble(s); trailsB[i].push([j[2], j[3]]); if (trailsB[i].length > 260) trailsB[i].shift(); });
+}
+
+/* ═══════════ 그리기 ═══════════ */
+function drawTrail(ctx, pts, color) {
+  if (pts.length < 2) return;
+  ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
+  for (let i = 1; i < pts.length; i++) {
+    ctx.globalAlpha = (i / pts.length) * 0.55;
+    ctx.strokeStyle = color;
+    ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+function drawPivot(ctx) {
+  ctx.fillStyle = '#1e1b34';
+  ctx.beginPath(); ctx.arc(PX, PY, 7, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#c9c4e8'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(PX - 70, PY); ctx.lineTo(PX + 70, PY); ctx.stroke();
+}
+
+function render() {
+  const A = document.getElementById('cvA').getContext('2d');
+  const B = document.getElementById('cvB').getContext('2d');
+  [A, B].forEach(c => { c.clearRect(0, 0, W, H); });
+
+  trailsA.forEach((p, i) => drawTrail(A, p, COLORS[i]));
+  drawPivot(A);
+  simples.forEach((s, i) => {
+    const [x, y] = tipSimple(s);
+    A.strokeStyle = COLORS[i]; A.lineWidth = 3.5; A.globalAlpha = 0.9;
+    A.beginPath(); A.moveTo(PX, PY); A.lineTo(x, y); A.stroke();
+    A.globalAlpha = 1; A.fillStyle = COLORS[i];
+    A.beginPath(); A.arc(x, y, 15, 0, 7); A.fill();
+    A.strokeStyle = '#ffffffcc'; A.lineWidth = 2.5; A.stroke();
+  });
+
+  trailsB.forEach((p, i) => drawTrail(B, p, COLORS[i]));
+  drawPivot(B);
+  doubles.forEach((s, i) => {
+    const [x1, y1, x2, y2] = jointsDouble(s);
+    B.strokeStyle = COLORS[i]; B.lineWidth = 3.5; B.globalAlpha = 0.9;
+    B.beginPath(); B.moveTo(PX, PY); B.lineTo(x1, y1); B.lineTo(x2, y2); B.stroke();
+    B.globalAlpha = 1; B.fillStyle = COLORS[i];
+    B.beginPath(); B.arc(x1, y1, 9, 0, 7); B.fill();
+    B.beginPath(); B.arc(x2, y2, 13, 0, 7); B.fill();
+    B.strokeStyle = '#ffffffcc'; B.lineWidth = 2.5; B.stroke();
+  });
+}
+
+/* ═══════════ HUD ═══════════ */
+const deg = r => (r * 180 / Math.PI);
+function updateHUD() {
+  document.getElementById('timeV').textContent = t.toFixed(1) + '초';
+  const sa = deg(spread(simples.map(s => s[0])));
+  const sb = deg(spread(doubles.map(s => s[0])));
+  document.getElementById('vA').textContent = '세 진자의 벌어진 각도 : ' + sa.toFixed(2) + '°';
+  document.getElementById('vB').textContent = '세 진자의 벌어진 각도 : ' + sb.toFixed(2) + '°';
+  document.getElementById('sMaxA').textContent = deg(maxA).toFixed(1) + '°';
+  document.getElementById('sMaxB').textContent = deg(maxB).toFixed(1) + '°';
+  document.getElementById('sBreak').textContent = breakT === null ? '-' : breakT.toFixed(1) + '초';
+}
+
+function revealInsight() {
+  const box = document.getElementById('insight');
+  box.classList.remove('hidden');
+  box.classList.add('fade-up');
+  document.getElementById('insightLead').innerHTML =
+    `시작할 때 차이는 겨우 <b>${deltaDeg < 0.01 ? deltaDeg.toFixed(3) : deltaDeg.toFixed(2)}°</b>였습니다.
+     그런데 <b>${breakT.toFixed(1)}초</b> 만에 이중진자는 서로 <b>${BREAK_DEG}° 이상</b> 벌어져
+     완전히 다른 움직임이 되었습니다. 단진자는 여전히 나란히 움직이고 있습니다.`;
+  toast(guess === 'diff' ? '예측 적중! 이중진자는 카오스입니다 🎯' : '이중진자에서는 “완전히 따로 논다”가 정답입니다!', 'success');
+}
+
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + (type || '');
+  setTimeout(() => el.className = 'toast ' + (type || ''), 2600);
+}
+
+/* ═══════════ 예측 질문 ═══════════ */
+function answerAsk(pick) {
+  guess = pick;
+  document.getElementById('askCard').style.display = 'none';
+  document.getElementById('labWrap').style.display = 'block';
+  toast('두 실험을 나란히 돌려서 확인해 보세요!', 'success');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+onDelta();
+</script>
+</body>
+</html>
