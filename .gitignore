@@ -19,3 +19,6 @@ temp-simulator/
 
 # 생성 오디오 파일 : generate_audio.py 로 재생성 가능 (11MB+)
 *.mp3
+
+# 실수로 만든 저장소 중첩 클론
+homepage/
