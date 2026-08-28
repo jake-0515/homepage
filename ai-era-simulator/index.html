@@ -35,18 +35,27 @@
   .hero .visual { font-size: 78px; }
 }
 
-.flow { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
-.flow .step {
-  flex: 1 1 150px;
-  background: white;
-  border: 2px solid var(--border);
-  border-radius: 16px;
-  padding: 14px 16px;
-  font-size: 14px;
+.lesson { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.ls {
+  background: white; border: 2px solid var(--border); border-radius: 18px;
+  padding: 18px 20px; border-top: 7px solid var(--primary);
 }
-.flow .step .t { font-weight: 900; color: var(--primary-dark); font-size: 13px; }
-.flow .step .n { font-weight: 800; margin-top: 3px; }
-.flow .step .m { color: var(--text-light); font-size: 13px; }
+.ls:nth-child(2) { border-top-color: var(--cyan); }
+.ls:nth-child(3) { border-top-color: var(--green); }
+.ls:nth-child(4) { border-top-color: var(--human); }
+.ls .lh { font-weight: 900; font-size: 17px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.ls .ln {
+  background: var(--primary-soft); color: var(--primary-dark);
+  font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px; letter-spacing: .04em;
+}
+.ls:nth-child(2) .ln { background: #ecfeff; color: var(--cyan-dark); }
+.ls:nth-child(3) .ln { background: var(--green-soft); color: var(--green); }
+.ls:nth-child(4) .ln { background: var(--human-soft); color: var(--human-dark); }
+.ls .lb { font-size: 13.8px; color: var(--text-light); font-weight: 600; margin-top: 8px; line-height: 1.55; }
+.ls .lq { font-size: 14px; font-weight: 800; color: var(--primary-dark); margin-top: 10px; }
+.ls:nth-child(2) .lq { color: var(--cyan-dark); }
+.ls:nth-child(3) .lq { color: var(--green); }
+.ls:nth-child(4) .lq { color: var(--human-dark); }
 
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
@@ -85,9 +94,13 @@
   <nav>
     <a href="sim_learning.html">1 AI 학습</a>
     <a href="sim_detect.html">2 진짜·가짜</a>
-    <a href="sim_chaos.html">3 예측 실험실</a>
-    <a href="sim_future.html">4 미래 예측</a>
-    <a href="sim_compass.html">5 나침반</a>
+    <a href="sim_versus.html">3 인간vsAI</a>
+    <a href="sim_future.html">4 박물관</a>
+    <a href="sim_chaos.html">5 카오스</a>
+    <a href="sim_conserve.html">6 보존량</a>
+    <a href="sim_why.html">7 근본질문</a>
+    <a href="sim_compass.html">8 나침반</a>
+    <a href="assessment.html">평가</a>
   </nav>
 </header>
 
@@ -97,32 +110,46 @@
     <div>
       <span class="badge ghost" style="background:rgba(255,255,255,.2);color:#fff">기술 · AI 리터러시</span>
       <h2>AI는 무엇을 잘하고,<br>사람은 무엇을 잘할까?</h2>
-      <p>다섯 개의 시뮬레이터를 직접 조작하며 인공지능의 원리와 한계를 확인하고,
-         변하는 기술 속에서 <b>변하지 않는 나의 역량</b>을 찾아봅니다.</p>
+      <p>여덟 개의 시뮬레이터를 직접 조작하며 인공지능의 원리와 한계를 확인하고,
+         물리학자의 방법으로 <b>변하지 않는 나의 역량</b>을 찾아냅니다. 4차시 구성.</p>
       <div class="quote">“변화의 시대일수록, 변하지 않는 것에 집중하라.”</div>
     </div>
     <div class="visual">🧭</div>
   </div>
 
   <div class="objective-box">
-    <h2>오늘의 학습 목표</h2>
+    <h2>이 수업의 학습 목표 (4차시)</h2>
     <ul>
-      <li>인공지능이 <b>데이터로 학습</b>하는 원리를 실험으로 설명할 수 있다.</li>
-      <li>AI가 만든 결과물의 <b>단서를 찾아 비판적으로 판단</b>할 수 있다.</li>
-      <li>예측 가능한 세상과 <b>예측 불가능한 세상(카오스)</b>의 차이를 실험으로 확인할 수 있다.</li>
-      <li>기술의 미래를 예측하기 어려운 이유를 사례로 설명할 수 있다.</li>
-      <li>인공지능이 <b>단순한 도구를 넘어선 존재</b>임을 실제 사건으로 이해하고, 윤리적 쟁점에 자기 입장을 세울 수 있다.</li>
-      <li>AI 시대에 <b>변하지 않는 나의 역량</b>을 진단하고 실천 계획을 세울 수 있다.</li>
+      <li>인공지능이 <b>데이터와 확률</b>로 작동하며, 인간과는 <b>전혀 다른 기계</b>임을 실험으로 설명할 수 있다.</li>
+      <li>새로운 기술의 미래가 <b>왜 예측되지 않는지</b>를 역사적 사례와 카오스 실험으로 설명할 수 있다.</li>
+      <li>물리학의 <b>보존량 찾기</b>를 자신의 배움에 적용해, 변하지 않을 역량을 판단할 수 있다.</li>
+      <li>“왜 시험을 보는가·왜 학교에 가는가·왜 직업을 갖는가” 같은 <b>근본 질문</b>을 스스로 던질 수 있다.</li>
+      <li>AI 시대의 교육 목표를 <b>독립과 공동체 기여</b>의 두 축으로 이해하고 실천 계획을 세울 수 있다.</li>
     </ul>
   </div>
 
-  <h2 class="section-title">수업 흐름 (50분)</h2>
-  <div class="flow">
-    <div class="step"><div class="t">STEP 1 · 8분</div><div class="n">AI 학습 실험실</div><div class="m">AI를 직접 훈련시켜 보기</div></div>
-    <div class="step"><div class="t">STEP 2 · 7분</div><div class="n">진짜와 가짜</div><div class="m">AI 생성물 판별 게임</div></div>
-    <div class="step"><div class="t">STEP 3 · 12분</div><div class="n">예측 실험실</div><div class="m">단진자 vs 이중진자</div></div>
-    <div class="step"><div class="t">STEP 4 · 12분</div><div class="n">미래 예측소 · AI 윤리</div><div class="m">1900년의 예측 + 국방부 vs 앤트로픽</div></div>
-    <div class="step"><div class="t">STEP 5 · 10분</div><div class="n">역량 나침반</div><div class="m">자가진단 · 실천 계획</div></div>
+  <h2 class="section-title">4차시 수업 흐름</h2>
+  <div class="lesson">
+    <div class="ls">
+      <div class="lh"><span class="ln">1차시</span> AI란 무엇인가</div>
+      <div class="lb">STEP 1 AI 학습 실험실 · STEP 2 진짜와 가짜 · STEP 3 인간 vs AI 대결장</div>
+      <div class="lq">“AI는 생각하는가, 계산하는가?”</div>
+    </div>
+    <div class="ls">
+      <div class="lh"><span class="ln">2차시</span> 왜 예측할 수 없는가</div>
+      <div class="lb">STEP 4 예측 실패 박물관 · STEP 5 카오스 실험실</div>
+      <div class="lq">“지금까지 미래를 맞힌 사람이 있었나?”</div>
+    </div>
+    <div class="ls">
+      <div class="lh"><span class="ln">3차시</span> 변하지 않는 것 찾기</div>
+      <div class="lb">STEP 6 보존량 실험실 · STEP 7 근본 질문 발전소</div>
+      <div class="lq">“그렇다면 무엇에 집중해야 하는가?”</div>
+    </div>
+    <div class="ls">
+      <div class="lh"><span class="ln">4차시</span> 나의 나침반</div>
+      <div class="lb">STEP 8 역량 나침반 · 형성평가(메타인지 점검)</div>
+      <div class="lq">“나는 어떤 사람이 되려 하는가?”</div>
+    </div>
   </div>
 
   <h2 class="section-title">활동 시작하기</h2>
@@ -142,45 +169,71 @@
       <span class="icon">🕵️</span>
       <h3>진짜? 가짜? 판별 게임</h3>
       <p>둘 중 어느 쪽이 생성형 AI가 만들었을까요?
-         5라운드 동안 AI가 남기는 어색한 단서를 찾아냅니다.</p>
+         AI가 남기는 어색한 단서를 찾아냅니다.</p>
       <div class="go">생성형 인공지능 확인하기 →</div>
     </a>
 
-    <a class="activity-card" href="sim_chaos.html">
+    <a class="activity-card" href="sim_versus.html">
       <span class="step-no">STEP 3</span>
-      <span class="icon">🌀</span>
-      <h3>예측 실험실</h3>
-      <p>단진자와 이중진자를 나란히 돌려 봅니다.
-         0.1°의 아주 작은 차이가 어떤 결과를 만드는지 눈으로 확인합니다.</p>
-      <div class="go">카오스 실험 시작하기 →</div>
+      <span class="icon">🥊</span>
+      <h3>인간 vs AI 대결장</h3>
+      <p>한 장만 보고 배우기, 전기 계량기, 배고픈 재판관, 인터페이스 스위치.
+         네 번의 대결로 <b>사람과 AI가 얼마나 다른 기계인지</b> 확인합니다.</p>
+      <div class="go">네 가지 대결 시작하기 →</div>
     </a>
 
     <a class="activity-card" href="sim_future.html">
       <span class="step-no">STEP 4</span>
-      <span class="icon">🔮</span>
-      <h3>미래 예측소 · AI 윤리</h3>
-      <p>1900년 사람들이 그린 2000년의 모습을 맞혀 보고,
-         2026년 <b>국방부 vs 앤트로픽</b> 사건으로 AI 윤리를 토론한 뒤,
-         내가 예상하는 2050년을 타임캡슐에 남깁니다.</p>
-      <div class="go">예측 적중률 확인하기 →</div>
+      <span class="icon">🏛️</span>
+      <h3>예측 실패 박물관</h3>
+      <p>플라스틱 · 내연기관 · 1900년의 2000년 · 스마트폰 ·
+         국방부 vs 앤트로픽. 다섯 전시실 모두 <b>같은 결말</b>로 끝납니다.</p>
+      <div class="go">다섯 전시실 관람하기 →</div>
+    </a>
+
+    <a class="activity-card" href="sim_chaos.html">
+      <span class="step-no">STEP 5</span>
+      <span class="icon">🌀</span>
+      <h3>카오스 실험실</h3>
+      <p>0.1°의 차이가 만드는 완전히 다른 미래.
+         그런데 예측이 무너지는 동안에도 <b>꼼짝 않는 막대가 하나</b> 있습니다.</p>
+      <div class="go">이중진자 돌려보기 →</div>
+    </a>
+
+    <a class="activity-card" href="sim_conserve.html">
+      <span class="step-no">STEP 6</span>
+      <span class="icon">⚓</span>
+      <h3>보존량 실험실</h3>
+      <p>물리학자는 예측이 안 되면 <b>변하지 않는 것</b>부터 찾습니다.
+         그 방법을 내 공부와 인생에 그대로 적용해 봅니다.</p>
+      <div class="go">12가지 분류해보기 →</div>
+    </a>
+
+    <a class="activity-card" href="sim_why.html">
+      <span class="step-no">STEP 7</span>
+      <span class="icon">❓</span>
+      <h3>근본 질문 발전소</h3>
+      <p>왜 시험을 볼까? 왜 학교에 갈까? 왜 직업을 가질까?
+         답을 쓰면 <b>다음 “왜?”</b>가 돌아옵니다.</p>
+      <div class="go">세 가지 질문 파고들기 →</div>
     </a>
 
     <a class="activity-card" href="sim_compass.html">
-      <span class="step-no">STEP 5</span>
+      <span class="step-no">STEP 8</span>
       <span class="icon">🧭</span>
       <h3>변하지 않는 역량 나침반</h3>
-      <p>기초 과학 · 인문학 · 언어 능력 · 독립심.
-         16문항 자가진단으로 나의 나침반을 그려 봅니다.</p>
+      <p>기초 과학 · 인문학 · 언어 능력 · 독립심 자가진단에 이어,
+         아인슈타인의 <b>독립 × 공동체</b> 두 축에 내 위치를 찍습니다.</p>
       <div class="go">나의 역량 진단하기 →</div>
     </a>
 
-    <a class="activity-card" href="sim_compass.html#plan" style="border-style:dashed">
-      <span class="step-no">정리</span>
-      <span class="icon">📝</span>
-      <h3>오늘의 정리 카드</h3>
-      <p>진단 결과를 바탕으로 “AI 시대에 나는 무엇을 키울까?”
-         한 장짜리 실천 카드를 만들어 저장합니다.</p>
-      <div class="go">실천 계획 세우기 →</div>
+    <a class="activity-card" href="assessment.html" style="border-style:dashed">
+      <span class="step-no">평가</span>
+      <span class="icon">🧪</span>
+      <h3>형성평가 · 메타인지 점검</h3>
+      <p>15문항을 풀되 <b>“얼마나 확신하는지”</b>도 함께 답합니다.
+         확신했는데 틀린 문항을 따로 뽑아 줍니다.</p>
+      <div class="go">스스로 점검하기 →</div>
     </a>
 
   </div>
@@ -210,18 +263,28 @@
   </div>
 
   <div class="insight">
-    <h3>💡 오늘 수업이 던지는 질문</h3>
-    <p>인공지능은 <b>범용 도구 그 이상</b>입니다. 스스로 예측하기 어려운 방향으로 발전하기 때문에,
-       “새로운 기술이 나왔으니 무엇을 <u>더</u> 배워야 하지?”라는 질문만으로는 부족합니다.</p>
-    <p>오히려 인공지능 시대에는 <b>역사·철학·예술, 그리고 읽고 쓰고 말하는 능력</b>처럼
-       사람의 본성과 연결되어 있어 <b>쉽게 변하지 않는 것</b>이 더 중요해집니다.
-       기초 과학과 인문학적 소양, 그리고 <b>스스로 서는 독립심</b>이 오늘의 열쇳말입니다.</p>
+    <h3>💡 이 수업을 관통하는 하나의 논리</h3>
+    <p><b>①</b> 인공지능은 인간과 전혀 다른 방식으로 작동하는 기계입니다.
+       확률을 계산할 뿐 생각하지 않고, 몸이 없어 기분에 흔들리지도 않습니다.</p>
+    <p><b>②</b> 그래서 AI는 <b>단순한 도구가 아니며</b>, 어디로 발전할지 아무도 모릅니다.
+       플라스틱도 내연기관도 스마트폰도 — 지금까지 <b>새 기술의 미래를 맞힌 사람은 한 명도 없었습니다.</b></p>
+    <p><b>③</b> 예측이 안 될 때 물리학자는 <b>보존량</b>을 찾습니다. 이중진자의 궤적은 계산할 수 없지만
+       총에너지는 변하지 않으니까요. 같은 방법을 배움에 적용하면 답이 나옵니다.</p>
+    <p><b>④</b> 그 보존량이 바로 <b>역사·철학·예술, 읽고 쓰고 말하는 힘, 수학과 기초 과학</b>입니다.
+       인간의 본성과 이어져 있어 쉽게 변하지 않기 때문입니다.</p>
+    <p><b>⑤</b> 그러니 “AI 때문에 무엇을 <u>더</u> 배워야 하지?”가 아니라
+       <b>“원래 왜 배웠지?”</b>를 물어야 합니다. 교육의 목표는 결국
+       <b>스스로 독립하고, 공동체를 위해 일하는 사람</b>이 되는 것입니다.</p>
   </div>
 
   <div class="source">
-    📚 <b>자료 출처</b> · 「인공지능 시대에 무엇을 가르치고 배워야 하나」 (전 17면) 강의 자료를 바탕으로
+    📚 <b>자료 출처</b> · 김상욱 교수의 「인공지능 시대에 무엇을 가르치고 배워야 하나」 강연을
     중학교 2학년 기술 수업용 시뮬레이터로 재구성했습니다.
-    이중진자 실험, 판별형 신경망 훈련, 생성형 AI 판별, 1900년의 미래 예측, 3가지 핵심 역량 진단이 원자료의 흐름을 따릅니다.
+    판별형·생성형 신경망, 원샷 학습과 에너지 비교, 폴리에틸렌·내연기관·1900년의 예측·스마트폰 사례,
+    이중진자와 에너지 보존, 제프 베조스와 짐 켈러의 논지, 아인슈타인의 교육 목표가 원자료의 흐름을 따릅니다.<br><br>
+    ⚠️ 강연자 본인이 밝혔듯 이는 <b>AI 전문 연구자가 아닌 교육자의 견해</b>이며,
+    절대적으로 옳은 답이 아니라 <b>학생이 스스로 판단하기 위한 하나의 참고 자료</b>입니다.
+    수업에서도 그렇게 다루어 주세요. 2026년 국방부·앤트로픽 사례는 실제 보도를 바탕으로 했으며 현재 소송이 진행 중입니다.
   </div>
 
 </div>

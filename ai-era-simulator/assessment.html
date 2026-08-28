@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>형성평가 · 메타인지 점검 | AI 시대 무엇을 배워야 할까</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.qbox { border-left: 8px solid var(--primary); }
+.qhead { display: flex; align-items: flex-start; gap: 11px; }
+.qhead .no {
+  flex: 0 0 auto; background: var(--primary); color: white; font-size: 13px; font-weight: 900;
+  border-radius: 10px; padding: 4px 11px; margin-top: 2px;
+}
+.qhead .qt { font-size: 17.5px; font-weight: 800; line-height: 1.55; }
+.qsrc { font-size: 12.5px; font-weight: 800; color: var(--text-light); margin: 8px 0 0 46px; }
+
+.opts { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+.opts button {
+  text-align: left; padding: 13px 16px; border-radius: 14px; border: 3px solid var(--border);
+  background: white; font-family: inherit; font-weight: 700; font-size: 15.3px; cursor: pointer;
+  color: var(--text); line-height: 1.5; transition: transform .12s, border-color .12s, background .12s;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.opts button .k {
+  flex: 0 0 auto; width: 25px; height: 25px; border-radius: 8px; background: var(--primary-soft);
+  color: var(--primary-dark); font-size: 13px; font-weight: 900; display: grid; place-items: center;
+}
+.opts button:hover:not(:disabled) { transform: translateX(4px); border-color: var(--primary); }
+.opts button.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opts button:disabled { cursor: default; }
+.opts button.right { border-color: var(--green); background: var(--green-soft); }
+.opts button.right .k { background: var(--green); color: white; }
+.opts button.wrong { border-color: var(--red); background: var(--red-soft); }
+.opts button.wrong .k { background: var(--red); color: white; }
+
+.conf { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px;
+  background: #fffbeb; border: 2px dashed var(--amber); border-radius: 14px; padding: 12px 15px; }
+.conf .lab { font-size: 14px; font-weight: 800; color: #92400e; }
+.conf button {
+  padding: 8px 15px; border-radius: 999px; border: 3px solid #fcd34d; background: white;
+  font-family: inherit; font-weight: 800; font-size: 14px; cursor: pointer; color: #92400e;
+  transition: transform .12s;
+}
+.conf button:hover:not(:disabled) { transform: translateY(-2px); }
+.conf button.on { background: var(--amber); border-color: var(--amber); color: white; }
+.conf button:disabled { cursor: default; opacity: .75; }
+
+.expl { display: none; margin-top: 14px; background: #f0fdff; border-left: 6px solid var(--cyan);
+  border-radius: 14px; padding: 15px 17px; font-size: 14.8px; line-height: 1.7; }
+.expl.on { display: block; animation: fadeUp .3s ease-out; }
+.expl .tag { font-weight: 900; font-size: 13px; letter-spacing: .05em; color: var(--cyan-dark); display: block; margin-bottom: 5px; }
+
+.sticky-bar {
+  position: sticky; bottom: 0; background: #ffffffee; backdrop-filter: blur(8px);
+  border-top: 2px solid var(--border); padding: 14px 20px; margin: 0 -24px -80px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap; z-index: 50;
+}
+.sticky-bar .progress-track { flex: 1 1 180px; }
+
+#resultSec { display: none; }
+.meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+@media (max-width: 720px) { .meta-grid { grid-template-columns: 1fr; } }
+.mq { border-radius: 18px; padding: 20px; border: 3px solid; }
+.mq.know  { border-color: var(--green); background: var(--green-soft); }
+.mq.wrongsure { border-color: var(--red); background: var(--red-soft); }
+.mq.lucky { border-color: var(--amber); background: #fffbeb; }
+.mq.dunno { border-color: var(--border); background: #fafafa; }
+.mq .n { font-size: 34px; font-weight: 900; line-height: 1.1; }
+.mq.know .n { color: var(--green); }
+.mq.wrongsure .n { color: var(--red); }
+.mq.lucky .n { color: #b45309; }
+.mq.dunno .n { color: var(--text-light); }
+.mq h4 { font-size: 16px; margin: 4px 0 6px; }
+.mq p { font-size: 13.8px; line-height: 1.6; color: var(--text-light); }
+
+.review li { font-size: 15px; font-weight: 600; padding: 7px 0 7px 26px; position: relative; line-height: 1.55; }
+.review li::before { content: "📌"; position: absolute; left: 0; }
+.review ul { list-style: none; }
+
+@media print {
+  .app-header, .page-nav, .btn, #quizSec, .sticky-bar, .conf { display: none !important; }
+  body { background: white; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <h1>🧪 형성평가 · 메타인지 점검</h1>
+    <div class="subtitle">맞혔는지보다, <b>내가 안다고 믿은 것이 맞았는지</b>를 확인합니다</div>
+  </div>
+  <nav>
+    <a href="index.html">🏠 홈</a>
+    <a href="sim_compass.html">← STEP 8</a>
+  </nav>
+</header>
+
+<div class="container narrow">
+
+  <section id="quizSec">
+    <div class="objective-box">
+      <h2>이 평가의 사용법</h2>
+      <ul>
+        <li>문항마다 답을 고른 뒤, <b>“얼마나 확신하는지”</b>도 함께 표시합니다.</li>
+        <li>끝나면 <b>확신했는데 틀린 문항</b>을 따로 뽑아 줍니다 — 가장 먼저 고쳐야 할 오개념입니다.</li>
+        <li>키보드도 됩니다 : <b>1~4</b> 로 답 고르기, <b>Enter</b> 로 다음 문항.</li>
+      </ul>
+    </div>
+
+    <div id="qlist" style="margin-top:20px"></div>
+
+    <div class="sticky-bar">
+      <span class="badge ghost" id="cnt">0 / 15</span>
+      <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
+      <button class="btn" id="doneBtn" onclick="grade()" disabled>결과 보기 →</button>
+    </div>
+  </section>
+
+  <section id="resultSec">
+    <div class="card">
+      <h3 style="font-size:25px;text-align:center;margin-bottom:6px">🧪 나의 결과</h3>
+      <p style="text-align:center;color:var(--text-light);font-size:15px">점수보다 아래 <b>네 칸의 분포</b>가 훨씬 중요합니다.</p>
+
+      <div class="stat-row" style="margin-top:22px">
+        <div class="stat green"><div class="label">맞힌 개수</div><div class="value" id="rScore">-</div></div>
+        <div class="stat"><div class="label">정답률</div><div class="value" id="rPct">-</div></div>
+        <div class="stat human"><div class="label">메타인지 정확도</div><div class="value" id="rMeta">-</div></div>
+      </div>
+      <div class="hint" style="margin-top:14px">
+        📏 <b>메타인지 정확도</b> = 내가 “확신한다”고 한 것이 실제로 맞고, “애매하다”고 한 것이 실제로 틀린 비율.
+        높을수록 <b>자기가 무엇을 아는지 정확히 아는</b> 사람입니다.
+      </div>
+
+      <div class="meta-grid">
+        <div class="mq wrongsure">
+          <div class="n" id="mA">0</div>
+          <h4>🔴 확신했는데 틀림</h4>
+          <p>가장 위험한 칸입니다. 잘못 알고 있는데 그것을 모르고 있었다는 뜻이라, <b>가장 먼저 고쳐야 합니다.</b></p>
+        </div>
+        <div class="mq know">
+          <div class="n" id="mB">0</div>
+          <h4>🟢 확신했고 맞음</h4>
+          <p>진짜로 아는 것입니다. 여기 있는 내용은 다른 사람에게 설명까지 할 수 있어야 완성입니다.</p>
+        </div>
+        <div class="mq lucky">
+          <div class="n" id="mC">0</div>
+          <h4>🟡 애매했는데 맞음</h4>
+          <p>운이 좋았을 수 있습니다. <b>왜 그 답이 맞는지</b> 설명할 수 있는지 꼭 다시 확인하세요.</p>
+        </div>
+        <div class="mq dunno">
+          <div class="n" id="mD">0</div>
+          <h4>⚪ 애매했고 틀림</h4>
+          <p>정직한 상태입니다. 모른다는 것을 알고 있으니, 해당 STEP만 다시 보면 됩니다.</p>
+        </div>
+      </div>
+
+      <div class="todo review" id="reviewBox" style="border-color:var(--red)"></div>
+
+      <div class="insight">
+        <h3>💡 오늘 배운 것을 한 줄로</h3>
+        <p><b>AI는 인간과 전혀 다른 방식으로 작동하는 기계</b>이고, 그래서
+           <b>어디로 갈지 아무도 예측할 수 없습니다.</b> 지금까지 새 기술의 미래를 맞힌 사람은 한 명도 없었습니다.</p>
+        <p>그러니 우리가 할 일은 변화를 좇는 것이 아니라, 물리학자가 카오스 속에서 하듯
+           <b>변하지 않는 것을 먼저 찾는 것</b>입니다. 역사·철학·예술, 읽고 쓰고 말하는 힘,
+           수학과 기초 과학 — 그리고 <b>스스로 서고, 남을 돕는 사람이 되는 것.</b></p>
+        <p>“변화의 시대일수록, <b>변하지 않는 것에 집중하라.</b>”</p>
+      </div>
+
+      <div style="text-align:center;margin-top:20px">
+        <button class="btn btn-secondary" onclick="window.print()">🖨️ 인쇄 / PDF 저장</button>
+        <button class="btn btn-secondary" onclick="location.reload()">↺ 다시 풀기</button>
+      </div>
+
+      <div class="page-nav">
+        <button class="btn btn-secondary" onclick="location.href='index.html'">🏠 처음으로</button>
+        <button class="btn btn-secondary" onclick="location.href='sim_compass.html'">← STEP 8 나침반</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════ 문항 ══════════════════ */
+const Q = [
+  { src: 'STEP 1 · AI 학습 실험실',
+    q: '알파고처럼 “고양이인가 강아지인가”를 가려내는 인공지능을 무엇이라 부르나요?',
+    o: ['판별형 인공지능', '생성형 인공지능', '자율형 인공지능', '규칙형 인공지능'], a: 0,
+    e: '주어진 데이터를 보고 <b>답을 가려내는</b> 것이 판별형입니다. 알파고도 “이길 확률이 가장 높은 다음 수”를 계산하는 방식이었습니다.' },
+
+  { src: 'STEP 2 · 진짜와 가짜',
+    q: 'ChatGPT 같은 생성형 AI가 문장을 만드는 방식으로 가장 알맞은 것은?',
+    o: ['사람처럼 생각하고 느낀 뒤 문장을 만든다',
+        '앞 단어들을 보고 <b>다음에 올 확률이 가장 높은 단어</b>를 이어 붙인다',
+        '인터넷에서 문장을 그대로 찾아 복사한다',
+        '미리 저장된 답변 목록에서 하나를 고른다'], a: 1,
+    e: 'AI의 답변은 생각이나 이해의 결과가 아니라, 거대한 데이터에서 얻은 <b>확률 계산</b>의 결과입니다. 다만 확률 높은 것만 늘어놓으면 뻔해지므로 약간의 변형을 주어 창의적으로 보이게 합니다.' },
+
+  { src: 'STEP 3 · 인간 vs AI',
+    q: '사람이 처음 보는 동물을 한두 번만 보고도 구별해 내는 능력을 무엇이라 하나요?',
+    o: ['딥러닝', '맥락적 사고(원샷 학습)', '강화 학습', '역전파'], a: 1,
+    e: '뇌는 데이터를 꼼꼼히 분석하는 대신 <b>적은 정보로 먼저 예측하고 그 예측대로 행동</b>합니다. 그래서 정보가 부족한 상황에서도 재빠르게 살아갈 수 있습니다.' },
+
+  { src: 'STEP 3 · 전기 계량기',
+    q: '사람의 뇌와 AI 데이터센터의 에너지 사용을 옳게 비교한 것은?',
+    o: ['둘 다 비슷한 전력을 쓴다',
+        '뇌가 데이터센터보다 훨씬 많이 쓴다',
+        '뇌는 전구 하나 수준(약 20W), 데이터센터는 발전소 수준을 쓴다',
+        '뇌는 전기를 전혀 쓰지 않는다'], a: 2,
+    e: '사람은 <b>하루 세 끼 밥</b>으로 평생 생각합니다. 큰 AI를 돌리는 데이터센터는 도시 하나가 쓸 만한 전기를 소비합니다. 같은 일을 해내는 듯해도 <b>작동 방식이 완전히 다른 기계</b>입니다.' },
+
+  { src: 'STEP 3 · 배고픈 재판관',
+    q: '“기분”이 사람의 판단에 영향을 주는 이유로 가장 알맞은 것은?',
+    o: ['기분은 판단과 아무 관련이 없다',
+        '내장·몸의 상태에서 오는 신호가 뇌에 전해져 이성적 결정에까지 영향을 주기 때문',
+        '기분은 오직 뇌 안에서만 만들어지기 때문',
+        '사람마다 성격이 다르기 때문'], a: 1,
+    e: '배고픔·피로 같은 <b>몸의 신호</b>가 뇌에 도착하면 우리는 그것을 기분으로 느끼고, 그 기분이 판단을 흔듭니다. AI에는 몸이 없어 흔들리지 않지만, 동시에 <b>그 결정이 누군가에게 아플지 느끼지 못합니다.</b>' },
+
+  { src: 'STEP 3 · 인터페이스',
+    q: '아무리 뛰어난 AI라도 세상에서 실제로 무언가를 하려면 반드시 필요한 것은?',
+    o: ['더 많은 데이터', '더 빠른 반도체',
+        '사람의 손이나 기계 장치 같은 <b>인터페이스</b>', '더 큰 전기'], a: 2,
+    e: 'AI의 계획은 아직 컴퓨터 안의 숫자일 뿐입니다. 결제 권한, 메일 발송 권한, 기계 제어 권한을 누군가 열어 주어야 실행됩니다. 그래서 <b>인터페이스가 곧 통제 수단</b>입니다.' },
+
+  { src: 'STEP 4 · 전시실 1',
+    q: '폴리에틸렌(플라스틱)의 사례가 보여 주는 것은?',
+    o: ['과학자들이 미래를 정확히 예측했다',
+        '만든 사람조차 이 정도로 널리 쓰일 줄, 그리고 환경 문제가 될 줄 몰랐다',
+        '처음부터 일회용품을 만들려고 개발했다',
+        '전쟁 때문에 개발이 중단되었다'], a: 1,
+    e: '전선 절연체로 만든 물질이 세상을 뒤덮는 플라스틱이 되었고, <b>썩지 않는다는 최고의 장점이 그대로 최악의 문제</b>가 되었습니다. 아무도 예측하지 못했습니다.' },
+
+  { src: 'STEP 4 · 전시실 2',
+    q: '증기기관·내연기관을 만든 사람들에 대한 설명으로 옳은 것은?',
+    o: ['기후 위기를 예상했지만 이익 때문에 무시했다',
+        '이산화탄소가 지구를 데운다는 사실 자체를 몰랐고, 200년 뒤 결과를 상상조차 못 했다',
+        '처음부터 친환경 기관을 만들려 했다',
+        '석유 대신 전기를 쓰려고 했다'], a: 1,
+    e: '탄소를 태워 힘을 얻는 기계였고, 태우면 반드시 이산화탄소가 나옵니다. 그러나 당시엔 그 사실 자체가 알려지지 않았습니다. <b>새 기술의 결과는 원래 예측되지 않습니다.</b>' },
+
+  { src: 'STEP 4 · 전시실 3',
+    q: '1900년 사람들이 그린 2000년의 모습에서 알 수 있는 예측의 한계는?',
+    o: ['이미 아는 것(마차·동물)을 미래에 그대로 옮겨 놓았다',
+        '너무 비관적으로만 예측했다',
+        '기술 발전 속도를 지나치게 느리게 봤다',
+        '모든 예측이 정확히 맞았다'], a: 0,
+    e: '사람들은 “새로운 원리”를 상상하지 못하고 <b>익숙한 것을 확장</b>했습니다. 고래가 끄는 잠수함이 그 예입니다. 실제로 온 것은 아무도 그리지 않은 <b>인터넷</b>이었습니다.' },
+
+  { src: 'STEP 4 · 전시실 4',
+    q: '같은 시기 스마트폰이 보급됐는데도 한국 청소년의 우울·자살률에는 서구 같은 급증이 나타나지 않았습니다. 이 사례의 핵심 교훈은?',
+    o: ['스마트폰은 어디서나 해롭지 않다',
+        '한국 청소년이 더 건강하다',
+        '같은 기술도 <b>사회와 상황에 따라 결과가 다르게</b> 나타난다',
+        '통계가 잘못되었다'], a: 2,
+    e: '기술 자체가 미래를 결정하지 않습니다. <b>그 기술을 어떻게, 어떤 상황에서 쓰느냐</b>가 결과를 만듭니다. (참고로 『불안세대』의 저자는 한국이 이미 학습 스트레스가 세계 최고 수준이었던 점을 이유로 들었습니다.)' },
+
+  { src: 'STEP 4 · 전시실 5',
+    q: '2026년 미 국방부와 앤트로픽의 갈등에서 <b>핵심 쟁점</b>은 무엇이었나요?',
+    o: ['AI 사용 요금이 너무 비쌌다',
+        '대규모 감시와 완전 자율 무기에 AI를 쓸 수 있는가',
+        'AI의 성능이 기대에 못 미쳤다',
+        '기술 유출 사고가 있었다'], a: 1,
+    e: '국방부는 제한 없는 군사적 활용을 요구했고, 앤트로픽은 <b>AI 윤리 원칙</b>을 이유로 거부했습니다. 이후 계약 해지와 소송으로 이어졌습니다. 기술 문제가 곧 <b>윤리·정치 문제</b>가 된 사례입니다.' },
+
+  { src: 'STEP 5 · 카오스 실험실',
+    q: '이중진자 실험이 보여 주는 “카오스”의 뜻으로 가장 알맞은 것은?',
+    o: ['물리 법칙이 통하지 않는다',
+        '법칙을 완벽히 알아도 <b>아주 작은 초기 차이가 커져</b> 먼 미래를 예측할 수 없다',
+        '결과가 완전히 무작위로 정해진다',
+        '계산기가 성능이 부족해서 못 푸는 것이다'], a: 1,
+    e: '법칙은 그대로 성립합니다. 다만 0.1°의 차이가 눈덩이처럼 커져 <b>예측이 불가능</b>해집니다. 날씨가 대표적인 예이고, <b>인공지능의 발전 방향도 이와 닮았습니다.</b>' },
+
+  { src: 'STEP 5 · 보존 게이지',
+    q: '이중진자가 예측 불가능하게 움직이는 동안, 총에너지는 어떻게 되나요?',
+    o: ['점점 늘어난다', '점점 줄어든다',
+        '<b>변하지 않는다</b>', '불규칙하게 오르내린다'], a: 2,
+    e: '위치 에너지와 운동 에너지는 정신없이 요동치지만 <b>둘의 합은 그대로</b>입니다. 이것이 에너지 보존 법칙이며, <b>카오스 속에서도 성립</b>합니다.' },
+
+  { src: 'STEP 6 · 보존량 실험실',
+    q: '“10년 뒤에 무엇이 변할까?”가 아니라 <b>“10년 뒤에도 변하지 않을 것은 무엇인가?”</b>를 물어야 한다고 강조한 사람은?',
+    o: ['제프 베조스', '스티브 잡스', '앨런 튜링', '조너선 하이트'], a: 0,
+    e: '아마존 창업자 제프 베조스의 논지입니다. <b>변하는 것 위에 세운 계획은 함께 무너지지만, 변하지 않는 것 위에 세운 계획은 버티기 때문</b>입니다. 물리학자가 카오스에서 보존량을 찾는 것과 같은 방법입니다.' },
+
+  { src: 'STEP 8 · 역량 나침반',
+    q: '아인슈타인이 말한 교육의 목표로 가장 알맞은 것은?',
+    o: ['시험에서 높은 점수를 받는 사람을 길러내는 것',
+        '남보다 앞서는 경쟁력을 갖춘 사람을 길러내는 것',
+        '<b>독립적으로 생각하고 행동하되, 공동체를 위해 일하는 것을 가장 고귀하게 여기는</b> 사람을 길러내는 것',
+        '무엇이든 행복하다고 느끼는 사람을 길러내는 것'], a: 2,
+    e: '동물의 교육 목표가 <b>독립</b>이라면, 사람에게는 <b>공동체에 대한 기여</b>가 하나 더 있습니다. 직접 기여하지 못하더라도 그런 사람을 <b>알아보고 지지하는 것</b>만으로도 충분합니다.' },
+];
+
+const pick_ = new Array(Q.length).fill(null);   // 고른 보기
+const conf_ = new Array(Q.length).fill(null);   // true=확신, false=애매
+let graded = false;
+
+/* ══════════════════ 렌더 ══════════════════ */
+const KEYS = ['A', 'B', 'C', 'D'];
+
+function render() {
+  document.getElementById('qlist').innerHTML = Q.map((q, i) => `
+    <div class="card qbox" id="q${i}" style="margin-bottom:20px">
+      <div class="qhead">
+        <span class="no">${String(i + 1).padStart(2, '0')}</span>
+        <span class="qt">${q.q}</span>
+      </div>
+      <div class="qsrc">📎 ${q.src}</div>
+      <div class="opts">
+        ${q.o.map((o, j) =>
+          `<button id="o${i}_${j}" onclick="choose(${i},${j})"><span class="k">${KEYS[j]}</span><span>${o}</span></button>`).join('')}
+      </div>
+      <div class="conf">
+        <span class="lab">🤔 이 답에 얼마나 확신하나요?</span>
+        <button id="cf${i}_1" onclick="setConf(${i},true)">💪 확신한다</button>
+        <button id="cf${i}_0" onclick="setConf(${i},false)">😐 애매하다</button>
+      </div>
+      <div class="expl" id="ex${i}"></div>
+    </div>`).join('');
+}
+
+function choose(i, j) {
+  if (graded) return;
+  pick_[i] = j;
+  Q[i].o.forEach((_, k) =>
+    document.getElementById(`o${i}_${k}`).classList.toggle('sel', k === j));
+  updateProgress();
+}
+
+function setConf(i, v) {
+  if (graded) return;
+  conf_[i] = v;
+  document.getElementById(`cf${i}_1`).classList.toggle('on', v === true);
+  document.getElementById(`cf${i}_0`).classList.toggle('on', v === false);
+  updateProgress();
+}
+
+function updateProgress() {
+  const done = Q.filter((_, i) => pick_[i] !== null && conf_[i] !== null).length;
+  document.getElementById('cnt').textContent = done + ' / ' + Q.length;
+  document.getElementById('bar').style.width = (done / Q.length * 100) + '%';
+  document.getElementById('doneBtn').disabled = done < Q.length;
+}
+
+/* ══════════════════ 채점 ══════════════════ */
+function grade() {
+  graded = true;
+  let score = 0, A = 0, B = 0, C = 0, D = 0;
+  const wrongSure = [];
+
+  Q.forEach((q, i) => {
+    const ok = pick_[i] === q.a;
+    if (ok) score++;
+    const sure = conf_[i];
+    if (sure && !ok)  { A++; wrongSure.push(i); }
+    if (sure && ok)     B++;
+    if (!sure && ok)    C++;
+    if (!sure && !ok)   D++;
+
+    document.getElementById(`o${i}_${pick_[i]}`).classList.add(ok ? 'right' : 'wrong');
+    if (!ok) document.getElementById(`o${i}_${q.a}`).classList.add('right');
+    q.o.forEach((_, j) => document.getElementById(`o${i}_${j}`).disabled = true);
+    document.querySelectorAll(`#cf${i}_1, #cf${i}_0`).forEach(b => b.disabled = true);
+
+    const ex = document.getElementById('ex' + i);
+    const badge = sure && !ok ? '🔴 확신했는데 틀렸습니다 — 가장 먼저 고쳐야 할 부분'
+                : sure && ok  ? '🟢 확신했고 맞혔습니다'
+                : !sure && ok ? '🟡 애매했는데 맞혔습니다 — 이유를 설명할 수 있는지 확인하세요'
+                              : '⚪ 애매했고 틀렸습니다 — 해당 STEP을 다시 보세요';
+    ex.innerHTML = `<span class="tag">${badge}</span>${q.e}`;
+    ex.classList.add('on');
+  });
+
+  document.getElementById('rScore').textContent = score + ' / ' + Q.length;
+  document.getElementById('rPct').textContent = Math.round(score / Q.length * 100) + '%';
+  document.getElementById('rMeta').textContent = Math.round((B + D) / Q.length * 100) + '%';
+  document.getElementById('mA').textContent = A;
+  document.getElementById('mB').textContent = B;
+  document.getElementById('mC').textContent = C;
+  document.getElementById('mD').textContent = D;
+
+  const box = document.getElementById('reviewBox');
+  box.innerHTML = wrongSure.length
+    ? `<h4 style="color:var(--red)">🔴 가장 먼저 다시 볼 곳 (확신했는데 틀린 ${wrongSure.length}문항)</h4>
+       <ul>${wrongSure.map(i => `<li><b>${Q[i].src}</b> — ${Q[i].q}</li>`).join('')}</ul>`
+    : `<h4 style="color:var(--green)">🟢 확신했다가 틀린 문항이 없습니다</h4>
+       <p style="font-size:15px;color:var(--text)">자기가 무엇을 알고 무엇을 모르는지 잘 파악하고 있다는 뜻입니다. 아주 좋은 상태입니다.</p>`;
+  box.style.borderColor = wrongSure.length ? 'var(--red)' : 'var(--green)';
+
+  document.getElementById('resultSec').style.display = 'block';
+  document.getElementById('resultSec').classList.add('fade-up');
+  document.querySelector('.sticky-bar').style.display = 'none';
+  document.getElementById('resultSec').scrollIntoView({ behavior: 'smooth' });
+  toast(`${Q.length}문항 중 ${score}개 정답`, 'success');
+}
+
+/* ══════════════════ 키보드 ══════════════════ */
+// 화면 한가운데에 보이는 문항을 '지금 문항'으로 삼는다
+function currentQ() {
+  const mid = window.innerHeight / 2;
+  let best = 0, bestD = Infinity;
+  Q.forEach((_, i) => {
+    const r = document.getElementById('q' + i).getBoundingClientRect();
+    const d = Math.abs((r.top + r.bottom) / 2 - mid);
+    if (d < bestD) { bestD = d; best = i; }
+  });
+  return best;
+}
+
+document.addEventListener('keydown', e => {
+  if (graded) return;
+  if (['1', '2', '3', '4'].includes(e.key)) {
+    const i = currentQ();
+    choose(i, +e.key - 1);
+    e.preventDefault();
+    return;
+  }
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const btn = document.getElementById('doneBtn');
+    if (!btn.disabled) { grade(); return; }
+    const i = currentQ();
+    const next = document.getElementById('q' + Math.min(i + 1, Q.length - 1));
+    next.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + (type || '');
+  setTimeout(() => el.className = 'toast ' + (type || ''), 2200);
+}
+
+render();
+</script>
+</body>
+</html>

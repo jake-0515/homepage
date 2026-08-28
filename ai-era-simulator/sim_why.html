@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEP 7 · 근본 질문 발전소 | AI 시대 무엇을 배워야 할까</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.qcard { border-left: 8px solid var(--primary); }
+.qcard.q2 { border-left-color: var(--cyan); }
+.qcard.q3 { border-left-color: var(--human); }
+
+.depth { display: flex; gap: 7px; margin: 14px 0 4px; flex-wrap: wrap; }
+.depth i {
+  width: 30px; height: 7px; border-radius: 999px; background: var(--border);
+  transition: background .3s;
+}
+.depth i.on { background: var(--primary); }
+.qcard.q2 .depth i.on { background: var(--cyan); }
+.qcard.q3 .depth i.on { background: var(--human); }
+
+.turn { margin-top: 16px; }
+.ask-line {
+  background: var(--primary-soft); border-radius: 16px; padding: 15px 18px;
+  font-size: 16.5px; font-weight: 800; line-height: 1.6; color: var(--primary-dark);
+}
+.qcard.q2 .ask-line { background: #ecfeff; color: var(--cyan-dark); }
+.qcard.q3 .ask-line { background: var(--human-soft); color: var(--human-dark); }
+
+.my-line {
+  margin-top: 10px; background: white; border: 3px solid var(--border); border-radius: 16px;
+  padding: 13px 16px; font-size: 15px; font-weight: 700; line-height: 1.6;
+}
+.my-line .who { font-size: 12px; font-weight: 900; color: var(--text-light); letter-spacing: .06em; display: block; margin-bottom: 3px; }
+
+.qcard textarea {
+  width: 100%; border: 3px solid var(--border); border-radius: 14px; padding: 13px 15px;
+  font-family: inherit; font-size: 15.5px; resize: vertical; min-height: 66px;
+  color: var(--text); background: #fbfaff; margin-top: 12px;
+}
+.qcard textarea:focus { outline: none; border-color: var(--primary); background: white; }
+
+.closing {
+  display: none; margin-top: 16px; border-radius: 16px; padding: 17px 20px;
+  background: #1e1b34; color: white; border-left: 6px solid var(--amber);
+  font-size: 15px; line-height: 1.7;
+}
+.closing.on { display: block; animation: fadeUp .35s ease-out; }
+.closing b { color: #fde68a; }
+
+.factbox {
+  margin-top: 14px; background: #fffbeb; border: 2px dashed var(--amber);
+  border-radius: 14px; padding: 13px 16px; font-size: 14.5px; color: #92400e;
+  font-weight: 600; line-height: 1.6;
+}
+
+.timeline-bar { margin: 16px 0 6px; }
+.timeline-bar .tb { display: flex; height: 34px; border-radius: 999px; overflow: hidden; border: 3px solid var(--border); }
+.timeline-bar .seg1 { flex: 999; background: linear-gradient(90deg,#a7f3d0,#6ee7b7); display:grid; place-items:center; font-size:12.5px; font-weight:900; color:#065f46; }
+.timeline-bar .seg2 { flex: 1; background: var(--red); min-width: 5px; }
+.timeline-bar .cap { font-size: 13px; color: var(--text-light); font-weight: 700; margin-top: 7px; }
+
+#finalOut { display: none; }
+.summary-card {
+  background: linear-gradient(150deg,#1e1b34,#4126c9); color: white;
+  border-radius: 22px; padding: 28px 30px; border-left: 8px solid var(--cyan);
+}
+.summary-card h3 { color: #a5f3fc; font-size: 20px; margin-bottom: 14px; }
+.summary-card .qa { margin: 14px 0; }
+.summary-card .qa .q { font-size: 14px; font-weight: 900; color: #c4b5fd; }
+.summary-card .qa .a { font-size: 15.5px; font-weight: 600; line-height: 1.6; margin-top: 3px; }
+.summary-card .sig { margin-top: 18px; font-size: 13.5px; opacity: .82; line-height: 1.6; }
+
+@media print {
+  .app-header, .page-nav, .btn, .qcard textarea, .depth { display: none !important; }
+  body { background: white; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <h1>❓ STEP 7 · 근본 질문 발전소</h1>
+    <div class="subtitle">“어떻게 쓸까”보다 먼저 물어야 할 것들</div>
+  </div>
+  <nav>
+    <a href="index.html">🏠 홈</a>
+    <a href="sim_conserve.html">← STEP 6</a>
+    <a href="sim_compass.html">STEP 8 →</a>
+  </nav>
+</header>
+
+<div class="container narrow">
+
+  <div class="objective-box">
+    <h2>이 활동의 규칙</h2>
+    <ul>
+      <li>여기서는 <b>답을 맞히지 않습니다.</b> 답을 쓰면 <b>다음 “왜?”</b>가 돌아옵니다.</li>
+      <li>세 개의 질문을 <b>세 단계씩</b> 파고듭니다. 틀린 답은 없습니다.</li>
+      <li>범용 기술이 올수록 <b>“어떻게 이용할까”보다 근본적인 질문</b>이 중요해집니다.</li>
+    </ul>
+  </div>
+
+  <section id="qs"></section>
+
+  <section id="finalOut" style="margin-top:34px">
+    <h2 class="section-title">나의 근본 질문 카드</h2>
+    <div class="summary-card" id="summaryCard"></div>
+
+    <div style="text-align:center;margin-top:18px">
+      <button class="btn btn-secondary" onclick="window.print()">🖨️ 인쇄 / PDF 저장</button>
+      <button class="btn btn-secondary" onclick="resetAll()">✏️ 다시 하기</button>
+    </div>
+
+    <div class="insight">
+      <h3>💡 왜 이런 질문을 하게 했을까요</h3>
+      <p>인공지능처럼 <b>범용 기술</b>이 등장하면 사람들은 곧바로
+         “어떻게 활용하지?”를 묻습니다. 하지만 그 도구가 원래 있던 일 자체를 없애 버릴 수도 있다면,
+         <b>그 일을 왜 했는지</b>부터 다시 물어야 합니다.</p>
+      <p>시험은 아이들이 공부하게 만들려고 만든 장치였습니다. 직업이라는 개념도
+         산업화 이후에 생긴 <b>200년밖에 안 된 발명품</b>입니다. 학교도 마찬가지입니다.
+         이런 것들이 <b>영원한 진리가 아니라 어떤 목적을 위해 만들어진 수단</b>이었다는 사실을
+         알아차리는 순간, 우리는 비로소 <b>새로 설계할 수 있습니다.</b></p>
+      <p>그리고 하나 더 — 학교가 계속 필요한 이유는 아마 ‘지식 전달’이 아닐 것입니다.
+         AI가 일대일 과외를 완벽히 해 줄 수 있다면 더욱 그렇습니다.
+         남는 이유는 <b>사람과 사람이 직접 만나 협력하고 부딪치는 경험</b>입니다.</p>
+    </div>
+
+    <div class="card" style="margin-top:24px;border-left:8px solid var(--green)">
+      <span class="badge green">마지막 당부</span>
+      <h3 style="font-size:21px;margin:10px 0 8px">📊 지금 필요한 것은 결론이 아니라 데이터</h3>
+      <p style="font-size:15.5px;line-height:1.75;color:var(--text)">
+        인류가 한 번도 겪어 본 적 없는 강력한 지능이 등장했습니다.
+        이런 상황에서 <b>성급하게 결론을 내리고 방향을 정해 달려가는 것은 위험합니다.</b>
+      </p>
+      <p style="font-size:15.5px;line-height:1.75;color:var(--text);margin-top:10px">
+        지금 해야 할 일은 <b>데이터를 모으는 것</b>입니다.
+        교실에서 AI를 써 보면 실제로 어떤 일이 벌어지는지, 다른 나라에서는 어떤 결과가 나왔는지
+        차곡차곡 쌓아야 합니다. <b>방향은 그다음에 정해도 늦지 않습니다.</b>
+      </p>
+      <div class="hint" style="margin-top:14px">
+        🧪 여러분이 오늘 이 시뮬레이터에서 남긴 답도 <b>그 데이터의 일부</b>입니다.
+        정답을 맞히는 것보다, <b>스스로 생각해 본 흔적</b>이 훨씬 값집니다.
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <button class="btn btn-secondary" onclick="location.href='sim_conserve.html'">← STEP 6</button>
+      <button class="btn" onclick="location.href='sim_compass.html'">STEP 8 · 역량 나침반 →</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + (type || '');
+  setTimeout(() => el.className = 'toast ' + (type || ''), 2200);
+}
+const esc = s => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+/* ══════════ 질문 사슬 ══════════ */
+const CHAINS = [
+  {
+    id: 'exam', cls: '', badge: '질문 1', em: '📝',
+    title: '왜 시험을 볼까?',
+    steps: [
+      { ask: '왜 우리는 시험을 볼까요? 여러분 생각을 적어 보세요.',
+        ph: '예) 얼마나 아는지 확인하려고 …' },
+      { ask: '많은 사람이 “실력을 확인하려고”라고 답합니다. 그런데 진짜 이유가 하나 더 있습니다 — <b>아이들이 공부하도록 만들기 위해서</b>입니다. 그렇다면 묻겠습니다. 시험이 아닌 다른 방법으로도 공부하게 만들 수 있다면, 시험은 계속 필요할까요?',
+        ph: '예) 그래도 필요하다 / 필요 없다 — 왜냐하면 …' },
+      { ask: '한 걸음 더 가 봅시다. 만약 AI가 여러분과 <b>몇 마디 대화만 나눠 보고도</b> 무엇을 알고 무엇을 모르는지 정확히 알아낼 수 있다면, 그때도 시험지를 풀어야 할까요?',
+        ph: '내 생각은 …' },
+    ],
+    closing: `시험은 <b>영원한 제도가 아니라 어떤 목적을 위해 만든 수단</b>이었습니다.
+      목적을 다른 방법으로 이룰 수 있게 되면, 수단은 바뀌어도 됩니다.
+      중요한 것은 <b>“원래 무엇을 하려던 것이었지?”</b>를 잊지 않는 일입니다.`,
+    fact: null,
+  },
+  {
+    id: 'school', cls: 'q2', badge: '질문 2', em: '🏫',
+    title: '왜 학교에 갈까?',
+    steps: [
+      { ask: '왜 우리는 매일 학교에 갈까요?',
+        ph: '예) 배우려고 / 친구를 만나려고 …' },
+      { ask: 'AI가 여러분 한 사람 한 사람에게 <b>완벽한 일대일 맞춤 수업</b>을 해 줄 수 있다고 해 봅시다. 숙제도 봐 주고, 모르는 부분은 몇 번이든 다시 설명해 줍니다. 그래도 학교에 가야 할까요?',
+        ph: '가야 한다 / 안 가도 된다 — 왜냐하면 …' },
+      { ask: '만약 “그래도 가야 한다”면, 학교에 남는 진짜 이유는 <b>지식을 배우는 것 말고 무엇</b>일까요? 반대로 “안 가도 된다”면, 우리가 잃게 되는 것은 무엇일까요?',
+        ph: '내 생각은 …' },
+    ],
+    closing: `AI가 지식 전달을 잘하게 될수록, 학교에 남는 이유는
+      <b>사람과 사람이 직접 만나는 경험</b> 쪽으로 옮겨 갑니다.
+      함께 문제를 풀고, 다투고 화해하고, 선생님과 눈을 맞추는 일 —
+      <b>AI와만 대화해서는 결코 배울 수 없는 것들</b>입니다.`,
+    fact: null,
+  },
+  {
+    id: 'job', cls: 'q3', badge: '질문 3', em: '💼',
+    title: '왜 직업을 가질까?',
+    steps: [
+      { ask: '사람은 왜 직업을 가질까요?',
+        ph: '예) 돈을 벌려고 / 하고 싶은 일을 하려고 …' },
+      { ask: '사실 <b>‘직업’이라는 개념은 아주 최근에 생긴 것</b>입니다. 인류 역사 약 20만 년 중, 지금 우리가 아는 형태의 직업은 산업화 이후 <b>200년 남짓</b>밖에 되지 않았습니다. 그전 사람들은 무엇을 하며 살았을까요?',
+        ph: '내 생각은 …', showBar: true },
+      { ask: '그렇다면 마지막 질문입니다. AI가 사람이 하던 일을 대부분 대신하게 된다면, <b>인간 삶의 목적</b>은 무엇으로 다시 정해야 할까요?',
+        ph: '내 생각은 …' },
+    ],
+    closing: `“AI가 내 직업을 없앨까?”는 사실 <b>두 번째 질문</b>입니다.
+      첫 번째 질문은 이것입니다 — <b>“애초에 직업은 무엇을 위한 것이었지?”</b>
+      직업이 200년 된 발명품이라면, 앞으로 200년은 <b>다시 설계할 수 있다</b>는 뜻이기도 합니다.`,
+    fact: null,
+  },
+];
+
+const KEY = 'ai-era-why-v1';
+const answers = {};   // { chainId: [a1, a2, a3] }
+
+function renderChains() {
+  document.getElementById('qs').innerHTML = CHAINS.map((c, ci) => `
+    <div class="card qcard ${c.cls}" id="card-${c.id}" style="margin-top:${ci ? 28 : 0}px">
+      <span class="badge ${c.cls === 'q2' ? 'cyan' : c.cls === 'q3' ? 'human' : ''}">${c.badge}</span>
+      <h3 style="font-size:23px;margin:10px 0 2px">${c.em} ${c.title}</h3>
+      <div class="depth" id="depth-${c.id}">
+        ${c.steps.map((_, i) => `<i id="d-${c.id}-${i}"></i>`).join('')}
+      </div>
+      <div class="turn" id="turn-${c.id}"></div>
+      <div class="closing" id="close-${c.id}"></div>
+    </div>`).join('');
+  CHAINS.forEach(c => { answers[c.id] = []; showStep(c, 0); });
+}
+
+function showStep(c, idx) {
+  const box = document.getElementById('turn-' + c.id);
+  const st = c.steps[idx];
+
+  /* 지금까지의 대화 기록 */
+  let html = '';
+  for (let i = 0; i < idx; i++) {
+    html += `<div class="ask-line" style="margin-top:${i ? 14 : 0}px">${c.steps[i].ask}</div>`;
+    html += `<div class="my-line"><span class="who">나의 대답</span>${esc(answers[c.id][i])}</div>`;
+  }
+  html += `<div class="ask-line" style="margin-top:${idx ? 14 : 0}px">${st.ask}</div>`;
+  if (st.showBar) {
+    html += `<div class="timeline-bar">
+      <div class="tb"><div class="seg1">인류 역사 약 20만 년</div><div class="seg2"></div></div>
+      <div class="cap">▲ 오른쪽 끝의 아주 얇은 빨간 조각이 ‘직업’이 존재한 200년입니다.</div>
+    </div>`;
+  }
+  html += `<textarea id="ta-${c.id}" placeholder="${st.ph}"></textarea>
+    <div style="text-align:right;margin-top:10px">
+      <button class="btn small" onclick="nextStep('${c.id}')">
+        ${idx < c.steps.length - 1 ? '다음 “왜?” →' : '생각 마무리하기 ✓'}
+      </button>
+    </div>`;
+
+  box.innerHTML = html;
+  for (let i = 0; i <= idx; i++) document.getElementById(`d-${c.id}-${i}`).classList.add('on');
+}
+
+function nextStep(id) {
+  const c = CHAINS.find(x => x.id === id);
+  const ta = document.getElementById('ta-' + id);
+  const v = ta.value.trim();
+  if (!v) { toast('짧아도 좋으니 생각을 적어 주세요', 'error'); ta.focus(); return; }
+
+  answers[id].push(v);
+  const idx = answers[id].length;
+
+  if (idx < c.steps.length) {
+    showStep(c, idx);
+    document.getElementById('card-' + id).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } else {
+    /* 마지막 대답까지 기록으로 남기고 입력창은 닫는다 */
+    const box = document.getElementById('turn-' + id);
+    let html = '';
+    c.steps.forEach((st, i) => {
+      html += `<div class="ask-line" style="margin-top:${i ? 14 : 0}px">${st.ask}</div>`;
+      html += `<div class="my-line"><span class="who">나의 대답</span>${esc(answers[id][i])}</div>`;
+    });
+    box.innerHTML = html;
+
+    const cl = document.getElementById('close-' + id);
+    cl.innerHTML = '🔎 ' + c.closing;
+    cl.classList.add('on');
+    toast('좋습니다. 다음 질문으로 넘어가 보세요', 'success');
+  }
+  save();
+  checkAllDone();
+}
+
+function checkAllDone() {
+  const done = CHAINS.every(c => answers[c.id].length === c.steps.length);
+  if (!done) return;
+
+  document.getElementById('summaryCard').innerHTML = `
+    <h3>❓ 내가 스스로 던진 근본 질문</h3>
+    ${CHAINS.map(c => `
+      <div class="qa">
+        <div class="q">${c.em} ${c.title}</div>
+        <div class="a">${esc(answers[c.id][c.steps.length - 1])}</div>
+      </div>`).join('')}
+    <div class="sig">이 답에는 정답이 없습니다. 10년 뒤 다시 읽어 보면
+      생각이 달라져 있을 것입니다 — 그것이 정상입니다.<br>
+      중요한 것은 <b>“어떻게 쓸까”보다 “원래 왜 했지”를 먼저 묻는 습관</b>입니다.</div>`;
+
+  const out = document.getElementById('finalOut');
+  if (out.style.display !== 'block') {
+    out.style.display = 'block';
+    out.classList.add('fade-up');
+    setTimeout(() => out.scrollIntoView({ behavior: 'smooth', block: 'start' }), 250);
+    toast('세 가지 질문을 모두 마쳤습니다 🎉', 'success');
+  }
+}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) { /* 저장 불가 환경 무시 */ }
+}
+
+function resetAll() {
+  try { localStorage.removeItem(KEY); } catch (e) { /* 무시 */ }
+  document.getElementById('finalOut').style.display = 'none';
+  renderChains();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ══════════ 시작 ══════════ */
+renderChains();
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  CHAINS.forEach(c => {
+    const a = saved[c.id];
+    if (!Array.isArray(a) || !a.length) return;
+    answers[c.id] = a.slice(0, c.steps.length);
+    const idx = answers[c.id].length;
+    if (idx < c.steps.length) showStep(c, idx);
+    else {
+      const box = document.getElementById('turn-' + c.id);
+      box.innerHTML = c.steps.map((st, i) =>
+        `<div class="ask-line" style="margin-top:${i ? 14 : 0}px">${st.ask}</div>` +
+        `<div class="my-line"><span class="who">나의 대답</span>${esc(answers[c.id][i])}</div>`).join('');
+      const cl = document.getElementById('close-' + c.id);
+      cl.innerHTML = '🔎 ' + c.closing;
+      cl.classList.add('on');
+      c.steps.forEach((_, i) => document.getElementById(`d-${c.id}-${i}`).classList.add('on'));
+    }
+  });
+  checkAllDone();
+} catch (e) { /* 무시 */ }
+</script>
+</body>
+</html>

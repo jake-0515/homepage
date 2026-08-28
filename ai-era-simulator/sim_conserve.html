@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEP 6 · 보존량 실험실 | AI 시대 무엇을 배워야 할까</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ── 되짚기 진자 ── */
+.recap { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: center; }
+@media (max-width: 800px) { .recap { grid-template-columns: 1fr; } }
+.recap canvas { width: 100%; max-width: 300px; height: auto; background: #fbfaff; border-radius: 16px; display: block; margin: 0 auto; }
+.bars .b { display: grid; grid-template-columns: 78px 1fr 52px; gap: 10px; align-items: center; margin: 10px 0; }
+.bars .nm { font-size: 13.5px; font-weight: 800; }
+.bars .tk { height: 20px; border-radius: 999px; background: #ece9fb; overflow: hidden; }
+.bars .fl { height: 100%; border-radius: 999px; width: 0; }
+.bars .fl.pe { background: linear-gradient(90deg,#fcd34d,var(--amber)); }
+.bars .fl.ke { background: linear-gradient(90deg,#67e8f9,var(--cyan)); }
+.bars .fl.to { background: linear-gradient(90deg,#4ade80,var(--green)); }
+.bars .nu { font-size: 13px; font-weight: 900; color: var(--text-light); text-align: right; }
+.bars .b.total .nm, .bars .b.total .nu { color: var(--green); }
+.bars .b.total .tk { box-shadow: inset 0 0 0 2px #bbf7d0; }
+
+/* ── 은유 전환 ── */
+.mapping { display: grid; grid-template-columns: 1fr 44px 1fr; gap: 14px; align-items: center; margin-top: 18px; }
+@media (max-width: 760px) { .mapping { grid-template-columns: 1fr; } .mapping .arrow { transform: rotate(90deg); } }
+.mapbox { border-radius: 18px; padding: 18px 20px; border: 3px solid; }
+.mapbox.phys { border-color: var(--cyan); background: #ecfeff; }
+.mapbox.life { border-color: var(--primary); background: var(--primary-soft); }
+.mapbox .h { font-size: 13px; font-weight: 900; letter-spacing: .07em; margin-bottom: 8px; }
+.mapbox.phys .h { color: var(--cyan-dark); }
+.mapbox.life .h { color: var(--primary-dark); }
+.mapbox ul { list-style: none; }
+.mapbox li { font-size: 14.5px; font-weight: 700; padding: 5px 0 5px 22px; position: relative; line-height: 1.5; }
+.mapbox li::before { position: absolute; left: 0; font-weight: 900; }
+.mapbox li.wave::before   { content: "🌊"; }
+.mapbox li.anchor::before { content: "⚓"; }
+.arrow { font-size: 30px; text-align: center; color: var(--text-light); }
+
+/* ── 분류 게임 ── */
+.sortcard {
+  background: white; border: 3px solid var(--border); border-radius: 16px;
+  padding: 14px 16px; display: grid; grid-template-columns: 1fr auto auto; gap: 10px;
+  align-items: center; margin-bottom: 11px; transition: border-color .16s, opacity .2s;
+}
+.sortcard .lab { font-weight: 800; font-size: 15px; line-height: 1.4; }
+.sortcard .lab small { display: block; font-weight: 600; font-size: 13px; color: var(--text-light); margin-top: 2px; }
+.sortcard button {
+  border: 3px solid var(--border); background: white; border-radius: 12px;
+  padding: 9px 13px; font-family: inherit; font-weight: 800; font-size: 13.5px;
+  cursor: pointer; white-space: nowrap; color: var(--text); transition: transform .12s, border-color .12s;
+}
+.sortcard button:hover:not(:disabled) { transform: translateY(-2px); }
+.sortcard button.wave:hover:not(:disabled)   { border-color: var(--red); }
+.sortcard button.anchor:hover:not(:disabled) { border-color: var(--green); }
+.sortcard.done { opacity: .96; }
+.sortcard.ok  { border-color: var(--green); background: var(--green-soft); }
+.sortcard.no  { border-color: var(--red);   background: var(--red-soft); }
+.sortcard.done button { display: none; }
+.sortcard .fb { font-size: 13.5px; font-weight: 800; grid-column: 1 / -1; margin-top: 4px; line-height: 1.5; }
+.sortcard.ok .fb { color: #14532d; }
+.sortcard.no .fb { color: #881337; }
+
+/* ── 인용 ── */
+.quote {
+  background: linear-gradient(140deg,#1e1b34,#372a7a); color: white;
+  border-radius: 20px; padding: 24px 28px; border-left: 8px solid var(--amber); margin-top: 20px;
+}
+.quote .q { font-size: 18px; font-weight: 800; line-height: 1.65; color: #fde68a; }
+.quote .by { margin-top: 12px; font-size: 14px; opacity: .85; font-weight: 700; }
+.quote .note { margin-top: 10px; font-size: 13.5px; opacity: .78; line-height: 1.6; }
+
+/* ── 여섯 기둥 ── */
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 16px; }
+.pillar { background: white; border: 3px solid var(--border); border-radius: 18px; padding: 18px; border-top: 8px solid var(--primary); }
+.pillar .em { font-size: 34px; line-height: 1; }
+.pillar h4 { font-size: 17px; margin: 6px 0 6px; }
+.pillar p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <h1>⚓ STEP 6 · 보존량 실험실</h1>
+    <div class="subtitle">예측할 수 없다면, 변하지 않는 것을 찾아라</div>
+  </div>
+  <nav>
+    <a href="index.html">🏠 홈</a>
+    <a href="sim_chaos.html">← STEP 5</a>
+    <a href="sim_why.html">STEP 7 →</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="objective-box">
+    <h2>이 활동의 질문</h2>
+    <ul>
+      <li>물리학자는 예측이 안 될 때 <b>무엇을 먼저 찾는가?</b></li>
+      <li>그 방법을 <b>내 인생과 공부</b>에 그대로 적용하면 어떻게 되는가?</li>
+      <li>10년 뒤에도 <b>여전히 가치 있을 능력</b>은 무엇인가?</li>
+    </ul>
+  </div>
+
+  <!-- ═══ 1. 되짚기 ═══ -->
+  <section>
+    <h2 class="section-title">1 · 다시 보는 그 게이지</h2>
+    <div class="card">
+      <span class="badge cyan">STEP 5 되짚기</span>
+      <h3 style="font-size:22px;margin:10px 0 10px">막대 세 개 중 하나만 움직이지 않습니다</h3>
+
+      <div class="recap">
+        <canvas id="pend" width="300" height="300"></canvas>
+        <div class="bars">
+          <div class="b"><div class="nm">위치 에너지</div><div class="tk"><div class="fl pe" id="bpe"></div></div><div class="nu" id="npe">0</div></div>
+          <div class="b"><div class="nm">운동 에너지</div><div class="tk"><div class="fl ke" id="bke"></div></div><div class="nu" id="nke">0</div></div>
+          <div class="b total"><div class="nm">합계</div><div class="tk"><div class="fl to" id="bto"></div></div><div class="nu" id="nto">0</div></div>
+          <p style="font-size:14.5px;color:var(--text-light);margin-top:14px;line-height:1.65">
+            위의 두 막대는 쉬지 않고 요동칩니다. 진자가 어디에 있을지 매 순간 달라지니까요.<br>
+            그런데 <b style="color:var(--green)">초록 막대는 미동도 없습니다.</b>
+            이것이 물리학이 찾아낸 <b>보존량</b>입니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="insight">
+        <h3>💡 물리학자의 사고법</h3>
+        <p>물리학자는 세상이 복잡해서 손을 못 댈 때 이렇게 묻습니다 —
+           <b>“그래도 변하지 않는 게 뭐지?”</b> 그것을 <b>보존량</b>이라고 합니다.</p>
+        <p>놀라운 것은, <b>카오스에서도 보존량은 그대로</b>라는 사실입니다.
+           이중진자의 궤적은 아무도 계산해 낼 수 없지만, 그 총에너지는 변하지 않습니다.
+           그래서 우리는 예측 불가능한 세상도 <b>이해하고 다룰 수 있습니다.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 2. 은유 전환 ═══ -->
+  <section style="margin-top:34px">
+    <h2 class="section-title">2 · 같은 방법을 인생에 적용하면</h2>
+    <div class="card">
+      <span class="badge">사고법 옮기기</span>
+      <h3 style="font-size:22px;margin:10px 0 6px">AI 시대는 이중진자를 닮았습니다</h3>
+      <p style="color:var(--text-light);font-size:15.5px">
+        어떤 직업이 뜨고 질지, 어떤 기술이 살아남을지 <b>아무도 맞히지 못합니다.</b>
+        STEP 4의 다섯 전시실이 그것을 보여 주었죠. 그렇다면 물리학자처럼 질문을 바꿔야 합니다.
+      </p>
+
+      <div class="mapping">
+        <div class="mapbox phys">
+          <div class="h">물리 실험에서는</div>
+          <ul>
+            <li class="wave">위치 에너지 — 요동친다</li>
+            <li class="wave">운동 에너지 — 요동친다</li>
+            <li class="anchor">총에너지 — 변하지 않는다</li>
+          </ul>
+        </div>
+        <div class="arrow">➡</div>
+        <div class="mapbox life">
+          <div class="h">우리 인생에서는</div>
+          <ul>
+            <li class="wave">유행하는 기술 — 요동친다</li>
+            <li class="wave">인기 직업 — 요동친다</li>
+            <li class="anchor">??? — 변하지 않는다</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hint" style="margin-top:18px">
+        🎯 <b>오늘의 진짜 과제</b> : 저 물음표에 무엇이 들어가야 할까요? 아래에서 직접 분류해 봅시다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 3. 분류 게임 ═══ -->
+  <section style="margin-top:34px">
+    <h2 class="section-title">3 · 무엇이 보존량인가</h2>
+    <div class="card">
+      <span class="badge green">분류 활동</span>
+      <h3 style="font-size:22px;margin:10px 0 6px">10년 뒤에도 가치가 남아 있을까?</h3>
+      <p style="color:var(--text-light);font-size:15.5px">
+        아래 열두 가지를 <b>🌊 빠르게 변한다</b>와 <b>⚓ 잘 변하지 않는다</b>로 나눠 보세요.
+        정답이 아니라 <b>이유</b>가 중요합니다.
+      </p>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:18px 0 10px">
+        <span class="badge ghost" id="sortTag">0 / 12 분류</span>
+        <span class="badge green" id="sortScore">일치 0</span>
+      </div>
+      <div class="progress-track" style="margin-bottom:18px"><div class="progress-fill" id="sortBar"></div></div>
+
+      <div id="sortList"></div>
+
+      <div id="sortDone" style="display:none;margin-top:22px">
+        <div class="quote">
+          <div class="q">“앞으로 10년 동안 <b>무엇이 변하지 않을 것인가?</b>
+             나는 이 질문이 훨씬 중요하다고 생각합니다. 전략은 변하지 않는 것 위에 세워야 하니까요.”</div>
+          <div class="by">— 제프 베조스 (아마존 창업자) 의 취지를 옮긴 말</div>
+          <div class="note">사람들은 보통 “10년 뒤에 무엇이 변할까?”를 묻습니다.
+            베조스는 그 반대를 물으라고 했습니다. 변하는 것 위에 세운 계획은 함께 무너지지만,
+            변하지 않는 것 위에 세운 계획은 버티기 때문입니다.</div>
+        </div>
+
+        <div class="insight">
+          <h3>💡 코딩은 왜 갈라졌을까</h3>
+          <p>불과 몇 년 전만 해도 <b>코딩은 가장 유망한 능력</b>이었습니다. 모두가 배워야 한다고 했죠.
+             그런데 지금 생성형 AI의 프로그래밍 실력은 대학 졸업생 수준을 넘어섰고,
+             신입 프로그래머를 뽑는 자리는 오히려 줄고 있습니다. <b>완전한 카오스</b>입니다.</p>
+          <p>오해하면 안 됩니다. 이것은 “코딩을 배우지 말라”는 뜻이 아닙니다.
+             <b>“특정 언어의 문법을 외우는 것”</b>과 <b>“문제를 논리적으로 쪼개어 푸는 힘”</b>은 전혀 다릅니다.
+             앞의 것은 요동치는 막대이고, <b>뒤의 것이 보존량</b>입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 4. 여섯 기둥 ═══ -->
+  <section style="margin-top:34px">
+    <h2 class="section-title">4 · 변하지 않는 여섯 기둥</h2>
+    <div class="card">
+      <span class="badge">보존량 목록</span>
+      <h3 style="font-size:22px;margin:10px 0 6px">10년 뒤에도 여전히 가르치고 있을 것들</h3>
+      <p style="color:var(--text-light);font-size:15.5px">
+        “10년 뒤에도 학교에서 여전히 가르치고 있을 내용”이라면, 그것이 바로 보존량입니다.
+        각 카드를 눌러 <b>왜 변하지 않는지</b> 확인해 보세요.
+      </p>
+      <div class="pillars" id="pillars"></div>
+
+      <div class="quote" style="border-left-color:var(--cyan)">
+        <div class="q">“AI 시대에는 <b>예술과 기초 과학</b>을 가르쳐야 합니다.
+           읽고, 쓰고, 생각하고, 예술을 하고, 수학·물리·화학·생물·역사를 배우십시오.”</div>
+        <div class="by">— 짐 켈러 (반도체 설계자) 의 주장을 옮긴 말</div>
+        <div class="note">그는 고등학교에서 프로그래밍을, 대학에서 CAD 조작법을 가르치는 것을 강하게 비판했습니다.
+          “인공지능 학과에 가도 결국 3년 동안 수학과 물리를 배운다. 반대로 물리학과 학생은 두어 달이면 AI를 다룰 수 있다”는 것이
+          그의 논거입니다. — 물론 이것은 <b>한 사람의 견해</b>이고, 반대하는 전문가도 많습니다. 여러분 스스로 판단해 보세요.</div>
+      </div>
+
+      <div class="page-nav">
+        <button class="btn btn-secondary" onclick="location.href='sim_chaos.html'">← STEP 5</button>
+        <button class="btn" onclick="location.href='sim_why.html'">STEP 7 · 근본 질문 발전소 →</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + (type || '');
+  setTimeout(() => el.className = 'toast ' + (type || ''), 2000);
+}
+
+/* ══════════ 1. 되짚기 진자 ══════════ */
+const G = 9.81, L = 1;
+let th = 140 * Math.PI / 180, w = 0;
+const E0 = G * L * (1 - Math.cos(th));          // 출발 시 총에너지 = 게이지 100%
+
+function stepPend(dt) {
+  // RK4 로 적분해야 총에너지가 눈에 띄게 새지 않는다 (오일러법은 서서히 커진다)
+  const f = s => [s[1], -(G / L) * Math.sin(s[0])];
+  const add = (a, b, k) => a.map((x, i) => x + b[i] * k);
+  let s = [th, w];
+  const k1 = f(s), k2 = f(add(s, k1, dt / 2)), k3 = f(add(s, k2, dt / 2)), k4 = f(add(s, k3, dt));
+  s = s.map((x, i) => x + dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+  th = s[0]; w = s[1];
+}
+
+function drawPend() {
+  const c = document.getElementById('pend').getContext('2d');
+  const PX = 150, PY = 62, S = 165;
+  c.clearRect(0, 0, 300, 300);
+  c.strokeStyle = '#c9c4e8'; c.lineWidth = 4;
+  c.beginPath(); c.moveTo(PX - 56, PY); c.lineTo(PX + 56, PY); c.stroke();
+  const x = PX + Math.sin(th) * S, y = PY + Math.cos(th) * S;
+  c.strokeStyle = '#5b3df5'; c.lineWidth = 4;
+  c.beginPath(); c.moveTo(PX, PY); c.lineTo(x, y); c.stroke();
+  c.fillStyle = '#1e1b34'; c.beginPath(); c.arc(PX, PY, 7, 0, 7); c.fill();
+  c.fillStyle = '#5b3df5'; c.beginPath(); c.arc(x, y, 19, 0, 7); c.fill();
+  c.strokeStyle = '#ffffffcc'; c.lineWidth = 3; c.stroke();
+}
+
+function tick() {
+  for (let i = 0; i < 16; i++) stepPend((1 / 60) / 16);
+  const pe = G * L * (1 - Math.cos(th));
+  const ke = 0.5 * L * L * w * w;
+  const pct = v => Math.max(0, Math.min(100, v / E0 * 100)) + '%';
+  document.getElementById('bpe').style.width = pct(pe);
+  document.getElementById('bke').style.width = pct(ke);
+  document.getElementById('bto').style.width = pct(pe + ke);
+  document.getElementById('npe').textContent = pe.toFixed(1);
+  document.getElementById('nke').textContent = ke.toFixed(1);
+  document.getElementById('nto').textContent = (pe + ke).toFixed(1);
+  drawPend();
+  requestAnimationFrame(tick);
+}
+
+/* ══════════ 3. 분류 게임 ══════════ */
+const ITEMS = [
+  { t: '특정 프로그래밍 언어의 문법', s: '파이썬, 자바 같은 언어의 세부 규칙', anchor: false,
+    why: '언어는 계속 새로 생기고 사라집니다. 게다가 AI가 코드를 대신 써 주는 시대가 되었습니다.' },
+  { t: '역사에서 교훈 얻기', s: '과거 사람들이 왜 그렇게 행동했는지 이해하기', anchor: true,
+    why: '타임머신이 생기지 않는 한 역사는 바뀌지 않습니다. 그리고 인간의 행동 양식도 거의 그대로입니다.' },
+  { t: 'CAD 프로그램 조작법', s: '설계 소프트웨어의 메뉴와 단축키', anchor: false,
+    why: '프로그램이 업데이트되면 메뉴가 바뀝니다. 조작법은 도구에 딸린 지식일 뿐입니다.' },
+  { t: '내 생각을 글로 설명하기', s: '읽고 쓰고 듣고 말하는 능력', anchor: true,
+    why: 'AI가 대신 써 주더라도, 그 글이 좋은지 판단하고 고칠 사람은 결국 나입니다. 이용자가 되려면 스스로 할 줄 알아야 합니다.' },
+  { t: '엑셀 함수 외우기', s: 'VLOOKUP 같은 함수의 사용법', anchor: false,
+    why: '이미 AI에게 “이렇게 계산해 줘”라고 말하면 되는 일이 되었습니다.' },
+  { t: '수학적으로 따져 보기', s: '논리적으로 문제를 쪼개고 증명하기', anchor: true,
+    why: '1 + 1 = 2 는 10년 뒤에도 그대로입니다. 모든 과학과 공학, AI 자체도 수학 위에 서 있습니다.' },
+  { t: '유행하는 앱 다루기', s: '지금 인기 있는 서비스의 사용법', anchor: false,
+    why: '여러분이 어릴 때 쓰던 앱 중 지금도 남아 있는 것이 몇 개인지 세어 보세요.' },
+  { t: '자연 법칙 이해하기', s: '물리·화학·생물 같은 기초 과학', anchor: true,
+    why: '열역학이 1차, 전자기학이 2차, 반도체가 3차, 그리고 AI가 4차 산업을 만들었습니다. 산업혁명은 매번 기초 과학에서 나왔습니다.' },
+  { t: 'AI에게 잘 물어보는 요령', s: '지금 유행하는 프롬프트 작성 기법', anchor: false,
+    why: '모델이 바뀔 때마다 통하는 요령도 바뀝니다. 진짜 중요한 것은 요령이 아니라 “무엇을 물을지 아는 것”입니다.' },
+  { t: '인간 본성에 대해 묻기', s: '철학 — 왜 사는지, 무엇이 옳은지', anchor: true,
+    why: '인간의 뇌는 5만 년 전과 거의 같습니다. 분노, 사랑, 질투, 복수는 그때나 지금이나 똑같습니다.' },
+  { t: '예술을 즐기고 만들기', s: '노래하고 춤추고 아름다움을 느끼기', anchor: true,
+    why: '아이들이 노래하고 춤추기를 좋아하는 본성은 사라지지 않습니다. 즐기는 것으로서의 예술은 살아남습니다.' },
+  { t: '사람과 협력하기', s: '함께 일하고 갈등을 푸는 힘', anchor: true,
+    why: 'AI와만 대화하면 사람과 지내는 법을 잃습니다. 학교가 여전히 필요한 가장 큰 이유이기도 합니다.' },
+];
+
+let sorted = 0, agree = 0;
+
+function renderSort() {
+  document.getElementById('sortList').innerHTML = ITEMS.map((it, i) => `
+    <div class="sortcard" id="sc${i}">
+      <div class="lab">${it.t}<small>${it.s}</small></div>
+      <button class="wave"   onclick="sortPick(${i},false)">🌊 변한다</button>
+      <button class="anchor" onclick="sortPick(${i},true)">⚓ 안 변한다</button>
+      <div class="fb" id="fb${i}" style="display:none"></div>
+    </div>`).join('');
+}
+
+function sortPick(i, pickAnchor) {
+  const card = document.getElementById('sc' + i);
+  if (card.classList.contains('done')) return;
+  const it = ITEMS[i];
+  const same = pickAnchor === it.anchor;
+  card.classList.add('done', same ? 'ok' : 'no');
+
+  const fb = document.getElementById('fb' + i);
+  fb.style.display = 'block';
+  fb.innerHTML = (same ? '✅ 같은 생각입니다 — ' : '↔️ 강연자는 반대로 봅니다 — ')
+    + `<b>${it.anchor ? '⚓ 잘 변하지 않는 쪽' : '🌊 빠르게 변하는 쪽'}</b>. ${it.why}`;
+
+  sorted++;
+  if (same) agree++;
+  document.getElementById('sortTag').textContent = sorted + ' / 12 분류';
+  document.getElementById('sortScore').textContent = '일치 ' + agree;
+  document.getElementById('sortBar').style.width = (sorted / 12 * 100) + '%';
+
+  if (sorted === 12) {
+    const d = document.getElementById('sortDone');
+    d.style.display = 'block';
+    d.classList.add('fade-up');
+    toast(`12개 중 ${agree}개가 강연자와 같은 판단이었습니다`, 'success');
+  }
+}
+
+/* ══════════ 4. 여섯 기둥 ══════════ */
+const PILLARS = [
+  { em: '📜', n: '역사', p: '타임머신이 나오기 전까지 역사는 변하지 않습니다. 게다가 역사 속 인간의 행동 양식이 지금과 같기 때문에 우리는 거기서 교훈을 얻을 수 있습니다.' },
+  { em: '🤔', n: '철학', p: '인간의 본성이 변하지 않았기 때문에 철학이 중요합니다. 5만 년 전 사람의 뇌와 지금 우리의 뇌는 거의 같습니다.' },
+  { em: '🎨', n: '예술', p: '즐기는 것으로서의 예술은 살아남습니다. 노래하고 춤추고 아름다운 것을 좋아하는 마음은 기술과 상관없이 유지됩니다.' },
+  { em: '✍️', n: '읽고 쓰고 듣고 말하기', p: 'AI가 잘 해 주더라도, 그 결과를 쓰는 사람이 되려면 스스로 할 수 있어야 합니다. 논문을 읽고 발표하고 글을 쓰는 모든 일의 근본입니다.' },
+  { em: '➗', n: '수학', p: '1 + 1 = 2 는 10년 뒤에도 변하지 않습니다. 그래서 가장 안전하고, 가장 중요합니다.' },
+  { em: '🔬', n: '기초 과학', p: '물리학은 열역학(1차) → 전자기학(2차) → 반도체와 인터넷(3차) → 인공지능(4차)까지 모든 산업 혁명을 이끌어 왔습니다.' },
+];
+
+document.getElementById('pillars').innerHTML = PILLARS.map(p => `
+  <div class="pillar">
+    <div class="em">${p.em}</div>
+    <h4>${p.n}</h4>
+    <p>${p.p}</p>
+  </div>`).join('');
+
+/* ══════════ 시작 ══════════ */
+renderSort();
+tick();
+</script>
+</body>
+</html>

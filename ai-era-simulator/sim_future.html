@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STEP 4 · 미래 예측소 | AI 시대 무엇을 배워야 할까</title>
+<title>STEP 4 · 예측 실패 박물관 | AI 시대 무엇을 배워야 할까</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
@@ -104,8 +104,48 @@
 .vote-btns button:hover { transform: translateY(-3px); border-color: var(--primary); }
 #ethicsReveal { display: none; margin-top: 20px; }
 
+/* ── 전시실 1·2 (폴리에틸렌 / 내연기관) ── */
+.hall { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: start; margin-top: 16px; }
+@media (max-width: 860px) { .hall { grid-template-columns: 1fr; } }
+
+.chain {
+  margin-top: 16px; background: #f8fafc; border: 3px solid var(--border); border-radius: 16px;
+  padding: 14px; min-height: 78px; display: flex; align-items: center; gap: 3px;
+  overflow-x: auto; flex-wrap: nowrap;
+}
+.chain .c {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+  background: #57534e; color: white; font-size: 11px; font-weight: 900;
+  display: grid; place-items: center; animation: pop .3s ease-out;
+}
+.chain .c.oct { background: var(--amber); }
+.chain .bond { flex: 0 0 auto; width: 9px; height: 4px; background: #94a3b8; border-radius: 2px; }
+.chain .lbl { flex: 0 0 auto; font-size: 12.5px; font-weight: 900; color: var(--text-light); margin-right: 8px; }
+
+.quiz-panel {
+  background: var(--primary-soft); border: 3px solid var(--primary);
+  border-radius: 18px; padding: 20px;
+}
+.quiz-panel h4 { font-size: 17px; color: var(--primary-dark); margin-bottom: 6px; }
+.quiz-panel > p { font-size: 14.5px; color: var(--text-light); font-weight: 600; }
+.opts { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.opts button {
+  text-align: left; padding: 13px 15px; border-radius: 14px; border: 3px solid var(--border);
+  background: white; font-family: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer;
+  color: var(--text); line-height: 1.45; transition: transform .12s, border-color .12s;
+}
+.opts button:hover:not(:disabled) { transform: translateX(4px); border-color: var(--primary); }
+.opts button:disabled { cursor: default; opacity: .55; }
+.opts button.right { border-color: var(--green); background: var(--green-soft); opacity: 1; }
+.opts button.wrong { border-color: var(--red);   background: var(--red-soft);   opacity: 1; }
+.quiz-panel .reveal {
+  display: none; margin-top: 15px; background: white; border-left: 6px solid var(--cyan);
+  border-radius: 14px; padding: 15px 17px; font-size: 14.5px; line-height: 1.65;
+}
+.quiz-panel .reveal.on { display: block; animation: fadeUp .35s ease-out; }
+
 @media print {
-  .app-header, .page-nav, .btn, #quizSection, #dataSection, #ethicsSection, .capsule form { display: none !important; }
+  .app-header, .page-nav, .btn, #hallPE, #hallICE, #quizSection, #dataSection, #ethicsSection, .capsule form { display: none !important; }
   body { background: white; }
 }
 </style>
@@ -114,20 +154,108 @@
 
 <header class="app-header">
   <div>
-    <h1>🔮 STEP 4 · 미래 예측소</h1>
-    <div class="subtitle">1900년 사람들은 2000년을 얼마나 맞혔을까?</div>
+    <h1>🏛️ STEP 4 · 예측 실패 박물관</h1>
+    <div class="subtitle">새 기술의 미래를 맞힌 사람은, 지금까지 아무도 없었다</div>
   </div>
   <nav>
     <a href="index.html">🏠 홈</a>
-    <a href="sim_chaos.html">← STEP 3</a>
-    <a href="sim_compass.html">STEP 5 →</a>
+    <a href="sim_versus.html">← STEP 3</a>
+    <a href="sim_chaos.html">STEP 5 →</a>
   </nav>
 </header>
 
 <div class="container">
 
-  <!-- ═══ 1. 1900년의 예측 ═══ -->
-  <section id="quizSection">
+  <div class="objective-box">
+    <h2>박물관 관람 안내</h2>
+    <ul>
+      <li>전시실마다 <b>먼저 예측</b>하고, 그다음 <b>실제로 벌어진 일</b>을 확인합니다.</li>
+      <li>다섯 개의 전시실은 모두 <b>같은 결말</b>로 끝납니다 — 아무도 맞히지 못했습니다.</li>
+      <li>왜 못 맞혔는지 알아내는 것이 오늘의 진짜 목표입니다.</li>
+    </ul>
+  </div>
+
+  <!-- ═══ 전시실 1 · 폴리에틸렌 ═══ -->
+  <section id="hallPE">
+    <h2 class="section-title">전시실 1 · 우연히 만들어진 물질</h2>
+    <div class="card">
+      <span class="badge cyan">1939년 · 영국</span>
+      <h3 style="font-size:23px;margin:10px 0 6px">전선을 감싸려고 만든 물질, 폴리에틸렌</h3>
+
+      <div class="hall">
+        <div>
+          <p style="font-size:15.5px;line-height:1.75">
+            1939년, 한 화학 회사가 새 물질의 특허를 내고 대량 생산을 시작합니다.
+            전기가 통하지 않는 <b>절연체</b>였기에, 곧 2차 세계대전이 터지자
+            <b>부족한 고무를 대신해 군수용</b>으로 쓰였습니다.
+          </p>
+          <p style="font-size:15.5px;line-height:1.75;margin-top:10px">
+            정체는 이렇습니다. 휘발유의 주성분인 <b>옥테인</b>은 탄소가 여덟 개만 이어진 짧은 사슬입니다.
+            여기에 중합 반응을 걸어 <b>탄소를 끝없이 길게 이어 붙인 것</b>이 폴리에틸렌입니다.
+          </p>
+
+          <div class="chain" id="chain"></div>
+          <div style="text-align:center;margin-top:12px">
+            <button class="btn small btn-cyan" onclick="growChain()">🔗 탄소 사슬 이어 붙이기</button>
+          </div>
+        </div>
+
+        <div class="quiz-panel">
+          <h4>🤔 여러분의 예측</h4>
+          <p>전쟁이 끝나고 이 물질이 민간에 풀립니다. 무슨 일이 벌어졌을까요?</p>
+          <div class="opts" id="peOpts"></div>
+          <div class="reveal" id="peReveal"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 전시실 2 · 내연기관 ═══ -->
+  <section id="hallICE" style="margin-top:32px">
+    <h2 class="section-title">전시실 2 · 200년 뒤를 묻는다면</h2>
+    <div class="card">
+      <span class="badge red">1770년대 ~ 1880년대</span>
+      <h3 style="font-size:23px;margin:10px 0 6px">증기기관과 내연기관을 만든 사람들에게</h3>
+
+      <div class="hall">
+        <div>
+          <p style="font-size:15.5px;line-height:1.75">
+            약 250년 전 <b>증기기관</b>, 약 150년 전 <b>내연기관</b>이 만들어졌습니다.
+            이 기계들은 인류를 농사에서 해방시키고, 공장을 돌리고, 자동차와 비행기를 낳았습니다.
+            발명가들은 자신이 세상을 좋게 바꾸고 있다고 확신했습니다.
+          </p>
+          <p style="font-size:15.5px;line-height:1.75;margin-top:10px">
+            그런데 이 기계들은 공통점이 하나 있습니다.
+            <b>탄소를 태워서</b> 힘을 얻는다는 것입니다. 태우면 반드시 <b>이산화탄소</b>가 나옵니다.
+          </p>
+          <div class="hint" style="margin-top:14px">
+            🔥 옥테인(휘발유)을 태우면 → 이산화탄소 + 물 + 에너지.
+            이 이산화탄소가 대기에 쌓이면서 <b>기후 위기</b>의 가장 큰 원인이 되었습니다.
+          </div>
+        </div>
+
+        <div class="quiz-panel">
+          <h4>🤔 여러분의 예측</h4>
+          <p>발명가들은 200년 뒤 후손들이 겪을 일을 얼마나 예상했을까요?</p>
+          <div class="opts" id="iceOpts"></div>
+          <div class="reveal" id="iceReveal"></div>
+        </div>
+      </div>
+
+      <div class="insight" id="halfway" style="display:none">
+        <h3>💡 두 전시실의 공통점</h3>
+        <p>폴리에틸렌을 만든 화학자도, 내연기관을 만든 공학자도
+           <b>자기 발명품이 나쁜 결과를 낳을 것이라고는 상상조차 하지 못했습니다.</b>
+           그들이 어리석어서가 아닙니다. <b>새로운 기술의 결과는 원래 예측되지 않기 때문</b>입니다.</p>
+        <p>중요한 것은 이것입니다 — 지금 인공지능을 만들고 있는 사람들도
+           <b>똑같은 위치에 서 있습니다.</b> 그들도 20년 뒤를 알지 못합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 전시실 3 · 1900년의 예측 ═══ -->
+  <section id="quizSection" style="margin-top:32px">
+    <h2 class="section-title">전시실 3 · 1900년이 그린 2000년</h2>
     <div class="card">
       <span class="badge">예측 적중률 게임</span>
       <h3 style="font-size:23px;margin:10px 0 6px">1900년, 사람들이 상상한 2000년</h3>
@@ -157,8 +285,9 @@
     </div>
   </section>
 
-  <!-- ═══ 2. 스마트폰 사례 ═══ -->
+  <!-- ═══ 전시실 4 · 스마트폰 ═══ -->
   <section id="dataSection" style="margin-top:32px">
+    <h2 class="section-title">전시실 4 · 가장 최근의 실패, 스마트폰</h2>
     <div class="card">
       <span class="badge cyan">실제 사례</span>
       <h3 style="font-size:23px;margin:10px 0 6px">가장 최근의 예측 실패 — 스마트폰</h3>
@@ -217,8 +346,9 @@
     </div>
   </section>
 
-  <!-- ═══ 3. AI 윤리 사례 ═══ -->
+  <!-- ═══ 전시실 5 · AI 윤리 ═══ -->
   <section id="ethicsSection" style="margin-top:32px">
+    <h2 class="section-title">전시실 5 · 지금 벌어지고 있는 일</h2>
     <div class="card">
       <span class="badge red">2026년 실제 사건</span>
       <h3 style="font-size:23px;margin:10px 0 6px">AI를 “단순한 도구”로 보면 안 되는 이유</h3>
@@ -324,8 +454,9 @@
     </div>
   </section>
 
-  <!-- ═══ 4. 타임캡슐 ═══ -->
+  <!-- ═══ 관람 후 · 타임캡슐 ═══ -->
   <section class="capsule" style="margin-top:32px">
+    <h2 class="section-title">관람을 마치며 · 2050 타임캡슐</h2>
     <div class="card">
       <span class="badge">2050 타임캡슐</span>
       <h3 style="font-size:23px;margin:10px 0 6px">이제 여러분 차례입니다</h3>
@@ -359,8 +490,8 @@
     </div>
 
     <div class="page-nav">
-      <button class="btn btn-secondary" onclick="location.href='sim_chaos.html'">← STEP 3</button>
-      <button class="btn" onclick="location.href='sim_compass.html'">STEP 5 · 역량 나침반 →</button>
+      <button class="btn btn-secondary" onclick="location.href='sim_versus.html'">← STEP 3</button>
+      <button class="btn" onclick="location.href='sim_chaos.html'">STEP 5 · 카오스 실험실 →</button>
     </div>
   </section>
 
@@ -369,6 +500,85 @@
 <div class="toast" id="toast"></div>
 
 <script>
+/* ══════════ 전시실 1 · 탄소 사슬 ══════════ */
+let chainLen = 8;
+
+function drawChain() {
+  const box = document.getElementById('chain');
+  const isOct = chainLen === 8;
+  let html = `<span class="lbl">${isOct ? '옥테인 (탄소 8개)' : '폴리에틸렌 (탄소 ' + chainLen + '개…)'}</span>`;
+  for (let i = 0; i < chainLen; i++) {
+    if (i) html += '<span class="bond"></span>';
+    html += `<span class="c ${isOct ? 'oct' : ''}">C</span>`;
+  }
+  if (!isOct) html += '<span class="lbl" style="margin-left:8px">…계속</span>';
+  box.innerHTML = html;
+}
+
+function growChain() {
+  chainLen = chainLen >= 40 ? 8 : chainLen + 8;
+  drawChain();
+  if (chainLen >= 40) toast('이렇게 길게 이어진 것이 플라스틱입니다', 'success');
+}
+
+/* ══════════ 전시실 1·2 · 예측 문항 ══════════ */
+const HALL_Q = {
+  pe: {
+    opts: [
+      { t: '군수용으로만 쓰이다가 곧 잊혔다', ok: false },
+      { t: '사람들이 열광했고, 오늘날 우리가 아는 <b>플라스틱</b>이 되었다', ok: true },
+      { t: '너무 비싸서 부자들만 쓰는 사치품이 되었다', ok: false },
+    ],
+    reveal: `<b>사람들이 열광했습니다.</b> 가볍고, 썩지 않고, 값싸고, 어떤 모양으로든 만들 수 있었으니까요.
+      만든 회사와 과학자들도 “사람들이 좋아하겠지”라고는 생각했지만,
+      <b>이 정도로 좋아할 줄은 전혀 몰랐습니다.</b><br><br>
+      그리고 아무도 예상하지 못한 결과가 하나 더 따라왔습니다 —
+      <b>썩지 않는다는 최고의 장점이, 그대로 최악의 문제가 되었습니다.</b>
+      바다의 미세플라스틱과 쓰레기 문제가 그것입니다.`
+  },
+  ice: {
+    opts: [
+      { t: '위험을 알고 있었지만 돈 때문에 무시했다', ok: false },
+      { t: '기후에 영향을 줄 것을 어느 정도 예상했다', ok: false },
+      { t: '<b>상상조차 하지 못했다</b>', ok: true },
+    ],
+    reveal: `<b>상상조차 하지 못했습니다.</b> 증기기관을 만든 사람이
+      “200년 뒤 내 기계에서 나온 이산화탄소 때문에 후손들이 고생하겠구나”라고
+      생각했을 리 없습니다. 당시엔 <b>이산화탄소가 지구를 데운다는 사실 자체를 몰랐습니다.</b><br><br>
+      새 기술이 나올 때마다 사람들은 미래를 다 알고 싶어 합니다.
+      하지만 지금까지 <b>그 예측이 옳았던 적은 한 번도 없습니다.</b>`
+  }
+};
+
+let hallDone = 0;
+
+function renderHallQ(key) {
+  const q = HALL_Q[key];
+  document.getElementById(key + 'Opts').innerHTML = q.opts.map((o, i) =>
+    `<button id="${key}o${i}" onclick="pickHall('${key}',${i})">${o.t}</button>`).join('');
+}
+
+function pickHall(key, i) {
+  const q = HALL_Q[key];
+  const btns = q.opts.map((_, j) => document.getElementById(key + 'o' + j));
+  if (btns[0].disabled) return;
+  btns.forEach(b => b.disabled = true);
+  btns[i].classList.add(q.opts[i].ok ? 'right' : 'wrong');
+  const ansIdx = q.opts.findIndex(o => o.ok);
+  if (!q.opts[i].ok) btns[ansIdx].classList.add('right');
+
+  const rv = document.getElementById(key + 'Reveal');
+  rv.innerHTML = q.reveal;
+  rv.classList.add('on');
+  toast(q.opts[i].ok ? '맞혔습니다 🎯' : '실제로는 이랬습니다', q.opts[i].ok ? 'success' : '');
+
+  if (++hallDone === 2) {
+    const el = document.getElementById('halfway');
+    el.style.display = 'block';
+    el.classList.add('fade-up');
+  }
+}
+
 /* ══════════ 1900년의 예측 ══════════ */
 const PREDICTIONS = [
   { em: '🐋🚌', title: '고래가 끄는 바닷속 버스', hit: false,
@@ -516,6 +726,9 @@ function toast(msg, type) {
 }
 
 /* ══════════ 시작 ══════════ */
+drawChain();
+renderHallQ('pe');
+renderHallQ('ice');
 renderCards();
 try {
   const saved = localStorage.getItem(KEY);
