@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STEP 3 · 예측 실험실 | AI 시대 무엇을 배워야 할까</title>
+<title>STEP 5 · 카오스 실험실 | AI 시대 무엇을 배워야 할까</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
 .ask { text-align: center; }
@@ -49,19 +49,33 @@
 .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13.5px; font-weight: 700; margin-top: 10px; }
 .legend span { display: flex; align-items: center; gap: 6px; }
 .legend i { width: 16px; height: 5px; border-radius: 3px; display: inline-block; }
+
+/* ── 에너지 보존 게이지 ── */
+.egauge { margin-top: 14px; background: #fbfaff; border: 2px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+.egauge .cap { font-size: 12.5px; font-weight: 900; color: var(--text-light); letter-spacing: .04em; margin-bottom: 8px; }
+.egauge .er { display: grid; grid-template-columns: 62px 1fr 58px; gap: 9px; align-items: center; margin: 6px 0; }
+.egauge .nm { font-size: 12.5px; font-weight: 800; }
+.egauge .tk { height: 15px; border-radius: 999px; background: #ece9fb; overflow: hidden; position: relative; }
+.egauge .fl { height: 100%; width: 0; border-radius: 999px; }
+.egauge .fl.pe  { background: linear-gradient(90deg,#fcd34d,var(--amber)); }
+.egauge .fl.ke  { background: linear-gradient(90deg,#67e8f9,var(--cyan)); }
+.egauge .fl.tot { background: linear-gradient(90deg,#4ade80,var(--green)); }
+.egauge .nu { font-size: 12.5px; font-weight: 900; text-align: right; color: var(--text-light); }
+.egauge .er.total .nm, .egauge .er.total .nu { color: var(--green); }
+.egauge .er.total .tk { box-shadow: inset 0 0 0 2px #bbf7d0; }
 </style>
 </head>
 <body>
 
 <header class="app-header">
   <div>
-    <h1>🌀 STEP 3 · 예측 실험실</h1>
-    <div class="subtitle">0.1°의 차이가 만드는 완전히 다른 미래</div>
+    <h1>🌀 STEP 5 · 카오스 실험실</h1>
+    <div class="subtitle">예측은 무너져도, 끝까지 변하지 않는 것이 하나 있다</div>
   </div>
   <nav>
     <a href="index.html">🏠 홈</a>
-    <a href="sim_detect.html">← STEP 2</a>
-    <a href="sim_future.html">STEP 4 →</a>
+    <a href="sim_future.html">← STEP 4</a>
+    <a href="sim_conserve.html">STEP 6 →</a>
   </nav>
 </header>
 
@@ -118,6 +132,12 @@
         <div class="sub">추 하나가 규칙적으로 왕복합니다. 공식으로 100년 뒤 위치도 계산할 수 있습니다.</div>
         <canvas id="cvA" width="560" height="460"></canvas>
         <div class="verdict" id="vA">세 진자의 벌어진 각도 : 0.0°</div>
+        <div class="egauge">
+          <div class="cap">진자 ①의 에너지 — 규칙적인 세상</div>
+          <div class="er"><div class="nm">위치 에너지</div><div class="tk"><div class="fl pe" id="peA"></div></div><div class="nu" id="peNA">0</div></div>
+          <div class="er"><div class="nm">운동 에너지</div><div class="tk"><div class="fl ke" id="keA"></div></div><div class="nu" id="keNA">0</div></div>
+          <div class="er total"><div class="nm">합계</div><div class="tk"><div class="fl tot" id="toA"></div></div><div class="nu" id="toNA">0</div></div>
+        </div>
       </div>
 
       <div class="rig double">
@@ -125,6 +145,12 @@
         <div class="sub">추를 하나 더 이었을 뿐인데, 같은 물리 법칙인데도 미래를 계산할 수 없습니다.</div>
         <canvas id="cvB" width="560" height="460"></canvas>
         <div class="verdict" id="vB">세 진자의 벌어진 각도 : 0.0°</div>
+        <div class="egauge">
+          <div class="cap">진자 ①의 에너지 — 카오스 세상</div>
+          <div class="er"><div class="nm">위치 에너지</div><div class="tk"><div class="fl pe" id="peB"></div></div><div class="nu" id="peNB">0</div></div>
+          <div class="er"><div class="nm">운동 에너지</div><div class="tk"><div class="fl ke" id="keB"></div></div><div class="nu" id="keNB">0</div></div>
+          <div class="er total"><div class="nm">합계</div><div class="tk"><div class="fl tot" id="toB"></div></div><div class="nu" id="toNB">0</div></div>
+        </div>
       </div>
     </div>
 
@@ -150,11 +176,18 @@
       <p>🤖 <b>인공지능이 바로 이중진자를 닮았습니다.</b> AI는 단순한 도구가 아니라
          스스로 예측하기 어려운 방향으로 발전합니다. 그래서 “AI가 세상을 어떻게 바꿀지” 정확히 맞히려는 시도보다,
          <b>어떤 미래가 와도 흔들리지 않을 나의 기초 체력</b>을 기르는 편이 훨씬 현명합니다.</p>
+      <p>👀 <b>그런데 화면 아래 게이지를 다시 보세요.</b> 노란 막대(위치 에너지)와 하늘색 막대(운동 에너지)는
+         정신없이 요동칩니다. 그런데 <b>초록색 합계 막대는 꼼짝도 하지 않습니다.</b>
+         왼쪽 규칙적인 진자에서도, 오른쪽 카오스 진자에서도 똑같이 그렇습니다.</p>
+      <p>이것이 <b>에너지 보존 법칙</b>입니다. 물리학자는 세상이 복잡해서 예측이 안 될 때
+         “그래도 <b>변하지 않는 것</b>이 무엇인가”를 먼저 찾습니다. 그것을 찾아내면,
+         움직임을 하나하나 못 맞혀도 세상을 이해하고 다룰 수 있습니다.
+         <b>다음 STEP 6에서 이 방법을 우리 인생에 그대로 적용해 봅니다.</b></p>
     </div>
 
     <div class="page-nav">
-      <button class="btn btn-secondary" onclick="location.href='sim_detect.html'">← STEP 2</button>
-      <button class="btn" onclick="location.href='sim_future.html'">STEP 4 · 미래 예측소 →</button>
+      <button class="btn btn-secondary" onclick="location.href='sim_future.html'">← STEP 4</button>
+      <button class="btn" onclick="location.href='sim_conserve.html'">STEP 6 · 보존량 실험실 →</button>
     </div>
   </div>
 
@@ -211,6 +244,9 @@ function resetSim() {
   simples = [0, 1, 2].map(i => [START + dr * i, 0]);
   doubles = [0, 1, 2].map(i => [START + dr * i, START, 0, 0]);
   trailsA = [[], [], []]; trailsB = [[], [], []];
+  // 게이지 기준값 = 출발 순간의 총에너지
+  E0A = energySimple(simples[0]).reduce((a, b) => a + b);
+  E0B = energyDouble(doubles[0]).reduce((a, b) => a + b);
   document.getElementById('insight').classList.add('hidden');
   updateHUD();
   render();
@@ -332,9 +368,43 @@ function render() {
   });
 }
 
+/* ═══════════ 에너지 (m=L=1) ═══════════ */
+// 단진자 : θ=0 이 아래쪽. 위치E는 최저점을 0으로 잡아 g·L·(1−cosθ)
+function energySimple(s) {
+  const pe = G * L1 * (1 - Math.cos(s[0]));
+  const ke = 0.5 * L1 * L1 * s[1] * s[1];
+  return [pe, ke];
+}
+// 이중진자 : 두 추가 모두 최저점일 때를 0 으로 잡음
+function energyDouble(s) {
+  const [a1, a2, w1, w2] = s;
+  const pe = G * (3 - 2 * Math.cos(a1) - Math.cos(a2));
+  const ke = L1 * L1 * w1 * w1
+    + 0.5 * L2 * L2 * w2 * w2
+    + L1 * L2 * w1 * w2 * Math.cos(a1 - a2);
+  return [pe, ke];
+}
+// 시작 시점의 총에너지 = 게이지 최대치. 합계 막대가 꽉 찬 채 멈춰 있어야 정상.
+let E0A = 1, E0B = 1;
+
+function paintGauge(sfx, pe, ke, e0) {
+  const tot = pe + ke;
+  const pct = v => Math.max(0, Math.min(100, v / e0 * 100)) + '%';
+  document.getElementById('pe' + sfx).style.width = pct(pe);
+  document.getElementById('ke' + sfx).style.width = pct(ke);
+  document.getElementById('to' + sfx).style.width = pct(tot);
+  document.getElementById('peN' + sfx).textContent = pe.toFixed(1);
+  document.getElementById('keN' + sfx).textContent = ke.toFixed(1);
+  document.getElementById('toN' + sfx).textContent = tot.toFixed(1);
+}
+
 /* ═══════════ HUD ═══════════ */
 const deg = r => (r * 180 / Math.PI);
 function updateHUD() {
+  const [peA, keA] = energySimple(simples[0]);
+  const [peB, keB] = energyDouble(doubles[0]);
+  paintGauge('A', peA, keA, E0A);
+  paintGauge('B', peB, keB, E0B);
   document.getElementById('timeV').textContent = t.toFixed(1) + '초';
   const sa = deg(spread(simples.map(s => s[0])));
   const sb = deg(spread(doubles.map(s => s[0])));
