@@ -60,8 +60,52 @@
 .capsule-card li { font-size: 16px; font-weight: 600; margin: 9px 0; line-height: 1.6; }
 .capsule-card .sig { margin-top: 18px; font-size: 14px; opacity: .8; }
 
+/* ── AI 윤리 사례 (국방부 vs 앤트로픽) ── */
+.tl { position: relative; padding-left: 30px; margin-top: 18px; }
+.tl::before {
+  content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px;
+  width: 4px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--cyan) 0%, var(--primary) 55%, var(--red) 100%);
+}
+.tl .ev { position: relative; padding: 0 0 20px 6px; }
+.tl .ev:last-child { padding-bottom: 0; }
+.tl .ev::before {
+  content: ""; position: absolute; left: -26px; top: 4px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: white; border: 4px solid var(--primary);
+}
+.tl .ev.hot::before { border-color: var(--red); }
+.tl .ev .when { font-size: 12.5px; font-weight: 900; letter-spacing: .08em; color: var(--primary-dark); }
+.tl .ev.hot .when { color: var(--red); }
+.tl .ev .what { font-size: 16px; font-weight: 800; margin: 2px 0 3px; }
+.tl .ev .why  { font-size: 14.5px; color: var(--text-light); line-height: 1.55; }
+
+.side-by { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+@media (max-width: 780px) { .side-by { grid-template-columns: 1fr; } }
+.stance { border-radius: 18px; padding: 20px; border: 3px solid; background: white; }
+.stance.gov  { border-color: var(--red);  background: var(--red-soft); }
+.stance.firm { border-color: var(--primary); background: var(--primary-soft); }
+.stance .who { font-size: 40px; line-height: 1; }
+.stance h4 { font-size: 18px; margin: 6px 0 8px; }
+.stance.gov h4  { color: #881337; }
+.stance.firm h4 { color: var(--primary-dark); }
+.stance ul { list-style: none; }
+.stance li { font-size: 14.5px; font-weight: 600; padding: 4px 0 4px 20px; position: relative; line-height: 1.5; }
+.stance li::before { content: "▸"; position: absolute; left: 0; font-weight: 900; }
+.stance.gov li::before  { color: var(--red); }
+.stance.firm li::before { color: var(--primary); }
+
+.vote-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.vote-btns button {
+  flex: 1 1 200px; padding: 15px 12px; border-radius: 15px; border: 3px solid var(--border);
+  background: white; font-family: inherit; font-weight: 800; font-size: 15px; cursor: pointer;
+  color: var(--text); transition: transform .12s, border-color .12s;
+}
+.vote-btns button:hover { transform: translateY(-3px); border-color: var(--primary); }
+#ethicsReveal { display: none; margin-top: 20px; }
+
 @media print {
-  .app-header, .page-nav, .btn, #quizSection, #dataSection, .capsule form { display: none !important; }
+  .app-header, .page-nav, .btn, #quizSection, #dataSection, #ethicsSection, .capsule form { display: none !important; }
   body { background: white; }
 }
 </style>
@@ -173,7 +217,114 @@
     </div>
   </section>
 
-  <!-- ═══ 3. 타임캡슐 ═══ -->
+  <!-- ═══ 3. AI 윤리 사례 ═══ -->
+  <section id="ethicsSection" style="margin-top:32px">
+    <div class="card">
+      <span class="badge red">2026년 실제 사건</span>
+      <h3 style="font-size:23px;margin:10px 0 6px">AI를 “단순한 도구”로 보면 안 되는 이유</h3>
+      <p style="color:var(--text-light);font-size:15.5px">
+        망치는 못을 박는 도구입니다. 못을 박든 사람을 때리든, <b>판단하고 책임지는 것은 사람</b>입니다.
+        그런데 인공지능도 그럴까요? 2026년, 미국에서 <b>세계가 주목한 사건</b>이 벌어졌습니다.
+      </p>
+
+      <div class="tl">
+        <div class="ev">
+          <div class="when">2025년</div>
+          <div class="what">🤝 미 국방부 ↔ 앤트로픽, 약 2억 달러 규모 계약</div>
+          <div class="why">미국 국방부가 AI 기업 <b>앤트로픽</b>의 AI 모델 <b>‘클로드(Claude)’</b>를 도입합니다.
+            계약 당시 앤트로픽은 “<b>대규모 감시</b>와 <b>완전 자율 무기</b>에는 쓰지 않는다”는 조건을 분명히 밝혔습니다.</div>
+        </div>
+        <div class="ev">
+          <div class="when">2026년 1월</div>
+          <div class="what">⚔️ 국방부, “안전장치를 풀어 달라” 요구</div>
+          <div class="why">국방부는 군사 작전과 무기 체계에 <b>제한 없이</b> 클로드를 쓸 수 있게 해 달라고 요구합니다.</div>
+        </div>
+        <div class="ev">
+          <div class="when">2026년 2월</div>
+          <div class="what">🛑 앤트로픽, 거부</div>
+          <div class="why">앤트로픽은 <b>자사의 AI 윤리 원칙에 어긋난다</b>며 거부합니다.
+            “사람의 생사를 AI가 스스로 결정하게 둘 수는 없다”는 입장이었습니다.</div>
+        </div>
+        <div class="ev hot">
+          <div class="when">2026년 2월 27일</div>
+          <div class="what">📢 트럼프 대통령, 전 연방 기관 사용 중단 지시</div>
+          <div class="why">앤트로픽을 강하게 비판하며 모든 연방 기관에 기술 사용을 <b>즉시 중단</b>하라고 지시합니다.</div>
+        </div>
+        <div class="ev hot">
+          <div class="when">2026년 3월</div>
+          <div class="what">🚫 ‘공급망 위험 기업’ 지정 · 계약 해지</div>
+          <div class="why">국방장관은 앤트로픽을 <b>국가 안보 공급망 위험 기업</b>으로 지정하고,
+            방산 협력업체까지 거래를 금지했습니다. <b>최대 6개월</b>의 유예 후 전면 제거 예정입니다.</div>
+        </div>
+        <div class="ev">
+          <div class="when">이후</div>
+          <div class="what">🔄 오픈AI·xAI 등과 대체 계약 &nbsp;·&nbsp; 앤트로픽은 소송</div>
+          <div class="why">국방부는 <b>오픈AI</b>, <b>xAI(그록)</b> 등 군사적 활용에 협조적인 기업과 새 계약을 맺어 공백을 메웁니다.
+            앤트로픽은 이 조치를 취소해 달라며 <b>연방 법원에 소송</b>을 냈습니다.</div>
+        </div>
+      </div>
+
+      <h4 style="font-size:18px;margin:26px 0 0">양쪽의 주장을 들어 봅시다</h4>
+      <div class="side-by">
+        <div class="stance gov">
+          <div class="who">🏛️</div>
+          <h4>국방부의 입장</h4>
+          <ul>
+            <li>국가와 국민의 <b>안전</b>을 지키는 것이 최우선이다</li>
+            <li>세금으로 산 기술을 기업이 <b>제한</b>하는 것은 부당하다</li>
+            <li>다른 나라는 이미 AI를 군사에 쓰고 있어 <b>뒤처지면 위험</b>하다</li>
+            <li>기술은 도구일 뿐, <b>쓰는 방법은 국가가 결정</b>해야 한다</li>
+          </ul>
+        </div>
+        <div class="stance firm">
+          <div class="who">🧭</div>
+          <h4>앤트로픽의 입장</h4>
+          <ul>
+            <li>AI가 <b>사람의 생사를 스스로 결정</b>하게 해서는 안 된다</li>
+            <li>대규모 감시는 <b>모든 시민의 자유</b>를 위협한다</li>
+            <li>한 번 풀린 안전장치는 <b>되돌릴 수 없다</b></li>
+            <li>만든 사람에게도 <b>책임</b>이 있다 — 팔았다고 끝이 아니다</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hint" style="margin-top:18px">
+        🤔 <b>생각해 봅시다.</b> 여러분이 앤트로픽의 결정권자였다면 어떻게 했을까요?
+        정답은 없습니다. 다만 <b>왜 그렇게 생각했는지</b>가 중요합니다.
+      </div>
+
+      <div class="vote-btns">
+        <button onclick="vote('gov')">🏛️ 국가의 요구를 받아들인다</button>
+        <button onclick="vote('firm')">🧭 윤리 원칙을 지킨다</button>
+        <button onclick="vote('third')">🤝 제3의 방법을 찾는다</button>
+      </div>
+
+      <div id="ethicsReveal">
+        <div class="card" style="border-left:8px solid var(--cyan);background:#f0fdff" id="voteBox"></div>
+
+        <div class="insight">
+          <h3>💡 이 사건이 알려 주는 것</h3>
+          <p>망치나 자동차 같은 기존 도구는 <b>무엇을 할 수 있는지 미리 알 수 있었습니다.</b>
+             그런데 인공지능은 만든 회사조차 <b>어디까지 쓰이게 될지 예측하지 못합니다.</b>
+             그래서 “도구니까 쓰는 사람 마음”이라는 말이 더 이상 통하지 않습니다.</p>
+          <p>실제로 이 사건에서는 <b>기술을 만든 사람</b>, <b>기술을 쓰려는 나라</b>, 그리고
+             <b>영향을 받는 모든 시민</b>이 서로 다른 답을 내놓았습니다.
+             기술 문제가 곧 <b>윤리 문제이자 정치 문제</b>가 된 것입니다.</p>
+          <p>그렇다면 우리에게 필요한 힘은 무엇일까요? 코딩 실력만으로는 이 문제를 풀 수 없습니다.
+             <b>역사·철학·윤리를 알고, 자기 생각을 말과 글로 설득력 있게 표현하고,
+             남이 시키는 대로가 아니라 스스로 판단하는 힘</b> — 바로 STEP 5에서 다룰 역량입니다.</p>
+        </div>
+
+        <div class="hint" style="margin-top:16px">
+          📰 <b>사실 확인</b> · 이 사건은 2026년 2~3월 실제로 보도된 내용입니다.
+          (KBS·연합뉴스·AI타임스 등 국내 언론, TechCrunch·Al Jazeera·Military Times 등 해외 언론,
+          미국 의회조사국(CRS) 보고서 참고). 현재 소송이 진행 중이라 <b>결론은 아직 나지 않았습니다.</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 4. 타임캡슐 ═══ -->
   <section class="capsule" style="margin-top:32px">
     <div class="card">
       <span class="badge">2050 타임캡슐</span>
@@ -278,6 +429,46 @@ function judge(i, pick) {
     document.getElementById('quizResult').style.display = 'block';
     document.getElementById('quizResult').classList.add('fade-up');
   }
+}
+
+/* ══════════ AI 윤리 사례 · 입장 선택 ══════════ */
+const VOTES = {
+  gov: {
+    icon: '🏛️', title: '국가의 요구를 받아들인다',
+    body: `안전을 지키는 일이 가장 급하다고 판단했군요. 실제로 많은 나라가 같은 선택을 하고 있습니다.
+      다만 한 가지만 더 생각해 봅시다 — <b>한 번 풀어 준 안전장치는 다시 잠글 수 있을까요?</b>
+      그리고 그 AI가 실수로 잘못된 표적을 골랐다면, <b>책임은 누가 지게 될까요?</b>
+      만든 회사일까요, 명령한 사람일까요, 아니면 아무도 지지 않게 될까요?`
+  },
+  firm: {
+    icon: '🧭', title: '윤리 원칙을 지킨다',
+    body: `원칙을 지키는 쪽을 골랐군요. 앤트로픽이 실제로 한 선택입니다.
+      대신 그 대가로 <b>2억 달러 계약과 정부 시장 전체를 잃었습니다.</b>
+      그런데 여기서 중요한 질문이 남습니다 — 이 회사가 거부해도
+      <b>다른 회사가 대신 그 일을 맡았습니다.</b> 한 기업의 양심만으로 이 문제가 풀릴까요?
+      그래서 <b>사회 전체의 규칙(법과 제도)</b>이 필요한 것입니다.`
+  },
+  third: {
+    icon: '🤝', title: '제3의 방법을 찾는다',
+    body: `가장 어렵지만 가장 어른스러운 답입니다. 예를 들면 —
+      <b>사람이 최종 결정을 내리는 조건</b>으로만 허용하기, 감시 대상과 범위를 법으로 못 박기,
+      독립적인 감독 기구가 사용 기록을 검사하기 같은 방법이 실제로 논의되고 있습니다.
+      이런 <b>타협안을 설계하는 일</b>이야말로 AI가 대신해 줄 수 없는,
+      사람만이 할 수 있는 일입니다.`
+  }
+};
+
+function vote(k) {
+  const v = VOTES[k];
+  document.getElementById('voteBox').innerHTML =
+    `<span class="badge cyan">나의 선택</span>
+     <h3 style="font-size:20px;margin:10px 0 8px">${v.icon} ${v.title}</h3>
+     <p style="font-size:15.5px;line-height:1.7">${v.body}</p>`;
+  const box = document.getElementById('ethicsReveal');
+  box.style.display = 'block';
+  box.classList.add('fade-up');
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  toast('선택을 기록했습니다 ✍️', 'success');
 }
 
 /* ══════════ 타임캡슐 ══════════ */
